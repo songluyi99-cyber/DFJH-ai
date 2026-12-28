@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>鼎丰 AI 中台 · 开发与运营总纲</title>
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --line:#2b3550; --text:#e6e9f2; --muted:#8b93a8; --accent:#5b8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; gap:10px; align-items:center; padding:12px 18px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  input[type=search] { background:#0b101a; border:1px solid var(--line); color:var(--text); padding:6px 10px; border-radius:6px; width:240px; }
+  button { background:#22304d; border:1px solid var(--line); color:var(--text); padding:6px 12px; border-radius:6px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  #stats { color:var(--muted); font-size:12px; margin-left:auto; }
+  main { display:flex; height:calc(100vh - 56px); }
+  #tree { flex:1; overflow:auto; padding:18px 24px 80px; }
+  #editor { width:42%; display:none; border-left:1px solid var(--line); flex-direction:column; }
+  #editor.open { display:flex; }
+  #editor textarea { flex:1; background:#0b101a; color:var(--text); border:none; padding:14px; font-family:Consolas,monospace; font-size:13px; line-height:1.55; resize:none; }
+  #editor .bar { padding:8px; display:flex; gap:8px; background:var(--panel); }
+  ul { list-style:none; margin:0; padding-left:22px; border-left:1px dashed var(--line); }
+  #tree > ul { border-left:none; padding-left:0; }
+  li { margin:6px 0; }
+  .node { display:inline-block; padding:6px 10px; border-radius:8px; background:var(--panel); border:1px solid var(--line); cursor:pointer; max-width:1000px; }
+  .node .t { font-weight:600; }
+  .node .d { display:block; color:var(--muted); font-size:12.5px; margin-top:3px; line-height:1.5; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; margin-left:6px; border-radius:10px; background:#24345a; color:#a9c1ff; font-weight:400; }
+  .lvl1 > .node { background:#1d2a4a; border-color:#3a5aa8; font-size:17px; }
+  .lvl2 > .node { border-left:4px solid var(--accent); }
+  .lvl3 > .node { border-left:4px solid #3fb68b; }
+  .leaf > .node { border-left:4px solid #c99a3b; }
+  li.collapsed > ul { display:none; }
+  li.has-kids > .node::before { content:"▾ "; color:var(--muted); }
+  li.has-kids.collapsed > .node::before { content:"▸ "; }
+  .hit > .node { outline:2px solid #ffcc4d; }
+  .dim { opacity:.35; }
+</style>
+</head>
+<body>
+<header>
+  <h1>鼎丰 AI 中台 · 开发与运营总纲</h1>
+  <input type="search" id="q" placeholder="搜索节点（如 熔断 / CTR / Oura）">
+  <button id="expand">全部展开</button>
+  <button id="collapse">折叠到二级</button>
+  <button id="edit">编辑 Markdown</button>
+  <span id="stats"></span>
+</header>
+<main>
+  <div id="tree"></div>
+  <div id="editor">
+    <textarea id="src" spellcheck="false"></textarea>
+    <div class="bar">
+      <button id="apply">应用到导图</button>
+      <button id="save">下载 .md（回写源文件）</button>
+      <span style="color:var(--muted);font-size:12px;align-self:center">修改保存在本页浏览器缓存；下载后覆盖 mindmap 目录下的 .md 才算永久生效</span>
+    </div>
+  </div>
+</main>
+<script id="md-source" type="text/markdown">__MD_SOURCE__</script>
+<script>
+const KEY = 'dingfeng-mindmap-md';
+const original = document.getElementById('md-source').textContent.trim();
+let md = localStorage.getItem(KEY) || original;
+
+function tags(text) {
+  const out = []; let t = text;
+  t = t.replace(/\[([^\]]+)\]/g, (m, g) => { g.split('|').forEach(x => out.push(x.trim())); return ''; });
+  return { title: t.trim(), tags: out };
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function parse(src) {
+  const root = { level:0, title:'', desc:'', kids:[] }; const stack=[root];
+  for (const raw of src.split(/\r?\n/)) {
+    const line = raw.trimEnd(); if (!line.trim()) continue;
+    let m;
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+      const lvl = m[1].length; const n = { level:lvl, ...tags(m[2]), desc:'', kids:[] };
+      while (stack[stack.length-1].level >= lvl) stack.pop();
+      stack[stack.length-1].kids.push(n); stack.push(n);
+    } else if ((m = line.match(/^>\s?(.*)$/))) {
+      const cur = stack[stack.length-1]; cur.desc += (cur.desc?' ':'') + m[1];
+    } else if ((m = line.match(/^\s*[-*]\s+(.*)$/))) {
+      const body = m[1]; const i = body.search(/[：:]/);
+      const head = i>0 ? body.slice(0,i) : body; const rest = i>0 ? body.slice(i+1) : '';
+      const n = { level:99, ...tags(head), desc:rest.trim(), kids:[] };
+      stack[stack.length-1].kids.push(n);
+    }
+  }
+  return root;
+}
+let count = 0;
+function render(n, depth) {
+  const li = document.createElement('li'); count++;
+  li.className = (n.level===99?'leaf':'lvl'+Math.min(n.level,3)) + (n.kids.length?' has-kids':'');
+  const div = document.createElement('div'); div.className='node';
+  div.innerHTML = '<span class="t">'+esc(n.title)+'</span>' + n.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('') + (n.desc?'<span class="d">'+esc(n.desc)+'</span>':'');
+  div.onclick = () => li.classList.toggle('collapsed');
+  li.appendChild(div);
+  if (n.kids.length) { const ul=document.createElement('ul'); n.kids.forEach(k=>ul.appendChild(render(k, depth+1))); li.appendChild(ul); }
+  return li;
+}
+function draw() {
+  count = 0; const tree = document.getElementById('tree'); tree.innerHTML='';
+  const root = parse(md); const ul = document.createElement('ul'); root.kids.forEach(k=>ul.appendChild(render(k,1))); tree.appendChild(ul);
+  document.getElementById('stats').textContent = '节点数：' + count + (md!==original?' · 含本地未回写修改':'');
+}
+document.getElementById('expand').onclick=()=>document.querySelectorAll('li.collapsed').forEach(l=>l.classList.remove('collapsed'));
+document.getElementById('collapse').onclick=()=>document.querySelectorAll('li.lvl2.has-kids, li.lvl3.has-kids').forEach(l=>l.classList.add('collapsed'));
+document.getElementById('q').oninput=e=>{
+  const q=e.target.value.trim().toLowerCase(); const lis=document.querySelectorAll('#tree li');
+  lis.forEach(l=>l.classList.remove('hit','dim'));
+  if(!q) return;
+  lis.forEach(l=>{ const own=l.querySelector(':scope > .node').textContent.toLowerCase();
+    if(own.includes(q)){ l.classList.add('hit'); let p=l; while(p&&p.id!=='tree'){ if(p.tagName==='LI') p.classList.remove('collapsed'); p=p.parentElement; } }
+    else l.classList.add('dim'); });
+};
+const ed=document.getElementById('editor'), ta=document.getElementById('src');
+document.getElementById('edit').onclick=()=>{ ta.value=md; ed.classList.toggle('open'); };
+document.getElementById('apply').onclick=()=>{ md=ta.value; localStorage.setItem(KEY,md); draw(); };
+document.getElementById('save').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ta.value],{type:'text/markdown'})); a.download='鼎丰AI中台-开发运营总纲思维导图-v2.md'; a.click(); };
+draw();
+</script>
+</body>
+</html>

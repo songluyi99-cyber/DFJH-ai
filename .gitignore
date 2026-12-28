@@ -1,0 +1,34 @@
+# ==============================================================================
+# 鼎丰 AI 中台 · 方案 A（Git 私有仓库管轻底座 + Google Drive 管重原表与交付件）
+# ==============================================================================
+
+# 1. 云盘托管的重文件目录与每日可再生接口缓存（不进 Git，防止仓库膨胀）
+data/drive/
+output/
+*_cache_*.json
+data/lingxi_exclusive/feishu_v33_snapshots/
+
+# 2. 二进制表格与 Office 临时锁文件（防冲突与膨胀）
+*.xlsx
+*.xls
+*.xlsm
+~$*
+*.tmp
+*.bak
+
+# 3. 本机敏感凭证（严禁提交到任何仓库）
+mcp_config.json
+feishu_lingxi.json
+.env
+.env.*
+*.secret.json
+*credentials*.json
+
+# 4. Python / 系统临时文件
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,2525 @@
+{
+  "meta": {
+    "version": "v3.3-Batch2 (+PhraseRootCVR)",
+    "search_term_window": "2026-12-09 ~ 2026-12-22 (14d mature)",
+    "total_search_term_rows": 52411,
+    "core_matched_rows": 29953,
+    "negation_exact_cards": 23,
+    "negation_phrase_root_cards": 9,
+    "opportunity_cards": 18,
+    "total_batch2_cards": 50,
+    "elapsed_sec": 240.8
+  },
+  "cards": [
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FJMB6LZ1",
+      "product_name": "莫桑石Halo耳钉",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利21.9%/线10%,CPA $6.3/毛利$10.0)｜库存🟢(可售33d/绿线30d,在途1768)｜口碑🟢(4.4★,30d退4.8%/红线6.7%)",
+      "est_impact_usd": 127.54,
+      "trigger_evidence": "近14天[SP高价自动]存在13个0单高耗词共浪费$127.5(264点，未在已否名单)：「white gold earrings」(46点/$22.0/0单)；「b0fjm7mksy」(30点/$14.2/0单)；「white gold earrings」(25点/$12.9/0单)；「pavoi earrings」(18点/$11.3/0单)；「ear rings」(13点/$9.1/0单) 等共13个0单烧钱词",
+      "target_object": "SP活动「【自动】E0032-增加曝光量-0.6-0822」(ID:484788028490059)",
+      "single_action": "在活动「【自动】E0032-增加曝光量-0.6-0822」内对上述 5 个高耗0单词执行精准否定关键词(Negative Exact) + 否定商品(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$64/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "white gold earrings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 46,
+          "cost": 22.01,
+          "cpc": 0.48,
+          "impr": 488
+        },
+        {
+          "term": "b0fjm7mksy",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 30,
+          "cost": 14.25,
+          "cpc": 0.47,
+          "impr": 491
+        },
+        {
+          "term": "white gold earrings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 25,
+          "cost": 12.86,
+          "cpc": 0.51,
+          "impr": 521
+        },
+        {
+          "term": "pavoi earrings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 18,
+          "cost": 11.31,
+          "cpc": 0.63,
+          "impr": 1656
+        },
+        {
+          "term": "ear rings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 13,
+          "cost": 9.12,
+          "cpc": 0.7,
+          "impr": 555
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FJMB6LZ1",
+      "product_name": "莫桑石Halo耳钉",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利21.9%/线10%,CPA $6.3/毛利$10.0)｜库存🟢(可售33d/绿线30d,在途1768)｜口碑🟢(4.4★,30d退4.8%/红线6.7%)",
+      "est_impact_usd": 41.54,
+      "trigger_evidence": "近14天[SP精准]存在3个0单高耗词共浪费$41.5(45点，未在已否名单)：「earrings」(20点/$18.1/0单)；「hypoallergenic earrings」(13点/$12.1/0单)；「earrings」(12点/$11.3/0单)",
+      "target_object": "SP活动「【广泛】E0032-moissanite二阶四黄词-0.59-0」(ID:411319670479696)",
+      "single_action": "在活动「【广泛】E0032-moissanite二阶四黄词-」内对上述 3 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$21/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 20,
+          "cost": 18.11,
+          "cpc": 0.91,
+          "impr": 530
+        },
+        {
+          "term": "hypoallergenic earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 12.12,
+          "cpc": 0.93,
+          "impr": 457
+        },
+        {
+          "term": "earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 12,
+          "cost": 11.31,
+          "cpc": 0.94,
+          "impr": 1308
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G4D1L7GN",
+      "product_name": "平背穿刺耳钉套装",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🔴(净利13.0%/线10%,CPA $6.0/毛利$5.4)｜库存🟢(可售57d/绿线30d,在途624)｜口碑🟡(4.3★,30d退6.4%/红线6.7%)",
+      "est_impact_usd": 37.32,
+      "trigger_evidence": "近14天[SP广泛]存在4个0单高耗词共浪费$37.3(57点，未在已否名单)：「cartilage earrings for women」(17点/$10.2/0单)；「ear piercing kit」(13点/$9.6/0单)；「ear piercing kit」(13点/$9.2/0单)；「cartilage earrings for women」(14点/$8.3/0单)",
+      "target_object": "SP活动「【广泛】E0044-金色18g-穿刺-0.5-0410」(ID:229072937007005)",
+      "single_action": "在活动「【广泛】E0044-金色18g-穿刺-0.5-041」内对上述 4 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$19/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "cartilage earrings for women",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 17,
+          "cost": 10.2,
+          "cpc": 0.6,
+          "impr": 2619
+        },
+        {
+          "term": "ear piercing kit",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 9.62,
+          "cpc": 0.74,
+          "impr": 396
+        },
+        {
+          "term": "ear piercing kit",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 9.21,
+          "cpc": 0.71,
+          "impr": 409
+        },
+        {
+          "term": "cartilage earrings for women",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 14,
+          "cost": 8.28,
+          "cpc": 0.59,
+          "impr": 4204
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8CW9QTC",
+      "product_name": "莫桑石肚脐环",
+      "owner": "孙子琴",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利15.7%/线10%,CPA $5.2/毛利$10.8)｜库存🟢(可售30d/绿线30d,在途152)｜口碑🟢(4.3★,30d退3.8%/红线6.3%)",
+      "est_impact_usd": 35.04,
+      "trigger_evidence": "近14天[SP广泛]存在2个0单高耗词共浪费$35.0(35点，未在已否名单)：「belly button piercing kit」(23点/$22.1/0单)；「belly button ring titanium」(12点/$12.9/0单)",
+      "target_object": "SP活动「【广泛】B0001-二阶词-0.5-0704」(ID:473544573756399)",
+      "single_action": "在活动「【广泛】B0001-二阶词-0.5-0704」内对上述 2 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$18/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "belly button piercing kit",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 23,
+          "cost": 22.08,
+          "cpc": 0.96,
+          "impr": 1930
+        },
+        {
+          "term": "belly button ring titanium",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 12,
+          "cost": 12.95,
+          "cpc": 1.08,
+          "impr": 509
+        }
+      ]
+    },
+    {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GKLCSFWZ",
+      "product_name": "G23钛耳钉DE(E0017)",
+      "owner": "肖雨(21EU)",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🔴(净利20.3%/线10%,CPA €4.9/毛利€4.2)｜库存🔴(可售10d/绿线21d,在途516)｜口碑🟡(4.4★,30d退5.0%/红线6.7%)",
+      "est_impact_usd": 34.668000000000006,
+      "trigger_evidence": "近14天[SP广泛]搜索词根统计发现2个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「ohr」(跨23词/33点/0单/CVR 0.0%/€18.3, 例:「titan piercing ohr」(3点/0单)·「ohr piercing gold」(3点/0单))；词根「labret」(跨17词/24点/0单/CVR 0.0%/€13.8, 例:「labret piercing」(3点/0单)·「labret piercing gold」(3点/0单))",
+      "target_object": "SP活动「【广泛】11.08」(ID:154865159143206) · 词组否定词根",
+      "single_action": "在活动「【广泛】11.08」内对上述 2 个失血词根（ohr, labret）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约€16），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "ohr",
+          "term_count": 23,
+          "clicks": 33,
+          "orders": 0,
+          "cost": 18.34,
+          "cvr": 0.0,
+          "cpa": 18.34,
+          "camp_cvr": 0.0877,
+          "reason": "0单失血词根",
+          "samples": [
+            "「titan piercing ohr」(3点/0单)",
+            "「ohr piercing gold」(3点/0单)",
+            "「ohr piercing titan」(2点/0单)"
+          ]
+        },
+        {
+          "root": "labret",
+          "term_count": 17,
+          "clicks": 24,
+          "orders": 0,
+          "cost": 13.76,
+          "cvr": 0.0,
+          "cpa": 13.76,
+          "camp_cvr": 0.0877,
+          "reason": "0单失血词根",
+          "samples": [
+            "「labret piercing」(3点/0单)",
+            "「labret piercing gold」(3点/0单)",
+            "「labret piercing titan」(2点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FJMB6LZ1",
+      "product_name": "莫桑石Halo耳钉",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利21.9%/线10%,CPA $6.3/毛利$10.0)｜库存🟢(可售33d/绿线30d,在途1768)｜口碑🟢(4.4★,30d退4.8%/红线6.7%)",
+      "est_impact_usd": 34.16,
+      "trigger_evidence": "近14天[SP精准]搜索词根统计发现2个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「circle」(跨13词/17点/0单/CVR 0.0%/$18.6, 例:「circle earrings」(3点/0单)·「moissanite earrings circle」(2点/0单))；词根「lab」(跨8词/20点/0单/CVR 0.0%/$15.5, 例:「lab diamond earrings」(4点/0单)·「lab grown diamond stud earrings」(2点/0单))",
+      "target_object": "SP活动「【广泛】E0032-moissanite二阶四黄词-0.59-0」(ID:411319670479696) · 词组否定词根",
+      "single_action": "在活动「【广泛】E0032-moissanite二阶四黄词-」内对上述 2 个失血词根（circle, lab）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$17），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "circle",
+          "term_count": 13,
+          "clicks": 17,
+          "orders": 0,
+          "cost": 18.62,
+          "cvr": 0.0,
+          "cpa": 18.62,
+          "camp_cvr": 0.1168,
+          "reason": "0单失血词根",
+          "samples": [
+            "「circle earrings」(3点/0单)",
+            "「moissanite earrings circle」(2点/0单)",
+            "「moissanite earrings for men circle」(1点/0单)"
+          ]
+        },
+        {
+          "root": "lab",
+          "term_count": 8,
+          "clicks": 20,
+          "orders": 0,
+          "cost": 15.54,
+          "cvr": 0.0,
+          "cpa": 15.54,
+          "camp_cvr": 0.1168,
+          "reason": "0单失血词根",
+          "samples": [
+            "「lab diamond earrings」(4点/0单)",
+            "「lab grown diamond stud earrings」(2点/0单)",
+            "「lab grown diamond earrings」(2点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GKLCSFWZ",
+      "product_name": "G23钛耳钉DE(E0017)",
+      "owner": "肖雨(21EU)",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🔴(净利20.3%/线10%,CPA €4.9/毛利€4.2)｜库存🔴(可售10d/绿线21d,在途516)｜口碑🟡(4.4★,30d退5.0%/红线6.7%)",
+      "est_impact_usd": 33.555600000000005,
+      "trigger_evidence": "近14天[SP广泛]搜索词根统计发现1个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「ohrstecker」(跨19词/66点/1单/CVR 1.5%/€31.1, 例:「medizinische ohrstecker」(37点/1单)·「ohrstecker chirurgenstahl damen」(3点/0单))",
+      "target_object": "SP活动「【广泛】-E0017-搜索词-0.25-0610」(ID:73923074871516) · 词组否定词根",
+      "single_action": "在活动「【广泛】-E0017-搜索词-0.25-0610」内对上述 1 个失血词根（ohrstecker）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约€16），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "ohrstecker",
+          "term_count": 19,
+          "clicks": 66,
+          "orders": 1,
+          "cost": 31.07,
+          "cvr": 0.0152,
+          "cpa": 31.07,
+          "camp_cvr": 0.0361,
+          "reason": "低转化词根(CVR 1.5% vs 活动均值3.6%)",
+          "samples": [
+            "「medizinische ohrstecker」(37点/1单)",
+            "「ohrstecker chirurgenstahl damen」(3点/0单)",
+            "「sllaiss 3 paar medizinische ohrstecker chirurgenstahl, piercing ohr」(3点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGQH7QLC",
+      "product_name": "5对耳圈套装",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利14.6%/线10%,CPA $4.1/毛利$4.9)｜库存🟡(可售18d/绿线21d,在途2912)｜口碑🟡(4.2★,30d退2.4%/红线6.4%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天[SP高价自动]搜索词根统计发现1个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「pavoi」(跨5词/30点/1单/CVR 3.3%/$10.1, 例:「pavoi」(23点/1单)·「pavoi jewelry」(4点/0单))",
+      "target_object": "SP活动「【自动】E0043-清库存-0.3-1102」(ID:476556189596481) · 词组否定词根",
+      "single_action": "在活动「【自动】E0043-清库存-0.3-1102」内对上述 1 个失血词根（pavoi）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$5），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "pavoi",
+          "term_count": 5,
+          "clicks": 30,
+          "orders": 1,
+          "cost": 10.06,
+          "cvr": 0.0333,
+          "cpa": 10.06,
+          "camp_cvr": 0.094,
+          "reason": "低转化词根(CVR 3.3% vs 活动均值9.4%)",
+          "samples": [
+            "「pavoi」(23点/1单)",
+            "「pavoi jewelry」(4点/0单)",
+            "「pavoi chain earrings」(1点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8CW9QTC",
+      "product_name": "莫桑石肚脐环",
+      "owner": "孙子琴",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利15.7%/线10%,CPA $5.2/毛利$10.8)｜库存🟢(可售30d/绿线30d,在途152)｜口碑🟢(4.3★,30d退3.8%/红线6.3%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天[SP广泛]搜索词根统计发现1个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「astm」(跨17词/25点/0单/CVR 0.0%/$26.6, 例:「astm f136 titanium belly button rings」(7点/0单)·「fine4u astm f136 titanium belly button ring」(2点/0单))",
+      "target_object": "SP活动「【广泛】B0001-二阶词-0.5-0704」(ID:473544573756399) · 词组否定词根",
+      "single_action": "在活动「【广泛】B0001-二阶词-0.5-0704」内对上述 1 个失血词根（astm）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$13），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "astm",
+          "term_count": 17,
+          "clicks": 25,
+          "orders": 0,
+          "cost": 26.58,
+          "cvr": 0.0,
+          "cpa": 26.58,
+          "camp_cvr": 0.1581,
+          "reason": "0单失血词根",
+          "samples": [
+            "「astm f136 titanium belly button rings」(7点/0单)",
+            "「fine4u astm f136 titanium belly button ring」(2点/0单)",
+            "「implant-grade titanium astm f-136 belly ring」(2点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0H87L7R6G",
+      "product_name": "9对半圈耳环(E0004)",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🔴(净利8.5%/线10%,CPA $5.4/毛利$3.0)｜库存🔴(可售4d/绿线21d,在途632)｜口碑🟢(4.4★,30d退1.9%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在2个0单高耗词共浪费$20.2(48点，未在已否名单)：「no back earrings」(30点/$12.4/0单)；「flat back earrings」(18点/$7.8/0单)",
+      "target_object": "SP活动「【广泛】E0004-高相关词-0.5-0831」(ID:59861845994911)",
+      "single_action": "在活动「【广泛】E0004-高相关词-0.5-0831」内对上述 2 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$10/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "no back earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 30,
+          "cost": 12.44,
+          "cpc": 0.41,
+          "impr": 1316
+        },
+        {
+          "term": "flat back earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 18,
+          "cost": 7.8,
+          "cpc": 0.43,
+          "impr": 1003
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0CT52MPGD",
+      "product_name": "莫桑石蝴蝶扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利24.1%/线10%,CPA $5.8/毛利$9.9)｜库存🟢(可售40d/绿线30d,在途5950)｜口碑🔴(4.4★,30d退7.5%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP高价自动]存在2个0单高耗词共浪费$21.4(46点，未在已否名单)：「b0ct5g4yrh」(33点/$12.4/0单)；「pavoi bracelet」(13点/$9.0/0单)",
+      "target_object": "SP活动「【自动】E0003-5mm-放量-0.6-0311」(ID:194954682093568)",
+      "single_action": "在活动「【自动】E0003-5mm-放量-0.6-0311」内对上述 2 个高耗0单词执行精准否定关键词(Negative Exact) + 否定商品(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$11/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0ct5g4yrh",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 33,
+          "cost": 12.45,
+          "cpc": 0.38,
+          "impr": 318
+        },
+        {
+          "term": "pavoi bracelet",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 13,
+          "cost": 8.97,
+          "cpc": 0.69,
+          "impr": 313
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0H1R3ML7W",
+      "product_name": "猫咪金属书立(D0005)",
+      "owner": "孙子琴",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🟢(净利18.4%/线10%,CPA $4.6/毛利$7.1)｜库存🔴(可售5d/绿线21d,在途240)｜口碑🟢(4.7★,30d退1.4%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP高价自动]存在1个0单高耗词共浪费$11.9(40点，未在已否名单)：「b0h1r57drk」(40点/$11.9/0单)",
+      "target_object": "SP活动「【自动】D0005-测收录-0.4-0708」(ID:148344403237119)",
+      "single_action": "在活动「【自动】D0005-测收录-0.4-0708」内对上述 1 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$6/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0h1r57drk",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 40,
+          "cost": 11.9,
+          "cpc": 0.3,
+          "impr": 817
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DY1RN3CW",
+      "product_name": "抓球器/穿刺辅助器",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利15.4%/线10%,CPA $2.0/毛利$5.4)｜库存🟢(可售41d/绿线30d,在途9440)｜口碑🟢(4.8★,30d退1.7%/红线5.1%)",
+      "est_impact_usd": 266.7725,
+      "trigger_evidence": "近14天从广泛/自动词挖出158个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$5.4、CVR≥10%，可售41天充足）：「flat back earring tool」(108单/CVR 39%/CPA $2.09, 建议Bid $0.85)；「piercing grabber」(55单/CVR 38%/CPA $1.65, 建议Bid $0.65)；「piercing removal tool」(43单/CVR 33%/CPA $2.11, 建议Bid $0.72)；「earring grabber tool」(36单/CVR 47%/CPA $1.53, 建议Bid $0.75)；「flatback earring tool」(35单/CVR 47%/CPA $1.53, 建议Bid $0.75) 等共158个未精准词",
+      "target_object": "父ASIN B0DY1RN3CW｜新建/加入SP精准活动（来源:【广泛】-E0019-组合-高相关核心词,【自动】E0019-0.15+30% t）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥277单且CPA≤$4.58",
+      "raw_terms": [
+        {
+          "term": "flat back earring tool",
+          "orders": 108,
+          "same_orders": 90,
+          "clicks": 278,
+          "cost": 225.94,
+          "sales": 924.89,
+          "cpa": 2.09,
+          "cvr": 0.3885,
+          "cpc": 0.81,
+          "suggest_bid": 0.85,
+          "sources": [
+            "【广泛】-E0019-组合-高相关核心词",
+            "【自动】E0019-0.15+30% t"
+          ]
+        },
+        {
+          "term": "piercing grabber",
+          "orders": 55,
+          "same_orders": 53,
+          "clicks": 146,
+          "cost": 90.83,
+          "sales": 348.44,
+          "cpa": 1.65,
+          "cvr": 0.3767,
+          "cpc": 0.62,
+          "suggest_bid": 0.65,
+          "sources": [
+            "【广泛】E0019-单独抓球器-拓词-0",
+            "【广泛】E0019-抓球器-0.25-1"
+          ]
+        },
+        {
+          "term": "piercing removal tool",
+          "orders": 43,
+          "same_orders": 32,
+          "clicks": 132,
+          "cost": 90.69,
+          "sales": 313.57,
+          "cpa": 2.11,
+          "cvr": 0.3258,
+          "cpc": 0.69,
+          "suggest_bid": 0.72,
+          "sources": [
+            "【广泛】-E0019-组合-高相关核心词",
+            "【广泛】E0019-单独抓球器-拓词-0"
+          ]
+        },
+        {
+          "term": "earring grabber tool",
+          "orders": 36,
+          "same_orders": 28,
+          "clicks": 77,
+          "cost": 55.02,
+          "sales": 265.63,
+          "cpa": 1.53,
+          "cvr": 0.4675,
+          "cpc": 0.71,
+          "suggest_bid": 0.75,
+          "sources": [
+            "【广泛】-E0019-组合-高相关核心词",
+            "【广泛】E0019-单独抓球器-拓词-0"
+          ]
+        },
+        {
+          "term": "flatback earring tool",
+          "orders": 35,
+          "same_orders": 28,
+          "clicks": 75,
+          "cost": 53.44,
+          "sales": 281.65,
+          "cpa": 1.53,
+          "cvr": 0.4667,
+          "cpc": 0.71,
+          "suggest_bid": 0.75,
+          "sources": [
+            "【广泛】-E0019-组合-高相关核心词",
+            "【广泛】E0019－拓词－0.26－04"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0CT52MPGD",
+      "product_name": "莫桑石蝴蝶扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利24.1%/线10%,CPA $5.8/毛利$9.9)｜库存🟢(可售40d/绿线30d,在途5950)｜口碑🔴(4.4★,30d退7.5%/红线6.7%)",
+      "est_impact_usd": 145.025,
+      "trigger_evidence": "近14天从广泛/自动词挖出11个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$9.9、CVR≥10%，可售40天充足）：「stud earrings」(11单/CVR 23%/CPA $3.26, 建议Bid $0.79)；「moissanite earrings gold」(10单/CVR 17%/CPA $3.49, 建议Bid $0.63)；「mens earrings」(9单/CVR 23%/CPA $3.42, 建议Bid $0.83)；「gold moissanite earrings」(9单/CVR 22%/CPA $3.73, 建议Bid $0.88)；「diamond studs men」(6单/CVR 46%/CPA $2.18, 建议Bid $1.06) 等共11个未精准词",
+      "target_object": "父ASIN B0CT52MPGD｜新建/加入SP精准活动（来源:【自动】E0003-5mm-放量-0.6）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥45单且CPA≤$8.42",
+      "raw_terms": [
+        {
+          "term": "stud earrings",
+          "orders": 11,
+          "same_orders": 7,
+          "clicks": 48,
+          "cost": 35.88,
+          "sales": 224.89,
+          "cpa": 3.26,
+          "cvr": 0.2292,
+          "cpc": 0.75,
+          "suggest_bid": 0.79,
+          "sources": [
+            "【自动】E0003-5mm-放量-0.6"
+          ]
+        },
+        {
+          "term": "moissanite earrings gold",
+          "orders": 10,
+          "same_orders": 5,
+          "clicks": 58,
+          "cost": 34.87,
+          "sales": 279.55,
+          "cpa": 3.49,
+          "cvr": 0.1724,
+          "cpc": 0.6,
+          "suggest_bid": 0.63,
+          "sources": [
+            "【广泛】E0003-金色-拓流-0.5-"
+          ]
+        },
+        {
+          "term": "mens earrings",
+          "orders": 9,
+          "same_orders": 5,
+          "clicks": 39,
+          "cost": 30.81,
+          "sales": 245.91,
+          "cpa": 3.42,
+          "cvr": 0.2308,
+          "cpc": 0.79,
+          "suggest_bid": 0.83,
+          "sources": [
+            "【广泛】E0003-拓词-0.6-091"
+          ]
+        },
+        {
+          "term": "gold moissanite earrings",
+          "orders": 9,
+          "same_orders": 5,
+          "clicks": 40,
+          "cost": 33.54,
+          "sales": 261.91,
+          "cpa": 3.73,
+          "cvr": 0.225,
+          "cpc": 0.84,
+          "suggest_bid": 0.88,
+          "sources": [
+            "【广泛】E0003-金色-拓流-0.5-"
+          ]
+        },
+        {
+          "term": "diamond studs men",
+          "orders": 6,
+          "same_orders": 4,
+          "clicks": 13,
+          "cost": 13.09,
+          "sales": 147.94,
+          "cpa": 2.18,
+          "cvr": 0.4615,
+          "cpc": 1.01,
+          "suggest_bid": 1.06,
+          "sources": [
+            "【广泛】E0003-diamond-0."
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H11RGSLX",
+      "product_name": "莫桑石经典耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利17.6%/线10%,CPA $7.7/毛利$10.7)｜库存🟢(可售35d/绿线30d,在途2574)｜口碑🔴(4.6★,30d退11.0%/红线6.7%)",
+      "est_impact_usd": 87.54,
+      "trigger_evidence": "近14天从广泛/自动词挖出4个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$10.7、CVR≥10%，可售35天充足）：「moissanite drop earrings」(10单/CVR 16%/CPA $2.33, 建议Bid $0.38)；「earrings」(10单/CVR 18%/CPA $4.12, 建议Bid $0.78)；「pavoi earrings」(4单/CVR 21%/CPA $2.62, 建议Bid $0.58)；「electric picks earrings」(2单/CVR 100%/CPA $0.74, 建议Bid $0.78)",
+      "target_object": "父ASIN B0H11RGSLX｜新建/加入SP精准活动（来源:【广泛】E0061-高相关词-0.7-0,【自动】E0061-all-0.4-08）",
+      "single_action": "将上述 Top 4 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥26单且CPA≤$9.12",
+      "raw_terms": [
+        {
+          "term": "moissanite drop earrings",
+          "orders": 10,
+          "same_orders": 9,
+          "clicks": 64,
+          "cost": 23.31,
+          "sales": 284.9,
+          "cpa": 2.33,
+          "cvr": 0.1562,
+          "cpc": 0.36,
+          "suggest_bid": 0.38,
+          "sources": [
+            "【广泛】E0061-高相关词-0.7-0",
+            "【自动】E0061-all-0.4-08"
+          ]
+        },
+        {
+          "term": "earrings",
+          "orders": 10,
+          "same_orders": 10,
+          "clicks": 56,
+          "cost": 41.19,
+          "sales": 254.98,
+          "cpa": 4.12,
+          "cvr": 0.1786,
+          "cpc": 0.74,
+          "suggest_bid": 0.78,
+          "sources": [
+            "【自动】E0061-all-0.4-08"
+          ]
+        },
+        {
+          "term": "pavoi earrings",
+          "orders": 4,
+          "same_orders": 2,
+          "clicks": 19,
+          "cost": 10.48,
+          "sales": 110.46,
+          "cpa": 2.62,
+          "cvr": 0.2105,
+          "cpc": 0.55,
+          "suggest_bid": 0.58,
+          "sources": [
+            "【词组】E0061-测试-0.5-101"
+          ]
+        },
+        {
+          "term": "electric picks earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 2,
+          "cost": 1.48,
+          "sales": 49.98,
+          "cpa": 0.74,
+          "cvr": 1.0,
+          "cpc": 0.74,
+          "suggest_bid": 0.78,
+          "sources": [
+            "【自动】E0061-all-0.4-08"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8CW9QTC",
+      "product_name": "莫桑石肚脐环",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利15.7%/线10%,CPA $5.2/毛利$10.8)｜库存🟢(可售30d/绿线30d,在途152)｜口碑🟢(4.3★,30d退3.8%/红线6.3%)",
+      "est_impact_usd": 80.41625,
+      "trigger_evidence": "近14天从广泛/自动词挖出15个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$10.8、CVR≥10%，可售30天充足）：「belly piercing」(10单/CVR 31%/CPA $3.67, 建议Bid $1.21)；「gold 14k belly button ring」(8单/CVR 24%/CPA $4.75, 建议Bid $1.21)；「white gold belly button rings」(3单/CVR 75%/CPA $1.24, 建议Bid $0.98)；「14k gold plated belly button ring」(3单/CVR 50%/CPA $2.43, 建议Bid $1.28)；「titanium belly button jewelry」(3单/CVR 27%/CPA $3.93, 建议Bid $1.12) 等共15个未精准词",
+      "target_object": "父ASIN B0H8CW9QTC｜新建/加入SP精准活动（来源:【广泛】B0001-二阶词-0.5-07）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥27单且CPA≤$9.21",
+      "raw_terms": [
+        {
+          "term": "belly piercing",
+          "orders": 10,
+          "same_orders": 6,
+          "clicks": 32,
+          "cost": 36.68,
+          "sales": 218.5,
+          "cpa": 3.67,
+          "cvr": 0.3125,
+          "cpc": 1.15,
+          "suggest_bid": 1.21,
+          "sources": [
+            "【广泛】B0001-二阶词-0.5-07"
+          ]
+        },
+        {
+          "term": "gold 14k belly button ring",
+          "orders": 8,
+          "same_orders": 4,
+          "clicks": 33,
+          "cost": 37.96,
+          "sales": 194.92,
+          "cpa": 4.75,
+          "cvr": 0.2424,
+          "cpc": 1.15,
+          "suggest_bid": 1.21,
+          "sources": [
+            "【广泛】B0001-二阶词-0.5-07"
+          ]
+        },
+        {
+          "term": "white gold belly button rings",
+          "orders": 3,
+          "same_orders": 3,
+          "clicks": 4,
+          "cost": 3.72,
+          "sales": 74.97,
+          "cpa": 1.24,
+          "cvr": 0.75,
+          "cpc": 0.93,
+          "suggest_bid": 0.98,
+          "sources": [
+            "【自动】B0001-0.55-0707"
+          ]
+        },
+        {
+          "term": "14k gold plated belly button ring",
+          "orders": 3,
+          "same_orders": 3,
+          "clicks": 6,
+          "cost": 7.29,
+          "sales": 74.97,
+          "cpa": 2.43,
+          "cvr": 0.5,
+          "cpc": 1.22,
+          "suggest_bid": 1.28,
+          "sources": [
+            "【广泛】B0001-二阶词-0.5-07"
+          ]
+        },
+        {
+          "term": "titanium belly button jewelry",
+          "orders": 3,
+          "same_orders": 2,
+          "clicks": 11,
+          "cost": 11.8,
+          "sales": 79.97,
+          "cpa": 3.93,
+          "cvr": 0.2727,
+          "cpc": 1.07,
+          "suggest_bid": 1.12,
+          "sources": [
+            "【广泛】B0001-二阶词-0.5-07"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSXQJ9C7",
+      "product_name": "穿刺钳工具套装",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利19.1%/线10%,CPA $3.4/毛利$6.3)｜库存🟢(可售30d/绿线21d,在途2262)｜口碑🟢(4.5★,30d退2.5%/红线8.5%)",
+      "est_impact_usd": 67.4525,
+      "trigger_evidence": "近14天从广泛/自动词挖出12个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$6.3、CVR≥10%，可售30天充足）：「piercing ball grabber tool」(13单/CVR 32%/CPA $1.56, 建议Bid $0.54)；「piercing pliers」(12单/CVR 33%/CPA $1.93, 建议Bid $0.67)；「piercing clamp」(6单/CVR 19%/CPA $3.16, 建议Bid $0.62)；「piercing ball grabber」(4单/CVR 100%/CPA $0.54, 建议Bid $0.57)；「nose ring tool」(4单/CVR 67%/CPA $0.81, 建议Bid $0.57) 等共12个未精准词",
+      "target_object": "父ASIN B0FSXQJ9C7｜新建/加入SP精准活动（来源:【广泛】E0037-组合-0.3-102）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥39单且CPA≤$5.34",
+      "raw_terms": [
+        {
+          "term": "piercing ball grabber tool",
+          "orders": 13,
+          "same_orders": 9,
+          "clicks": 40,
+          "cost": 20.28,
+          "sales": 193.87,
+          "cpa": 1.56,
+          "cvr": 0.325,
+          "cpc": 0.51,
+          "suggest_bid": 0.54,
+          "sources": [
+            "【广泛】E0037-组合-0.3-102"
+          ]
+        },
+        {
+          "term": "piercing pliers",
+          "orders": 12,
+          "same_orders": 8,
+          "clicks": 36,
+          "cost": 23.16,
+          "sales": 151.89,
+          "cpa": 1.93,
+          "cvr": 0.3333,
+          "cpc": 0.64,
+          "suggest_bid": 0.67,
+          "sources": [
+            "【广泛】E0037-组合-0.3-102",
+            "【广泛】E0037-钳子-0.33-11"
+          ]
+        },
+        {
+          "term": "piercing clamp",
+          "orders": 6,
+          "same_orders": 6,
+          "clicks": 32,
+          "cost": 18.96,
+          "sales": 81.94,
+          "cpa": 3.16,
+          "cvr": 0.1875,
+          "cpc": 0.59,
+          "suggest_bid": 0.62,
+          "sources": [
+            "【广泛】E0037-组合-0.3-102",
+            "【广泛】E0037-钳子-0.33-11"
+          ]
+        },
+        {
+          "term": "piercing ball grabber",
+          "orders": 4,
+          "same_orders": 2,
+          "clicks": 4,
+          "cost": 2.16,
+          "sales": 55.96,
+          "cpa": 0.54,
+          "cvr": 1.0,
+          "cpc": 0.54,
+          "suggest_bid": 0.57,
+          "sources": [
+            "【广泛】E0037-组合-0.3-102"
+          ]
+        },
+        {
+          "term": "nose ring tool",
+          "orders": 4,
+          "same_orders": 2,
+          "clicks": 6,
+          "cost": 3.25,
+          "sales": 55.96,
+          "cpa": 0.81,
+          "cvr": 0.6667,
+          "cpc": 0.54,
+          "suggest_bid": 0.57,
+          "sources": [
+            "【广泛】E0037-钳子-0.33-11"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0GL29JJQF",
+      "product_name": "3双装4D鞋垫(B0003)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利15.0%/线10%,CPA $5.2/毛利$7.3)｜库存🟢(可售46d/绿线21d,在途2818)｜口碑🟡(4.2★,30d退3.9%/红线8.5%)",
+      "est_impact_usd": 60.59500000000001,
+      "trigger_evidence": "近14天从广泛/自动词挖出8个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$7.3、CVR≥10%，可售46天充足）：「height booster insoles」(8单/CVR 30%/CPA $3.72, 建议Bid $1.16)；「cloudsole」(7单/CVR 23%/CPA $5.15, 建议Bid $1.26)；「cloudsole insoles for men 3 inch」(3单/CVR 100%/CPA $1.23, 建议Bid $1.29)；「steppers insoles」(3单/CVR 33%/CPA $2.85, 建议Bid $1.00)；「cloud insoles height boost」(3单/CVR 33%/CPA $3.61, 建议Bid $1.26) 等共8个未精准词",
+      "target_object": "父ASIN B0GL29JJQF｜新建/加入SP精准活动（来源:【广泛】B0003-拓流-0.9-100）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥24单且CPA≤$6.25",
+      "raw_terms": [
+        {
+          "term": "height booster insoles",
+          "orders": 8,
+          "same_orders": 8,
+          "clicks": 27,
+          "cost": 29.74,
+          "sales": 159.92,
+          "cpa": 3.72,
+          "cvr": 0.2963,
+          "cpc": 1.1,
+          "suggest_bid": 1.16,
+          "sources": [
+            "【广泛】B0003-拓流-0.9-100"
+          ]
+        },
+        {
+          "term": "cloudsole",
+          "orders": 7,
+          "same_orders": 4,
+          "clicks": 30,
+          "cost": 36.07,
+          "sales": 141.93,
+          "cpa": 5.15,
+          "cvr": 0.2333,
+          "cpc": 1.2,
+          "suggest_bid": 1.26,
+          "sources": [
+            "【广泛】B0003-拓流-0.9-100"
+          ]
+        },
+        {
+          "term": "cloudsole insoles for men 3 inch",
+          "orders": 3,
+          "same_orders": 2,
+          "clicks": 3,
+          "cost": 3.69,
+          "sales": 60.97,
+          "cpa": 1.23,
+          "cvr": 1.0,
+          "cpc": 1.23,
+          "suggest_bid": 1.29,
+          "sources": [
+            "【广泛】B0003-拓流-0.9-100"
+          ]
+        },
+        {
+          "term": "steppers insoles",
+          "orders": 3,
+          "same_orders": 2,
+          "clicks": 9,
+          "cost": 8.55,
+          "sales": 60.97,
+          "cpa": 2.85,
+          "cvr": 0.3333,
+          "cpc": 0.95,
+          "suggest_bid": 1.0,
+          "sources": [
+            "【广泛】B0003-拓流-0.9-100"
+          ]
+        },
+        {
+          "term": "cloud insoles height boost",
+          "orders": 3,
+          "same_orders": 2,
+          "clicks": 9,
+          "cost": 10.83,
+          "sales": 60.97,
+          "cpa": 3.61,
+          "cvr": 0.3333,
+          "cpc": 1.2,
+          "suggest_bid": 1.26,
+          "sources": [
+            "【广泛】B0003-拓流-0.9-100"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FC2977KX",
+      "product_name": "G23钛平扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利14.1%/线10%,CPA $3.7/毛利$4.6)｜库存🟡(可售28d/绿线30d,在途4756)｜口碑🟡(4.2★,30d退4.5%/红线6.7%)",
+      "est_impact_usd": 58.13625,
+      "trigger_evidence": "近14天从广泛/自动词挖出10个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$4.6、CVR≥10%，可售28天充足）：「implant grade titanium earrings flat back」(14单/CVR 18%/CPA $3.33, 建议Bid $0.62)；「nose stud gold」(10单/CVR 26%/CPA $2.23, 建议Bid $0.62)；「titanium flat back earrings」(6单/CVR 23%/CPA $2.03, 建议Bid $0.49)；「gold nose studs flat back」(5单/CVR 36%/CPA $1.86, 建议Bid $0.70)；「titanium nose stud」(4单/CVR 80%/CPA $0.75, 建议Bid $0.63) 等共10个未精准词",
+      "target_object": "父ASIN B0FC2977KX｜新建/加入SP精准活动（来源:【广泛】E0027-nose-0.5-0）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥39单且CPA≤$3.94",
+      "raw_terms": [
+        {
+          "term": "implant grade titanium earrings flat back",
+          "orders": 14,
+          "same_orders": 7,
+          "clicks": 79,
+          "cost": 46.59,
+          "sales": 192.44,
+          "cpa": 3.33,
+          "cvr": 0.1772,
+          "cpc": 0.59,
+          "suggest_bid": 0.62,
+          "sources": [
+            "【广泛】E0027-nose-0.5-0"
+          ]
+        },
+        {
+          "term": "nose stud gold",
+          "orders": 10,
+          "same_orders": 8,
+          "clicks": 38,
+          "cost": 22.28,
+          "sales": 111.5,
+          "cpa": 2.23,
+          "cvr": 0.2632,
+          "cpc": 0.59,
+          "suggest_bid": 0.62,
+          "sources": [
+            "【广泛】E0027-nose-0.5-0"
+          ]
+        },
+        {
+          "term": "titanium flat back earrings",
+          "orders": 6,
+          "same_orders": 4,
+          "clicks": 26,
+          "cost": 12.18,
+          "sales": 68.24,
+          "cpa": 2.03,
+          "cvr": 0.2308,
+          "cpc": 0.47,
+          "suggest_bid": 0.49,
+          "sources": [
+            "【广泛】E0027-钛色-二阶四黄词-0"
+          ]
+        },
+        {
+          "term": "gold nose studs flat back",
+          "orders": 5,
+          "same_orders": 3,
+          "clicks": 14,
+          "cost": 9.32,
+          "sales": 52.95,
+          "cpa": 1.86,
+          "cvr": 0.3571,
+          "cpc": 0.67,
+          "suggest_bid": 0.7,
+          "sources": [
+            "【广泛】E0027-nose-0.5-0"
+          ]
+        },
+        {
+          "term": "titanium nose stud",
+          "orders": 4,
+          "same_orders": 2,
+          "clicks": 5,
+          "cost": 3.0,
+          "sales": 39.96,
+          "cpa": 0.75,
+          "cvr": 0.8,
+          "cpc": 0.6,
+          "suggest_bid": 0.63,
+          "sources": [
+            "【广泛】E0027-nose-0.5-0"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FJMB6LZ1",
+      "product_name": "莫桑石Halo耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利21.9%/线10%,CPA $6.3/毛利$10.0)｜库存🟢(可售33d/绿线30d,在途1768)｜口碑🟢(4.4★,30d退4.8%/红线6.7%)",
+      "est_impact_usd": 44.98250000000001,
+      "trigger_evidence": "近14天从广泛/自动词挖出8个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$10.0、CVR≥10%，可售33天充足）：「moissanite halo stud earrings」(7单/CVR 16%/CPA $3.50, 建议Bid $0.59)；「woman silver earrings」(2单/CVR 200%/CPA $0.42, 建议Bid $0.88)；「aretes de mujer」(2单/CVR 67%/CPA $1.26, 建议Bid $0.88)；「earrings for sensitive ears women」(2单/CVR 40%/CPA $1.77, 建议Bid $0.75)；「gemqueen」(2单/CVR 29%/CPA $2.81, 建议Bid $0.84) 等共8个未精准词",
+      "target_object": "父ASIN B0FJMB6LZ1｜新建/加入SP精准活动（来源:【广泛】E0032-moissanite）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥15单且CPA≤$8.53",
+      "raw_terms": [
+        {
+          "term": "moissanite halo stud earrings",
+          "orders": 7,
+          "same_orders": 6,
+          "clicks": 44,
+          "cost": 24.47,
+          "sales": 181.93,
+          "cpa": 3.5,
+          "cvr": 0.1591,
+          "cpc": 0.56,
+          "suggest_bid": 0.59,
+          "sources": [
+            "【广泛】E0032-moissanite"
+          ]
+        },
+        {
+          "term": "woman silver earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 1,
+          "cost": 0.84,
+          "sales": 25.99,
+          "cpa": 0.42,
+          "cvr": 2.0,
+          "cpc": 0.84,
+          "suggest_bid": 0.88,
+          "sources": [
+            "【广泛】E0032-moissanite"
+          ]
+        },
+        {
+          "term": "aretes de mujer",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 3,
+          "cost": 2.52,
+          "sales": 51.98,
+          "cpa": 1.26,
+          "cvr": 0.6667,
+          "cpc": 0.84,
+          "suggest_bid": 0.88,
+          "sources": [
+            "【广泛】E0032-moissanite"
+          ]
+        },
+        {
+          "term": "earrings for sensitive ears women",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 5,
+          "cost": 3.54,
+          "sales": 47.98,
+          "cpa": 1.77,
+          "cvr": 0.4,
+          "cpc": 0.71,
+          "suggest_bid": 0.75,
+          "sources": [
+            "【自动】E0032-增加曝光量-0.6-"
+          ]
+        },
+        {
+          "term": "gemqueen",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 7,
+          "cost": 5.62,
+          "sales": 51.98,
+          "cpa": 2.81,
+          "cvr": 0.2857,
+          "cpc": 0.8,
+          "suggest_bid": 0.84,
+          "sources": [
+            "【广泛】E0032-others-拓词-"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H2J714K2",
+      "product_name": "925纯银半圈耳环",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟡(净利26.0%/线10%,CPA $5.2/毛利$5.2)｜库存🟢(可售52d/绿线30d,在途1194)｜口碑🔴(3.9★,30d退6.0%/红线8.5%)",
+      "est_impact_usd": 39.36125,
+      "trigger_evidence": "近14天从广泛/自动词挖出4个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$5.2、CVR≥10%，可售52天充足）：「earrings」(6单/CVR 29%/CPA $2.32, 建议Bid $0.69)；「stayclose earrings」(2单/CVR 100%/CPA $0.53, 建议Bid $0.56)；「ardent earrings」(2单/CVR 40%/CPA $1.64, 建议Bid $0.68)；「stainless steel women's earrings」(2单/CVR 18%/CPA $3.58, 建议Bid $0.68)",
+      "target_object": "父ASIN B0H2J714K2｜新建/加入SP精准活动（来源:【自动】E0063-测收录-0.5-07）",
+      "single_action": "将上述 Top 4 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥12单且CPA≤$4.45",
+      "raw_terms": [
+        {
+          "term": "earrings",
+          "orders": 6,
+          "same_orders": 4,
+          "clicks": 21,
+          "cost": 13.95,
+          "sales": 179.94,
+          "cpa": 2.32,
+          "cvr": 0.2857,
+          "cpc": 0.66,
+          "suggest_bid": 0.69,
+          "sources": [
+            "【自动】E0063-测收录-0.5-07"
+          ]
+        },
+        {
+          "term": "stayclose earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 2,
+          "cost": 1.06,
+          "sales": 14.99,
+          "cpa": 0.53,
+          "cvr": 1.0,
+          "cpc": 0.53,
+          "suggest_bid": 0.56,
+          "sources": [
+            "【自动】E0063-多变体-0.4-07"
+          ]
+        },
+        {
+          "term": "ardent earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 5,
+          "cost": 3.27,
+          "sales": 59.98,
+          "cpa": 1.64,
+          "cvr": 0.4,
+          "cpc": 0.65,
+          "suggest_bid": 0.68,
+          "sources": [
+            "【自动】E0063-测收录-0.5-07"
+          ]
+        },
+        {
+          "term": "stainless steel women's earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 11,
+          "cost": 7.17,
+          "sales": 59.98,
+          "cpa": 3.58,
+          "cvr": 0.1818,
+          "cpc": 0.65,
+          "suggest_bid": 0.68,
+          "sources": [
+            "【自动】E0063-测收录-0.5-07"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G4D1L7GN",
+      "product_name": "平背穿刺耳钉套装",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🔴(净利13.0%/线10%,CPA $6.0/毛利$5.4)｜库存🟢(可售57d/绿线30d,在途624)｜口碑🟡(4.3★,30d退6.4%/红线6.7%)",
+      "est_impact_usd": 33.59875,
+      "trigger_evidence": "近14天从广泛/自动词挖出4个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$5.4、CVR≥10%，可售57天充足）：「surface tragus piercing jewelry」(8单/CVR 42%/CPA $1.56, 建议Bid $0.69)；「flatback stud earrings」(6单/CVR 14%/CPA $4.41, 建议Bid $0.66)；「titanium flatback earrings」(4单/CVR 29%/CPA $2.20, 建议Bid $0.66)；「tragus piercing jewelry」(2单/CVR 29%/CPA $1.85, 建议Bid $0.56)",
+      "target_object": "父ASIN B0G4D1L7GN｜新建/加入SP精准活动（来源:【广泛】E0044-金色18g-耳钉-增）",
+      "single_action": "将上述 Top 4 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥20单且CPA≤$4.58",
+      "raw_terms": [
+        {
+          "term": "surface tragus piercing jewelry",
+          "orders": 8,
+          "same_orders": 4,
+          "clicks": 19,
+          "cost": 12.48,
+          "sales": 98.92,
+          "cpa": 1.56,
+          "cvr": 0.4211,
+          "cpc": 0.66,
+          "suggest_bid": 0.69,
+          "sources": [
+            "【广泛】E0044-金色18g-耳钉-增"
+          ]
+        },
+        {
+          "term": "flatback stud earrings",
+          "orders": 6,
+          "same_orders": 3,
+          "clicks": 42,
+          "cost": 26.45,
+          "sales": 69.94,
+          "cpa": 4.41,
+          "cvr": 0.1429,
+          "cpc": 0.63,
+          "suggest_bid": 0.66,
+          "sources": [
+            "【广泛】E0044-金色18g-穿刺-0"
+          ]
+        },
+        {
+          "term": "titanium flatback earrings",
+          "orders": 4,
+          "same_orders": 3,
+          "clicks": 14,
+          "cost": 8.79,
+          "sales": 57.96,
+          "cpa": 2.2,
+          "cvr": 0.2857,
+          "cpc": 0.63,
+          "suggest_bid": 0.66,
+          "sources": [
+            "【广泛】E0044-金色18g-穿刺-0"
+          ]
+        },
+        {
+          "term": "tragus piercing jewelry",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 7,
+          "cost": 3.71,
+          "sales": 41.97,
+          "cpa": 1.85,
+          "cvr": 0.2857,
+          "cpc": 0.53,
+          "suggest_bid": 0.56,
+          "sources": [
+            "【广泛】E0044-金色18g-0.5-"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DBR3248W",
+      "product_name": "14K镀金925银耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利19.8%/线10%,CPA $4.3/毛利$5.4)｜库存🟢(可售38d/绿线30d,在途2120)｜口碑🟢(4.4★,30d退4.0%/红线6.7%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出3个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$5.4、CVR≥10%，可售38天充足）：「flat back earrings」(11单/CVR 23%/CPA $1.94, 建议Bid $0.46)；「rose gold screw back earrings」(2单/CVR 29%/CPA $1.26, 建议Bid $0.38)；「flat back earrings sterling silver」(2单/CVR 22%/CPA $1.76, 建议Bid $0.41)",
+      "target_object": "父ASIN B0DBR3248W｜新建/加入SP精准活动（来源:【广泛】E0028-日月星-0.5-09,【自动】E0008-0.25浮动-活动-）",
+      "single_action": "将上述 Top 3 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥15单且CPA≤$4.57",
+      "raw_terms": [
+        {
+          "term": "flat back earrings",
+          "orders": 11,
+          "same_orders": 9,
+          "clicks": 48,
+          "cost": 21.31,
+          "sales": 145.89,
+          "cpa": 1.94,
+          "cvr": 0.2292,
+          "cpc": 0.44,
+          "suggest_bid": 0.46,
+          "sources": [
+            "【广泛】E0028-日月星-0.5-09",
+            "【自动】E0008-0.25浮动-活动-"
+          ]
+        },
+        {
+          "term": "rose gold screw back earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 7,
+          "cost": 2.52,
+          "sales": 29.98,
+          "cpa": 1.26,
+          "cvr": 0.2857,
+          "cpc": 0.36,
+          "suggest_bid": 0.38,
+          "sources": [
+            "【自动】E0008-0.25浮动-活动-"
+          ]
+        },
+        {
+          "term": "flat back earrings sterling silver",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 9,
+          "cost": 3.52,
+          "sales": 27.98,
+          "cpa": 1.76,
+          "cvr": 0.2222,
+          "cpc": 0.39,
+          "suggest_bid": 0.41,
+          "sources": [
+            "【自动】E0008-0.25浮动-活动-"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0GYNNZ86T",
+      "product_name": "健身助力带(EF0002)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利27.6%/线10%,CPA $5.4/毛利$6.6)｜库存🟢(可售34d/绿线21d,在途910)｜口碑🔴(2.9★,30d退4.0%/红线8.5%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出1个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$6.6、CVR≥10%，可售34天充足）：「lifting straps」(5单/CVR 28%/CPA $1.97, 建议Bid $0.58)",
+      "target_object": "父ASIN B0GYNNZ86T｜新建/加入SP精准活动（来源:【自动】EF0002-AI-0.69-0）",
+      "single_action": "将上述 Top 1 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥5单且CPA≤$5.63",
+      "raw_terms": [
+        {
+          "term": "lifting straps",
+          "orders": 5,
+          "same_orders": 4,
+          "clicks": 18,
+          "cost": 9.86,
+          "sales": 74.95,
+          "cpa": 1.97,
+          "cvr": 0.2778,
+          "cpc": 0.55,
+          "suggest_bid": 0.58,
+          "sources": [
+            "【自动】EF0002-AI-0.69-0"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0H1R3ML7W",
+      "product_name": "猫咪金属书立(D0005)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🟢(净利18.4%/线10%,CPA $4.6/毛利$7.1)｜库存🔴(可售5d/绿线21d,在途240)｜口碑🟢(4.7★,30d退1.4%/红线8.5%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天[SP广泛]搜索词根统计发现2个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「holder」(跨15词/21点/0单/CVR 0.0%/$11.4, 例:「bookmark holder」(3点/0单)·「book holder for shelf」(3点/0单))；词根「bookmark」(跨11词/16点/0单/CVR 0.0%/$8.5, 例:「cat bookmark」(4点/0单)·「bookmark holder」(3点/0单))",
+      "target_object": "SP活动「【广泛】D0005-0.75-0715」(ID:651258039849) · 词组否定词根",
+      "single_action": "在活动「【广泛】D0005-0.75-0715」内对上述 2 个失血词根（holder, bookmark）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$10），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "holder",
+          "term_count": 15,
+          "clicks": 21,
+          "orders": 0,
+          "cost": 11.39,
+          "cvr": 0.0,
+          "cpa": 11.39,
+          "camp_cvr": 0.1053,
+          "reason": "0单失血词根",
+          "samples": [
+            "「bookmark holder」(3点/0单)",
+            "「book holder for shelf」(3点/0单)",
+            "「book holder」(3点/0单)"
+          ]
+        },
+        {
+          "root": "bookmark",
+          "term_count": 11,
+          "clicks": 16,
+          "orders": 0,
+          "cost": 8.5,
+          "cvr": 0.0,
+          "cpa": 8.5,
+          "camp_cvr": 0.1053,
+          "reason": "0单失血词根",
+          "samples": [
+            "「cat bookmark」(4点/0单)",
+            "「bookmark holder」(3点/0单)",
+            "「bookmark cat lover」(1点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FJMB6LZ1",
+      "product_name": "莫桑石Halo耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利21.9%/线10%,CPA $6.3/毛利$10.0)｜库存🟢(可售33d/绿线30d,在途1768)｜口碑🟢(4.4★,30d退4.8%/红线6.7%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天[SP高价自动]搜索词根统计发现1个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「circle」(跨13词/19点/0单/CVR 0.0%/$13.7, 例:「circle earrings」(5点/0单)·「gold circle earrings」(2点/0单))",
+      "target_object": "SP活动「【自动】E0032-增加曝光量-0.6-0822」(ID:484788028490059) · 词组否定词根",
+      "single_action": "在活动「【自动】E0032-增加曝光量-0.6-0822」内对上述 1 个失血词根（circle）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$7），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "circle",
+          "term_count": 13,
+          "clicks": 19,
+          "orders": 0,
+          "cost": 13.69,
+          "cvr": 0.0,
+          "cpa": 13.69,
+          "camp_cvr": 0.0873,
+          "reason": "0单失血词根",
+          "samples": [
+            "「circle earrings」(5点/0单)",
+            "「gold circle earrings」(2点/0单)",
+            "「circle stud earrings」(2点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGQH7QLC",
+      "product_name": "5对耳圈套装",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利14.6%/线10%,CPA $4.1/毛利$4.9)｜库存🟡(可售18d/绿线21d,在途2912)｜口碑🟡(4.2★,30d退2.4%/红线6.4%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天[SP精准]搜索词根统计发现1个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「conch」(跨12词/17点/0单/CVR 0.0%/$6.7, 例:「conch hoops」(2点/0单)·「conch hoop earring」(2点/0单))",
+      "target_object": "SP活动「【广泛】E0049-二阶四黄词-0.33-0210」(ID:329637679931187) · 词组否定词根",
+      "single_action": "在活动「【广泛】E0049-二阶四黄词-0.33-0210」内对上述 1 个失血词根（conch）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$3），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "conch",
+          "term_count": 12,
+          "clicks": 17,
+          "orders": 0,
+          "cost": 6.73,
+          "cvr": 0.0,
+          "cpa": 6.73,
+          "camp_cvr": 0.1006,
+          "reason": "0单失血词根",
+          "samples": [
+            "「conch hoops」(2点/0单)",
+            "「conch hoop earring」(2点/0单)",
+            "「conch earrings」(1点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8CW9QTC",
+      "product_name": "莫桑石肚脐环",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·词根词组否定",
+      "source_batch": "v3.3-B2(词根)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利15.7%/线10%,CPA $5.2/毛利$10.8)｜库存🟢(可售30d/绿线30d,在途152)｜口碑🟢(4.3★,30d退3.8%/红线6.3%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天[SP高价自动]搜索词根统计发现1个低转化/0单词根（已剔除本品标题词与高转化出单词根防误杀）：词根「rook」(跨11词/20点/0单/CVR 0.0%/$14.1, 例:「rook piercing jewelry」(7点/0单)·「implant grade titanium rook jewelry」(2点/0单))",
+      "target_object": "SP活动「【自动】B0001-0.55-0707」(ID:441756885901178) · 词组否定词根",
+      "single_action": "在活动「【自动】B0001-0.55-0707」内对上述 1 个失血词根（rook）添加【词组否定 (Negative Phrase)】，批量拦截同类不相关长尾词",
+      "verify_kpi": "7日内上述词根衍生搜索词花费归0（预计周省约$7），活动整体CVR提升",
+      "raw_roots": [
+        {
+          "root": "rook",
+          "term_count": 11,
+          "clicks": 20,
+          "orders": 0,
+          "cost": 14.07,
+          "cvr": 0.0,
+          "cpa": 14.07,
+          "camp_cvr": 0.1564,
+          "reason": "0单失血词根",
+          "samples": [
+            "「rook piercing jewelry」(7点/0单)",
+            "「implant grade titanium rook jewelry」(2点/0单)",
+            "「14k gold rook piercing jewelry」(3点/0单)"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0H87L7R6G",
+      "product_name": "9对半圈耳环(E0004)",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🔴(净利8.5%/线10%,CPA $5.4/毛利$3.0)｜库存🔴(可售4d/绿线21d,在途632)｜口碑🟢(4.4★,30d退1.9%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP商品定位]存在2个0单高耗词共浪费$18.7(30点，未在已否名单)：「b0cygr1c2k」(16点/$9.4/0单)；「b08zjpbd8j」(14点/$9.3/0单)",
+      "target_object": "SP活动「【ASIN】E0004-拓流-0.5-0831」(ID:198715563206041)",
+      "single_action": "在活动「【ASIN】E0004-拓流-0.5-0831」内对上述 2 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$9/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0cygr1c2k",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 16,
+          "cost": 9.41,
+          "cpc": 0.59,
+          "impr": 525
+        },
+        {
+          "term": "b08zjpbd8j",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 14,
+          "cost": 9.29,
+          "cpc": 0.66,
+          "impr": 629
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0GL29JJQF",
+      "product_name": "3双装4D鞋垫(B0003)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利15.0%/线10%,CPA $5.2/毛利$7.3)｜库存🟢(可售46d/绿线21d,在途2818)｜口碑🟡(4.2★,30d退3.9%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在1个0单高耗词共浪费$15.9(13点，未在已否名单)：「height booster」(13点/$15.9/0单)",
+      "target_object": "SP活动「【广泛】B0003-拓流-0.9-1005」(ID:87179837132147)",
+      "single_action": "在活动「【广泛】B0003-拓流-0.9-1005」内对上述 1 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$8/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "height booster",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 15.95,
+          "cpc": 1.23,
+          "impr": 246
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0GL29JJQF",
+      "product_name": "3双装4D鞋垫(B0003)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利15.0%/线10%,CPA $5.2/毛利$7.3)｜库存🟢(可售46d/绿线21d,在途2818)｜口碑🟡(4.2★,30d退3.9%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP商品定位]存在1个0单高耗词共浪费$13.2(13点，未在已否名单)：「b0dx28gggn」(13点/$13.2/0单)",
+      "target_object": "SP活动「【ASIN】B0003-同款-0.95-0319」(ID:268789594684462)",
+      "single_action": "在活动「【ASIN】B0003-同款-0.95-0319」内对上述 1 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$7/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0dx28gggn",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 13,
+          "cost": 13.21,
+          "cpc": 1.02,
+          "impr": 619
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G4D1L7GN",
+      "product_name": "平背穿刺耳钉套装",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🔴(净利13.0%/线10%,CPA $6.0/毛利$5.4)｜库存🟢(可售57d/绿线30d,在途624)｜口碑🟡(4.3★,30d退6.4%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在1个0单高耗词共浪费$12.6(20点，未在已否名单)：「tragus piercing jewelry」(20点/$12.6/0单)",
+      "target_object": "SP活动「【广泛】E0044-金色18g-耳钉-增加点击-0.5-0123」(ID:205368245831251)",
+      "single_action": "在活动「【广泛】E0044-金色18g-耳钉-增加点击-0.」内对上述 1 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$6/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "tragus piercing jewelry",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 20,
+          "cost": 12.64,
+          "cpc": 0.63,
+          "impr": 2016
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSXQJ9C7",
+      "product_name": "穿刺钳工具套装",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利19.1%/线10%,CPA $3.4/毛利$6.3)｜库存🟢(可售30d/绿线21d,在途2262)｜口碑🟢(4.5★,30d退2.5%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在2个0单高耗词共浪费$16.4(30点，未在已否名单)：「piercing kit」(17点/$9.3/0单)；「jewelry pliers」(13点/$7.1/0单)",
+      "target_object": "SP活动「【广泛】E0037-组合-0.3-1025」(ID:485396605558504)",
+      "single_action": "在活动「【广泛】E0037-组合-0.3-1025」内对上述 2 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$8/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "piercing kit",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 17,
+          "cost": 9.3,
+          "cpc": 0.55,
+          "impr": 1180
+        },
+        {
+          "term": "jewelry pliers",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 7.14,
+          "cpc": 0.55,
+          "impr": 162
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FC2977KX",
+      "product_name": "G23钛平扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利14.1%/线10%,CPA $3.7/毛利$4.6)｜库存🟡(可售28d/绿线30d,在途4756)｜口碑🟡(4.2★,30d退4.5%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP高价自动]存在3个0单高耗词共浪费$20.9(42点，未在已否名单)：「gemqueen flat back earrings」(18点/$7.9/0单)；「studs」(12点/$7.7/0单)；「flat back earrings」(12点/$5.3/0单)",
+      "target_object": "SP活动「【自动】E0027-18g金-0.42-0525」(ID:103318360735921)",
+      "single_action": "在活动「【自动】E0027-18g金-0.42-0525」内对上述 3 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$10/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "gemqueen flat back earrings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 18,
+          "cost": 7.89,
+          "cpc": 0.44,
+          "impr": 6013
+        },
+        {
+          "term": "studs",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 12,
+          "cost": 7.68,
+          "cpc": 0.64,
+          "impr": 365
+        },
+        {
+          "term": "flat back earrings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 12,
+          "cost": 5.28,
+          "cpc": 0.44,
+          "impr": 1838
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FC2977KX",
+      "product_name": "G23钛平扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利14.1%/线10%,CPA $3.7/毛利$4.6)｜库存🟡(可售28d/绿线30d,在途4756)｜口碑🟡(4.2★,30d退4.5%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在1个0单高耗词共浪费$9.8(16点，未在已否名单)：「titanium flat back nose stud」(16点/$9.8/0单)",
+      "target_object": "SP活动「【广泛】E0027-nose-0.5-0916」(ID:218436105742327)",
+      "single_action": "在活动「【广泛】E0027-nose-0.5-0916」内对上述 1 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$5/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "titanium flat back nose stud",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 16,
+          "cost": 9.8,
+          "cpc": 0.61,
+          "impr": 1471
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H11RGSLX",
+      "product_name": "莫桑石经典耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利17.6%/线10%,CPA $7.7/毛利$10.7)｜库存🟢(可售35d/绿线30d,在途2574)｜口碑🔴(4.6★,30d退11.0%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在2个0单高耗词共浪费$18.3(26点，未在已否名单)：「drop earrings」(13点/$14.1/0单)；「moissanite earrings for women」(13点/$4.2/0单)",
+      "target_object": "SP活动「【广泛】E0061-高相关词-0.7-0604」(ID:4439038470800)",
+      "single_action": "在活动「【广泛】E0061-高相关词-0.7-0604」内对上述 2 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$9/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "drop earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 14.07,
+          "cpc": 1.08,
+          "impr": 333
+        },
+        {
+          "term": "moissanite earrings for women",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 13,
+          "cost": 4.19,
+          "cpc": 0.32,
+          "impr": 1084
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H11RGSLX",
+      "product_name": "莫桑石经典耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利17.6%/线10%,CPA $7.7/毛利$10.7)｜库存🟢(可售35d/绿线30d,在途2574)｜口碑🔴(4.6★,30d退11.0%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP商品定位]存在1个0单高耗词共浪费$10.5(14点，未在已否名单)：「b0fygbrzkd」(14点/$10.5/0单)",
+      "target_object": "SP活动「【asin】E0061-拓流-0.65-0604」(ID:243693266675694)",
+      "single_action": "在活动「【asin】E0061-拓流-0.65-0604」内对上述 1 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$5/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0fygbrzkd",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 14,
+          "cost": 10.5,
+          "cpc": 0.75,
+          "impr": 1982
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DY1RN3CW",
+      "product_name": "抓球器/穿刺辅助器",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利15.4%/线10%,CPA $2.0/毛利$5.4)｜库存🟢(可售41d/绿线30d,在途9440)｜口碑🟢(4.8★,30d退1.7%/红线5.1%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP精准]存在1个0单高耗词共浪费$10.2(12点，未在已否名单)：「piercing helper tool」(12点/$10.2/0单)",
+      "target_object": "SP活动「【广泛】-E0019-组合-高相关核心词-0.3+50%-040」(ID:557517034343682)",
+      "single_action": "在活动「【广泛】-E0019-组合-高相关核心词-0.3+5」内对上述 1 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$5/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "piercing helper tool",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 12,
+          "cost": 10.19,
+          "cpc": 0.85,
+          "impr": 38
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGQH7QLC",
+      "product_name": "5对耳圈套装",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利14.6%/线10%,CPA $4.1/毛利$4.9)｜库存🟡(可售18d/绿线21d,在途2912)｜口碑🟡(4.2★,30d退2.4%/红线6.4%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP精准]存在1个0单高耗词共浪费$5.4(15点，未在已否名单)：「chain earrings」(15点/$5.4/0单)",
+      "target_object": "SP活动「【广泛】E0049-二阶四黄词-0.33-0210」(ID:329637679931187)",
+      "single_action": "在活动「【广泛】E0049-二阶四黄词-0.33-0210」内对上述 1 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$3/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "chain earrings",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 15,
+          "cost": 5.36,
+          "cpc": 0.36,
+          "impr": 915
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0CT52MPGD",
+      "product_name": "莫桑石蝴蝶扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利24.1%/线10%,CPA $5.8/毛利$9.9)｜库存🟢(可售40d/绿线30d,在途5950)｜口碑🔴(4.4★,30d退7.5%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP高价自动]存在2个0单高耗词共浪费$10.9(35点，未在已否名单)：「moissanite earrings」(17点/$6.8/0单)；「b0fr1yy7mq」(18点/$4.1/0单)",
+      "target_object": "SP活动「【自动】E0003-0.37-全尺寸-1029」(ID:510431139239739)",
+      "single_action": "在活动「【自动】E0003-0.37-全尺寸-1029」内对上述 2 个高耗0单词执行精准否定关键词(Negative Exact) + 否定商品(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$5/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "moissanite earrings",
+          "is_asin": false,
+          "match_type": "",
+          "clicks": 17,
+          "cost": 6.84,
+          "cpc": 0.4,
+          "impr": 4336
+        },
+        {
+          "term": "b0fr1yy7mq",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 18,
+          "cost": 4.09,
+          "cpc": 0.23,
+          "impr": 244
+        }
+      ]
+    },
+    {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HF775NJQ",
+      "product_name": "平扣钛耳钉UK(E0015)",
+      "owner": "肖雨(21EU)",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🔴(净利16.5%/线10%,CPA £5.4/毛利£4.9)｜库存🟢(可售63d/绿线21d,在途0)｜口碑🔴(3.9★,30d退2.6%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP广泛]存在1个0单高耗词共浪费£9.3(21点，未在已否名单)：「tragus piercing jewellery」(21点/£9.3/0单)",
+      "target_object": "SP活动「【广泛】E0015-12.01」(ID:144742361485265)",
+      "single_action": "在活动「【广泛】E0015-12.01」内对上述 1 个高耗0单词执行活动/组级精准否定关键词(Negative Exact)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约£5/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "tragus piercing jewellery",
+          "is_asin": false,
+          "match_type": "广泛匹配",
+          "clicks": 21,
+          "cost": 9.33,
+          "cpc": 0.44,
+          "impr": 10515
+        }
+      ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0HP8ZDZPC",
+      "product_name": "13对耳环套装(E0005)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "新品冷启动",
+      "gate_summary": "利润🟢(净利33.6%/线10%,CPA $0.0/毛利$11.3)｜库存🔴(可售6d/绿线21d,在途1038)｜口碑🟢(4.7★,30d退0.0%/红线8.5%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP商品定位]存在1个0单高耗词共浪费$6.5(15点，未在已否名单)：「b0fn741wft」(15点/$6.5/0单)",
+      "target_object": "SP活动「【ASIN】E0005-SET+STYLE-0.5-1201」(ID:98649173394634)",
+      "single_action": "在活动「【ASIN】E0005-SET+STYLE-0.5-」内对上述 1 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$3/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0fn741wft",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 15,
+          "cost": 6.52,
+          "cpc": 0.43,
+          "impr": 539
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DBR3248W",
+      "product_name": "14K镀金925银耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利19.8%/线10%,CPA $4.3/毛利$5.4)｜库存🟢(可售38d/绿线30d,在途2120)｜口碑🟢(4.4★,30d退4.0%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP商品定位]存在1个0单高耗词共浪费$6.6(17点，未在已否名单)：「b0dfb851rf」(17点/$6.6/0单)",
+      "target_object": "SP活动「【asin】E0028-日月星-0.4-1205」(ID:522340652846893)",
+      "single_action": "在活动「【asin】E0028-日月星-0.4-1205」内对上述 1 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$3/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0dfb851rf",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 17,
+          "cost": 6.63,
+          "cpc": 0.39,
+          "impr": 778
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8DLGLRX",
+      "product_name": "莫桑石开口耳钉",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "广告否词·高耗0单否词",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🟡(净利1.9%/线10%,CPA $7.5/毛利$8.0)｜库存🟢(可售60d/绿线21d,在途816)｜口碑🔴(4.0★,30d退5.8%/红线6.7%)",
+      "est_impact_usd": 25.0,
+      "trigger_evidence": "近14天[SP高价自动]存在1个0单高耗词共浪费$8.6(20点，未在已否名单)：「b0h1lr2m4z」(20点/$8.6/0单)",
+      "target_object": "SP活动「【自动】E0060-测收录-0.4-0606」(ID:13148670787246)",
+      "single_action": "在活动「【自动】E0060-测收录-0.4-0606」内对上述 1 个高耗0单词执行活动/组级否定商品投放(ASIN)（单变量否词，不混改其他出价）",
+      "verify_kpi": "7日内该活动无效0单花费减少约$4/周，整体ACOS下降",
+      "raw_terms": [
+        {
+          "term": "b0h1lr2m4z",
+          "is_asin": true,
+          "match_type": "",
+          "clicks": 20,
+          "cost": 8.6,
+          "cpc": 0.43,
+          "impr": 280
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGQH7QLC",
+      "product_name": "5对耳圈套装",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利14.6%/线10%,CPA $4.1/毛利$4.9)｜库存🟡(可售18d/绿线21d,在途2912)｜口碑🟡(4.2★,30d退2.4%/红线6.4%)",
+      "est_impact_usd": 36.35,
+      "trigger_evidence": "近14天从广泛/自动词挖出9个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$4.9、CVR≥10%，可售18天充足）：「huggie hoops」(5单/CVR 38%/CPA $0.92, 建议Bid $0.37)；「gemqueen 5 pairs 14k gold plated hoop earring stacks, dainty earring set」(4单/CVR 133%/CPA $0.27, 建议Bid $0.38)；「chain earrings」(4单/CVR 31%/CPA $1.16, 建议Bid $0.38)；「hoop earrings for women」(4单/CVR 22%/CPA $1.57, 建议Bid $0.37)；「flatback dangle chain earrings」(2单/CVR 200%/CPA $0.21, 建议Bid $0.45) 等共9个未精准词",
+      "target_object": "父ASIN B0GGQH7QLC｜新建/加入SP精准活动（来源:【广泛】E0049-二阶四黄词-0.33）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥19单且CPA≤$4.20",
+      "raw_terms": [
+        {
+          "term": "huggie hoops",
+          "orders": 5,
+          "same_orders": 5,
+          "clicks": 13,
+          "cost": 4.6,
+          "sales": 89.94,
+          "cpa": 0.92,
+          "cvr": 0.3846,
+          "cpc": 0.35,
+          "suggest_bid": 0.37,
+          "sources": [
+            "【广泛】E0049-二阶四黄词-0.33"
+          ]
+        },
+        {
+          "term": "gemqueen 5 pairs 14k gold plated hoop earring stacks, dainty earring set",
+          "orders": 4,
+          "same_orders": 3,
+          "clicks": 3,
+          "cost": 1.08,
+          "sales": 59.96,
+          "cpa": 0.27,
+          "cvr": 1.3333,
+          "cpc": 0.36,
+          "suggest_bid": 0.38,
+          "sources": [
+            "【自动】E0043-清库存-0.3-11"
+          ]
+        },
+        {
+          "term": "chain earrings",
+          "orders": 4,
+          "same_orders": 4,
+          "clicks": 13,
+          "cost": 4.64,
+          "sales": 59.96,
+          "cpa": 1.16,
+          "cvr": 0.3077,
+          "cpc": 0.36,
+          "suggest_bid": 0.38,
+          "sources": [
+            "【广泛】E0049-二阶四黄词-0.33"
+          ]
+        },
+        {
+          "term": "hoop earrings for women",
+          "orders": 4,
+          "same_orders": 2,
+          "clicks": 18,
+          "cost": 6.3,
+          "sales": 50.96,
+          "cpa": 1.57,
+          "cvr": 0.2222,
+          "cpc": 0.35,
+          "suggest_bid": 0.37,
+          "sources": [
+            "【广泛】E0049-二阶四黄词-0.33"
+          ]
+        },
+        {
+          "term": "flatback dangle chain earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 1,
+          "cost": 0.43,
+          "sales": 29.98,
+          "cpa": 0.21,
+          "cvr": 2.0,
+          "cpc": 0.43,
+          "suggest_bid": 0.45,
+          "sources": [
+            "【广泛】E0049-二阶四黄词-0.33"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0FR8WTBR4",
+      "product_name": "耶稣雕塑大十字架(N004)",
+      "owner": "孙子琴",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🔴(净利-16.0%/线10%,CPA $8.3/毛利$9.1)｜库存🟢(可售30d/绿线21d,在途252)｜口碑🟢(4.6★,30d退6.5%/红线10.8%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出1个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$9.1、CVR≥10%，可售30天充足）：「silver cross necklaces for men」(4单/CVR 40%/CPA $1.79, 建议Bid $0.76)",
+      "target_object": "父ASIN B0FR8WTBR4｜新建/加入SP精准活动（来源:【广泛】N003-0.7-1008）",
+      "single_action": "将上述 Top 1 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥4单且CPA≤$7.75",
+      "raw_terms": [
+        {
+          "term": "silver cross necklaces for men",
+          "orders": 4,
+          "same_orders": 2,
+          "clicks": 10,
+          "cost": 7.15,
+          "sales": 91.94,
+          "cpa": 1.79,
+          "cvr": 0.4,
+          "cpc": 0.72,
+          "suggest_bid": 0.76,
+          "sources": [
+            "【广泛】N003-0.7-1008"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8DLGLRX",
+      "product_name": "莫桑石开口耳钉",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🟡(净利1.9%/线10%,CPA $7.5/毛利$8.0)｜库存🟢(可售60d/绿线21d,在途816)｜口碑🔴(4.0★,30d退5.8%/红线6.7%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出1个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$8.0、CVR≥10%，可售60天充足）：「huggies earrings」(2单/CVR 200%/CPA $0.34, 建议Bid $0.70)",
+      "target_object": "父ASIN B0H8DLGLRX｜新建/加入SP精准活动（来源:【广泛】E0060-叠戴+场景-0.4-）",
+      "single_action": "将上述 Top 1 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥4单且CPA≤$6.79",
+      "raw_terms": [
+        {
+          "term": "huggies earrings",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 1,
+          "cost": 0.67,
+          "sales": 34.99,
+          "cpa": 0.34,
+          "cvr": 2.0,
+          "cpc": 0.67,
+          "suggest_bid": 0.7,
+          "sources": [
+            "【广泛】E0060-叠戴+场景-0.4-"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HBVH6BQK",
+      "product_name": "抓球器UK(P0001)",
+      "owner": "肖雨(21EU)",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🔴(净利6.2%/线10%,CPA £2.5/毛利£2.1)｜库存🟢(可售22d/绿线21d,在途106)｜口碑🟢(4.3★,30d退0.9%/红线5.1%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出2个未建精准的高转化词（均≥2单且CPA≤0.85×毛利£3.5、CVR≥10%，可售22天充足）：「piercing tool」(6单/CVR 40%/CPA £1.12, 建议Bid £0.47)；「earring tools for putting earrings in」(3单/CVR 30%/CPA £1.44, 建议Bid £0.45)",
+      "target_object": "父ASIN B0HBVH6BQK｜新建/加入SP精准活动（来源:【广泛】-P0001-抓球器-拓词-0.）",
+      "single_action": "将上述 Top 2 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥9单且CPA≤£2.93",
+      "raw_terms": [
+        {
+          "term": "piercing tool",
+          "orders": 6,
+          "same_orders": 6,
+          "clicks": 15,
+          "cost": 6.75,
+          "sales": 43.08,
+          "cpa": 1.12,
+          "cvr": 0.4,
+          "cpc": 0.45,
+          "suggest_bid": 0.47,
+          "sources": [
+            "【广泛】-P0001-抓球器-拓词-0."
+          ]
+        },
+        {
+          "term": "earring tools for putting earrings in",
+          "orders": 3,
+          "same_orders": 3,
+          "clicks": 10,
+          "cost": 4.33,
+          "sales": 23.28,
+          "cpa": 1.44,
+          "cvr": 0.3,
+          "cpc": 0.43,
+          "suggest_bid": 0.45,
+          "sources": [
+            "【广泛】-P0001-抓球器-拓词-0."
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0HBC6JHZT",
+      "product_name": "抓球器DE(P0001)",
+      "owner": "肖雨(21EU)",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利20.5%/线10%,CPA €1.5/毛利€2.8)｜库存🟡(可售18d/绿线30d,在途1778)｜口碑🔴(4.0★,30d退2.8%/红线5.1%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出5个未建精准的高转化词（均≥2单且CPA≤0.85×毛利€2.8、CVR≥10%，可售18天充足）：「piercing greifer für kugeln」(4单/CVR 36%/CPA €1.07, 建议Bid €0.41)；「kugelzange piercing」(2单/CVR 100%/CPA €0.39, 建议Bid €0.41)；「piercing tauschen werkzeug」(2单/CVR 100%/CPA €0.39, 建议Bid €0.41)；「piercingzange zum festhalten」(2单/CVR 50%/CPA €0.78, 建议Bid €0.41)；「piercing kugel greifer」(2单/CVR 33%/CPA €1.17, 建议Bid €0.41)",
+      "target_object": "父ASIN B0HBC6JHZT｜新建/加入SP精准活动（来源:【广泛】-P0001抓球器-拓词-0.3）",
+      "single_action": "将上述 Top 5 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥12单且CPA≤€2.34",
+      "raw_terms": [
+        {
+          "term": "piercing greifer für kugeln",
+          "orders": 4,
+          "same_orders": 3,
+          "clicks": 11,
+          "cost": 4.29,
+          "sales": 26.85,
+          "cpa": 1.07,
+          "cvr": 0.3636,
+          "cpc": 0.39,
+          "suggest_bid": 0.41,
+          "sources": [
+            "【广泛】-P0001抓球器-拓词-0.3"
+          ]
+        },
+        {
+          "term": "kugelzange piercing",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 2,
+          "cost": 0.78,
+          "sales": 11.74,
+          "cpa": 0.39,
+          "cvr": 1.0,
+          "cpc": 0.39,
+          "suggest_bid": 0.41,
+          "sources": [
+            "【广泛】-P0001抓球器-拓词-0.3"
+          ]
+        },
+        {
+          "term": "piercing tauschen werkzeug",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 2,
+          "cost": 0.78,
+          "sales": 11.74,
+          "cpa": 0.39,
+          "cvr": 1.0,
+          "cpc": 0.39,
+          "suggest_bid": 0.41,
+          "sources": [
+            "【广泛】-P0001抓球器-拓词-0.3"
+          ]
+        },
+        {
+          "term": "piercingzange zum festhalten",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 4,
+          "cost": 1.56,
+          "sales": 11.74,
+          "cpa": 0.78,
+          "cvr": 0.5,
+          "cpc": 0.39,
+          "suggest_bid": 0.41,
+          "sources": [
+            "【广泛】-P0001抓球器-拓词-0.3"
+          ]
+        },
+        {
+          "term": "piercing kugel greifer",
+          "orders": 2,
+          "same_orders": 2,
+          "clicks": 6,
+          "cost": 2.34,
+          "sales": 11.74,
+          "cpa": 1.17,
+          "cvr": 0.3333,
+          "cpc": 0.39,
+          "suggest_bid": 0.41,
+          "sources": [
+            "【广泛】-P0001抓球器-拓词-0.3"
+          ]
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0H3ZY61FH",
+      "product_name": "保定球健身球(H0001)",
+      "owner": "孙子琴",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·高转化词收割",
+      "source_batch": "v3.3-B2(新)",
+      "mission_stage": "长尾利润款",
+      "gate_summary": "利润🟡(净利26.0%/线10%,CPA $4.0/毛利$4.4)｜库存🟢(可售66d/绿线21d,在途1006)｜口碑🔴(4.9★,30d退12.1%/红线8.5%)",
+      "est_impact_usd": 30.0,
+      "trigger_evidence": "近14天从广泛/自动词挖出1个未建精准的高转化词（均≥2单且CPA≤0.85×毛利$4.4、CVR≥10%，可售66天充足）：「baoding balls」(3单/CVR 19%/CPA $2.93, 建议Bid $0.58)",
+      "target_object": "父ASIN B0H3ZY61FH｜新建/加入SP精准活动（来源:【自动】H0001-all-0.4-11）",
+      "single_action": "将上述 Top 1 个出单机会词加入【SP精准】活动单独卡位，初始 Bid 按各词实测 CPC×1.05 起投（保持单变量观察14天）",
+      "verify_kpi": "14日内精准活动承接该批词出单≥4单且CPA≤$3.75",
+      "raw_terms": [
+        {
+          "term": "baoding balls",
+          "orders": 3,
+          "same_orders": 2,
+          "clicks": 16,
+          "cost": 8.8,
+          "sales": 29.97,
+          "cpa": 2.93,
+          "cvr": 0.1875,
+          "cpc": 0.55,
+          "suggest_bid": 0.58,
+          "sources": [
+            "【自动】H0001-all-0.4-11"
+          ]
+        }
+      ]
+    }
+  ]
+}

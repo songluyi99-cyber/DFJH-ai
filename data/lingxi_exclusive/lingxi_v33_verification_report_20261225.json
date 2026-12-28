@@ -1,0 +1,27 @@
+{
+  "anchor_date": "2026-12-25",
+  "actioned_total": 274,
+  "silenced_3d_keys": 73,
+  "grade_counts": {
+    "🟢 T+7显著有效(已沉淀)": 90,
+    "🚫 已驳回/免验真": 55,
+    "⚪ 效果中性/持平": 12,
+    "🟡 初步改善(待T+7复核)": 32,
+    "⏳ 待T+3验真": 67,
+    "🔴 无效/恶化(需复盘)": 17,
+    "🟢 T+3显著有效": 1
+  },
+  "manager_focus_counts": {
+    "✅ 无需介入": 307,
+    "⚠️ 敷衍待补动作": 41,
+    "🔴 T+7恶化需复盘": 17,
+    "🔴 未处理P0": 17
+  },
+  "playbook_count": 90,
+  "playbook_pure_count": 12,
+  "playbook_multi_action_count": 78,
+  "pitfall_count": 17,
+  "s_tier_count": 47,
+  "a_tier_count": 43,
+  "ss_cache_date": "2026-12-24"
+}

@@ -1,0 +1,539 @@
+﻿国家,日期,,名称,Name,类型,,细节,,节日-EN,CN,销量,热卖月份
+美国,45292,周一,元旦,New Year's Day,国定假日,State Holiday,全部,,Summer,夏天,4572721023,"05,06,07"
+,45292,周一,元旦,New Year's Day,联邦假日,Federal Holiday,,,Winter,冬天,1912343534,"10,11,12"
+,45292,周一,观察到除夕夜,New Year's Eve observed,国定假日,State Holiday,"洛杉矶,密歇根州,威斯康星州",,xmas,圣诞节,1616016212,"10,11,12"
+,45297,周六,顿悟,Epiphany,基督教,Christian,,,Christmas
+,45298,星期日,东正教圣诞节,Orthodox Christmas Day,正统,Orthodox,,,Chrismas
+,45298,星期日,埃斯特尔·瑞尔日,Estelle Reel Day,国家纪念,State Observance,怀俄明州,,Chirstmas
+,45299,周一,新奥尔良战役,Battle of New Orleans,国家法定节假日,State Legal Holiday,路易斯安那州,,Fall,秋天,986435991,"10,12"
+,45304,周六,斯蒂芬·福斯特阵亡将士纪念日,Stephen Foster Memorial Day,纪念,Observance,,,Autumn
+,45305,星期日,东正教新年,Orthodox New Year,正统,Orthodox,,,Spring,春天,728295320
+,45306,周一,马丁·路德·金纪念日,Martin Luther King Jr. Day,联邦假日,Federal Holiday,,,Halloween,万圣节,667378646,"09,10"
+,45306,周一,马丁·路德·金纪念日,Martin Luther King Jr. Day,国定假日,State Holiday,全部,,Valentine's Day,情人节,261665072,1
+,45306,周一,罗伯特·E·李诞辰,Robert E. Lee's Birthday,国定假日,State Holiday,阿拉巴马州、密西西比州,,Valentine
+,45306,周一,爱达荷州人权日,Idaho Human Rights Day,国定假日,State Holiday,爱达荷州,,Festive,节日的,132607843
+,45306,周一,民权日,Civil Rights Day,国定假日,State Holiday,亚利桑那州、新罕布什尔州,,Festival
+,45310,星期五,罗伯特·E·李诞辰,Robert E. Lee's Birthday,国家法定节假日,State Legal Holiday,佛罗里达,,Easter,复活节,121425428,"02,03"
+,45310,星期五,国定假日,State Holiday,国家纪念,State Observance,乔治亚州,,Thankgiving,感恩节,96446803,"10,11"
+,45310,星期五,同盟英雄日,Confederate Heroes' Day,国定假日,State Holiday,德克萨斯州,,Thanksgiving
+,45316,周四,图比什瓦特/图布谢瓦特,Tu Bishvat/Tu B'Shevat,犹太节日,Jewish holiday,,,mother‘s day,母亲节,75106252,4
+,45320,周一,堪萨斯日,Kansas Day,国家纪念,State Observance,堪萨斯州,,mothers day
+,45323,周四,国家自由日,National Freedom Day,纪念,Observance,,,4th of july,七月四日,68420032,6
+,45323,周四,黑人历史月的第一天,First Day of Black History Month,每年每月的纪念活动,Annual Monthly Observance,,,Fourth of July
+,45324,星期五,土拨鼠日,Groundhog Day,纪念,Observance,,,New Year,新年,54481046,"11,12"
+,45324,星期五,农历新年,Lunar New Year,国家纪念,State Observance,科罗拉多州,,new years eve
+,45324,星期五,国服红日,National Wear Red Day,纪念,Observance,,,Irish,爱尔兰,51636807,2
+,45326,星期日,罗莎·帕克斯日,Rosa Parks Day,当地的庆祝活动,Local observance,加利福尼亚州、密苏里州,,Back to School,返校,40986766,"07,08"
+,45326,星期日,罗莎·帕克斯日,Rosa Parks Day,国家纪念,State Observance,纽约,,First day of school
+,45328,周二,罗纳德·里根日,Ronald Reagan Day,国家纪念,State Observance,加利福尼亚州,,carnival,狂欢,34519132
+,45329,周三,伊斯拉和米拉吉,Isra and Mi'raj,穆斯林,Muslim,,,fathers day,父亲节,21741835,"05,06"
+,45329,周三,全国女孩和妇女运动日,National Girls and Women in Sports Day,纪念,Observance,,,Father’s Day
+,45332,周六,农历新年,Lunar New Year,纪念,Observance,,,independence Day,独立日,17996055,6
+,45333,星期日,超级碗,Super Bowl,体育赛事,Sporting event,,,fiesta,嘉年华,14122267
+,45334,周一,林肯的生日,Lincoln's Birthday,国定假日,State Holiday,康涅狄格州、伊利诺伊州、密苏里州、纽约州,,mardi gras,狂欢节,10195961,"01,02"
+,45334,周一,林肯的生日,Lincoln's Birthday,国家法定节假日,State Legal Holiday,佛罗里达,,memorial day,纪念日,8228105,"05,06"
+,45334,周一,乔治亚日,Georgia Day,国家纪念,State Observance,乔治亚州,,st.patricks day,圣帕特里克节,7935164,"02,03"
+,45335,周二,忏悔星期二/狂欢节,Shrove Tuesday/Mardi Gras,国定假日,State Holiday,阿拉巴马州*、佛罗里达州**、洛杉矶、女士**,,st patricks day
+,45335,周二,忏悔星期二/狂欢节,Shrove Tuesday/Mardi Gras,纪念，基督教,"Observance, Christian",,,Hanukkah,光明节,6001762,"11,12"
+,45336,周三,圣灰星期三,Ash Wednesday,基督教,Christian,,,Chanukah
+,45336,周三,情人节,Valentine's Day,纪念,Observance,,,Oktoberfest,慕尼黑啤酒节,3493339,"08,09,10"
+,45336,周三,建州日,Statehood Day,当地的庆祝活动,Local observance,亚利桑那,,cinco de mayo,五月五日节,3433307,4
+,45337,周四,苏珊·B·安东尼诞辰,Susan B. Anthony's Birthday,国家纪念,State Observance,科罗拉多州、佛罗里达州、纽约州、威斯康星州,,day of the dead,亡灵节,3139617,"09,10"
+,45338,星期五,伊丽莎白·佩拉特罗维奇日,Elizabeth Peratrovich Day,国家纪念,State Observance,阿拉斯加州,,Ramadan,斋月,2931070,3
+,45341,周一,总统日,Presidents' Day,联邦假日,Federal Holiday,,,eid mubarak,开斋节,2213421,3
+,45341,周一,总统日,Presidents' Day,国定假日,State Holiday,除特拉华州、佛罗里达州、佐治亚州、爱荷华州、堪萨斯州、肯塔基州、洛杉矶、北卡罗来纳州、罗德岛州、威斯康星州以外的所有州,,Eid
+,45341,周一,总统日,Presidents' Day,国家法定节假日,State Legal Holiday,堪萨斯州、肯塔基州、路易斯安那州、北卡罗来纳州、罗德岛州、威斯康星州,,Diwali,排灯节,1787751,"09,10"
+,45341,周一,黛西·加特森·贝茨日,Daisy Gatson Bates Day,国定假日,State Holiday,阿肯色州,,Veterans Day,退伍军人节,1432584,6
+,45347,星期日,非裔美国科学家和发明家日,African-American Scientist and Inventor Day,国家纪念,State Observance,弗吉尼亚州,,Passover,逾越节,1364680,3
+,45347,星期日,乔治·罗杰斯·克拉克日,George Rogers Clark Day,国家纪念,State Observance,印第安纳州,,Midsummer,盛夏,910459
+,45350,周三,莱纳斯·鲍林日,Linus Pauling Day,当地的庆祝活动,Local observance,俄勒冈州,,Juneteenth,六月节,789553,"05,06"
+,45352,星期五,圣大卫日,St. David's Day,纪念，基督教,"Observance, Christian",,,boss day,老板日,745800,12
+,45352,星期五,阅读美国日,Read Across America Day,纪念,Observance,,,black history month,黑人历史月,700402,"01,02"
+,45352,星期五,员工感谢日,Employee Appreciation Day,纪念,Observance,,,labor day,劳动节,673121,"06,08"
+,45352,星期五,妇女历史月的第一天,First Day of Women's History Month,每年每月的纪念活动,Annual Monthly Observance,,,labor day
+,45352,星期五,爱尔兰裔美国人传统月的第一天,First Day of Irish American Heritage Month,每年每月的纪念活动,Annual Monthly Observance,,,Sweetest Day,最甜蜜的一天,390676,1
+,45353,周六,德克萨斯州独立日,Texas Independence Day,国定假日,State Holiday,德克萨斯州,,Wintertime,冬季,390304,"11,12"
+,45355,周一,卡西米尔普拉斯基日,Casimir Pulaski Day,国家纪念,State Observance,威斯康星州,,Holi,印度人的霍利节，也叫胡里节,373075,2
+,45355,周一,卡西米尔普拉斯基日,Casimir Pulaski Day,国家纪念,State Observance,伊利诺伊州、印第安纳州,,coachella,科切拉音乐节,335357,"04,05,07,08"
+,45356,周二,镇会议日,Town Meeting Day,国定假日,State Holiday,佛蒙特,,flag day,六月节（卖旗日）,303060,"05,06"
+,45359,星期五,摩诃湿婆夜,Maha Shivaratri,印度教假期,Hindu Holiday,,,Juneteenth Day
+,45361,星期日,夏令时开始,Daylight Saving Time starts,时钟更改/夏令时,Clock change/Daylight Saving Time,,,Kwanzaa,宽扎节,255330,"11,12"
+,45362,周一,斋月开始（暂定日期）,Ramadan Starts (Tentative Date),穆斯林,Muslim,,,grandparents day,祖父母节,237921,"04,08"
+,45368,星期日,圣帕特里克节,St. Patrick's Day,纪念，基督教,"Observance, Christian",,,Superbowl,超级碗,228156,"01,02"
+,45368,星期日,疏散日,Evacuation Day,国定假日,State Holiday,马萨诸塞州*,,rosh hashanah,犹太新年,99992,8
+,45369,周一,遵守疏散日,Evacuation Day observed,国定假日,State Holiday,马萨诸塞州*,,eid al adha,宰牲节,41719,"10,03,06"
+,45370,周二,三月春分,March Equinox,季节,Season,,,sukkot,住棚节,39094,8
+,45375,星期日,棕枝主日,Palm Sunday,基督教,Christian,,,Remembrance Day,国殇纪念日,26862,"10,05,08"
+,45375,星期日,普珥节,Purim,犹太节日,Jewish holiday,,,Columbus Day,哥伦布日,18572,"01,08"
+,45376,周一,洒红节,Holi,印度教假期,Hindu Holiday,,,Black Friday,黑色星期五,14766,11
+,45376,周一,马里兰日,Maryland Day,当地的庆祝活动,Local observance,马里兰州,,Literacy Day,扫盲日,334
+,45376,周一,苏厄德日,Seward's Day,国定假日,State Holiday,阿拉斯加州
+,45377,周二,乔纳·库希奥·卡拉尼阿诺尔王子日,Prince Jonah Kuhio Kalanianaole Day,国定假日,State Holiday,夏威夷
+,45379,周四,濯足节,Maundy Thursday,基督教,Christian
+,45380,星期五,耶稣受难日,Good Friday,国定假日,State Holiday,康涅狄格州、特拉华州、夏威夷州、印第安纳州、肯塔基州、路易斯安那州、北卡罗来纳州、北达科他州、新泽西州、田纳西州、德克萨斯州***
+,45380,星期五,国定假日,State Holiday,国定假日,State Holiday,乔治亚州
+,45380,星期五,全国越南战争退伍军人日,National Vietnam War Veterans Day,纪念,Observance
+,45381,周六,圣周六,Holy Saturday,基督教,Christian
+,45381,周六,怀俄明州退伍军人欢迎回家日,Wyoming Veterans Welcome Home Day,国家纪念,State Observance,怀俄明州
+,45381,周六,医生节,Doctors' Day,纪念,Observance
+,45381,周六,越南退伍军人节,Vietnam Veterans Day,国家纪念,State Observance,特拉华州、西弗吉尼亚州
+,45382,星期日,复活节,Easter Sunday,纪念，基督教,"Observance, Christian"
+,45382,星期日,塞萨尔·查韦斯日,César Chávez Day,国定假日,State Holiday,AZ*、CO***、MI*、NM*、NV*、TX***、UT*、WA*、WI*
+,45382,星期日,塞萨尔·查韦斯日,César Chávez Day,国定假日,State Holiday,加利福尼亚州
+,45383,周一,复活节星期一,Easter Monday,纪念，基督教,"Observance, Christian"
+,45383,周一,塞萨尔·查韦斯·戴伊（替补）,César Chávez Day (substitute),国定假日,State Holiday,加利福尼亚州
+,45384,周二,佛罗里达州帕斯卡日,Pascua Florida Day,当地的庆祝活动,Local observance,佛罗里达
+,45387,星期五,莱拉特盖德尔,Lailat al-Qadr,穆斯林,Muslim
+,45388,周六,全国格子呢日,National Tartan Day,纪念,Observance
+,45391,周二,国家图书馆工人节,National Library Workers' Day,纪念,Observance
+,45392,周三,开斋节（暂定日期）,Eid al-Fitr (Tentative Date),穆斯林,Muslim
+,45395,周六,托马斯·杰斐逊诞辰,Thomas Jefferson's Birthday,纪念,Observance
+,45397,周一,纳税日,Tax Day,纪念,Observance
+,45397,周一,达米安·戴神父,Father Damien Day,当地的庆祝活动,Local observance,夏威夷
+,45397,周一,爱国者日,Patriots' Day,国定假日,State Holiday,缅因州、马萨诸塞州
+,45397,周一,波士顿马拉松,Boston Marathon,体育赛事,Sporting event
+,45398,周二,解放日,Emancipation Day,国定假日,State Holiday,直流
+,45401,星期五,植树节,Arbor Day,国家纪念,State Observance,科罗拉多州
+,45403,星期日,圣哈辛托日,San Jacinto Day,国定假日,State Holiday,德克萨斯州
+,45404,周一,逾越节前夕,Passover Eve,犹太节日,Jewish holiday
+,45404,周一,俄克拉荷马日,Oklahoma Day,当地的庆祝活动,Local observance,俄克拉荷马州
+,45404,周一,同盟阵亡将士纪念日,Confederate Memorial Day,国定假日,State Holiday,阿拉巴马州
+,45405,周二,逾越节（第一天）,Passover (first day),犹太节日,Jewish holiday
+,45406,周三,行政专业人员日,Administrative Professionals Day,纪念,Observance
+,45407,周四,带我们的女儿和儿子去上班日,Take our Daughters and Sons to Work Day,纪念,Observance
+,45408,星期五,植树节,Arbor Day,国定假日,State Holiday,内布拉斯加州
+,45408,星期五,植树节,Arbor Day,国家纪念,State Observance,特拉华州
+,45408,星期五,同盟阵亡将士纪念日,Confederate Memorial Day,国家法定节假日,State Legal Holiday,佛罗里达
+,45408,星期五,国定假日,State Holiday,国家纪念,State Observance,乔治亚州
+,45411,周一,植树节,Arbor Day,国家纪念,State Observance,怀俄明州
+,45411,周一,同盟阵亡将士纪念日,Confederate Memorial Day,国定假日,State Holiday,密西西比州
+,45412,周二,逾越节的最后一天,Last Day of Passover,犹太节日,Jewish holiday
+,45413,周三,法律日,Law Day,纪念,Observance
+,45413,周三,忠诚日,Loyalty Day,纪念,Observance
+,45413,周三,雷戴,Lei Day,当地的庆祝活动,Local observance,夏威夷
+,45413,周三,军事欣赏月的第一天,First Day of Military Appreciation Month,每年每月的纪念活动,Annual Monthly Observance
+,45413,周三,亚太裔美国人传统月的第一天,First Day of Asian Pacific American Heritage Month,每年每月的纪念活动,Annual Monthly Observance
+,45413,周三,美国犹太传统月的第一天,First Day of Jewish American Heritage Month,每年每月的纪念活动,Annual Monthly Observance
+,45414,周四,国庆祈祷日,National Day of Prayer,纪念,Observance
+,45414,周四,西弗吉尼亚州祈祷日,West Virginia Day of Prayer,国家纪念,State Observance,西弗吉尼亚
+,45415,星期五,东正教耶稣受难日,Orthodox Good Friday,正统,Orthodox
+,45415,星期五,肯塔基奥克斯,Kentucky Oaks,体育赛事,Sporting event
+,45416,周六,东正教圣周六,Orthodox Holy Saturday,正统,Orthodox
+,45416,周六,肯特州立枪击事件纪念活动,Kent State Shootings Remembrance,当地的庆祝活动,Local observance,俄亥俄州
+,45416,周六,肯塔基德比,Kentucky Derby,体育赛事,Sporting event
+,45416,周六,罗德岛州独立日,Rhode Island Independence Day,当地的庆祝活动,Local observance,罗德岛
+,45416,周六,全国爆炸物处理 (EOD) 日,National Explosive Ordnance Disposal (EOD) Day,纪念,Observance
+,45417,星期日,东正教复活节,Orthodox Easter,正统,Orthodox
+,45417,星期日,五月五日节,Cinco de Mayo,纪念,Observance
+,45418,周一,赎罪日,Yom HaShoah,犹太人纪念活动,Jewish commemoration
+,45418,周一,东正教复活节星期一,Orthodox Easter Monday,正统,Orthodox
+,45418,周一,全国护士日,National Nurses Day,纪念,Observance
+,45419,周二,全国教师感谢日,National Teacher Appreciation Day,纪念,Observance
+,45420,周三,杜鲁门日,Truman Day,国定假日,State Holiday,密苏里州
+,45420,周三,欧洲胜利日,Victory in Europe Day,纪念,Observance
+,45421,周四,耶稣升天节,Ascension Day,基督教,Christian
+,45422,星期五,同盟阵亡将士纪念日,Confederate Memorial Day,国定假日,State Holiday,南卡罗来纳
+,45422,星期五,同盟阵亡将士纪念日,Confederate Memorial Day,当地的庆祝活动,Local observance,北卡罗来纳
+,45422,星期五,美洲原住民日,Native American Day,国家纪念,State Observance,怀俄明州
+,45422,星期五,军人配偶感谢日,Military Spouse Appreciation Day,国家纪念,State Observance,特拉华州
+,45422,星期五,军人配偶感谢日,Military Spouse Appreciation Day,纪念,Observance
+,45424,星期日,母亲节,Mother's Day,纪念,Observance
+,45424,星期日,母亲节,Mother's Day,国定假日,State Holiday,亚利桑那
+,45426,周二,赎罪日,Yom Ha'atzmaut,犹太节日,Jewish holiday
+,45426,周二,初选日,Primary Election Day,国定假日,State Holiday,西弗吉尼亚
+,45427,周三,和平官员阵亡将士纪念日,Peace Officers Memorial Day,纪念,Observance
+,45429,星期五,国防交通日,National Defense Transportation Day,纪念,Observance
+,45430,周六,公共土地日,Public Lands Day,国家纪念,State Observance,科罗拉多州
+,45430,周六,武装部队日,Armed Forces Day,纪念,Observance
+,45430,周六,普利克内斯锦标赛,Preakness Stakes,体育赛事,Sporting event
+,45431,星期日,五旬节,Pentecost,基督教,Christian
+,45432,周一,圣灵降临节星期一,Whit Monday,基督教,Christian
+,45434,周三,儿童日紧急医疗服务,Emergency Medical Services for Children Day,纪念,Observance
+,45434,周三,国家海事日,National Maritime Day,纪念,Observance
+,45434,周三,哈维米尔克日,Harvey Milk Day,当地的庆祝活动,Local observance,加利福尼亚州
+,45437,周六,全国失踪儿童节,National Missing Children's Day,纪念,Observance
+,45438,星期日,三一主日,Trinity Sunday,基督教,Christian
+,45438,星期日,滞后巴奥默,Lag BaOmer,犹太节日,Jewish holiday
+,45439,周一,纪念日,Memorial Day,联邦假日,Federal Holiday
+,45439,周一,装饰日,Decoration Day,国定假日,State Holiday,阿拉巴马州、阿拉巴马州、阿拉巴马州、亚利桑那州、加利福尼亚州
+,45439,周一,杰斐逊·戴维斯诞辰,Jefferson Davis' Birthday,当地的庆祝活动,Local observance,密西西比州
+,45442,周四,科珀斯克里斯蒂,Corpus Christi,基督教,Christian
+,45444,周六,骄傲月的第一天,First Day of Pride Month,每年每月的纪念活动,Annual Monthly Observance
+,45444,周六,加勒比美洲传统月的第一天,First Day of Caribbean-American Heritage Month,每年每月的纪念活动,Annual Monthly Observance
+,45444,周六,建州日,Statehood Day,当地的庆祝活动,Local observance,肯塔基州、田纳西州
+,45445,星期日,美洲原住民日,Native American Day,国定假日,State Holiday,亚利桑那
+,45446,周一,杰斐逊·戴维斯诞辰,Jefferson Davis' Birthday,当地的庆祝活动,Local observance,佛罗里达
+,45446,周一,杰斐逊·戴维斯诞辰,Jefferson Davis' Birthday,国定假日,State Holiday,阿拉巴马州
+,45449,周四,诺曼底登陆日,D-Day,纪念,Observance
+,45451,周六,贝尔蒙特锦标赛,Belmont Stakes,体育赛事,Sporting event
+,45452,星期日,儿童节,Children’s Day,纪念,Observance
+,45454,周二,卡美哈美哈日,Kamehameha Day,国定假日,State Holiday,夏威夷
+,45455,周三,五旬节,Shavuot,犹太节日,Jewish holiday
+,45455,周三,爱的一天,Loving Day,纪念,Observance
+,45457,星期五,陆军生日,Army Birthday,纪念,Observance
+,45457,星期五,国旗纪念日,Flag Day,纪念,Observance
+,45457,星期五,六月节,Juneteenth,国定假日,State Holiday,路易斯安那州
+,45458,周六,六月节,Juneteenth Day,国家纪念,State Observance,AK、AR、CA、LA、MI、MT、OK、VT
+,45459,星期日,父亲节,Father's Day,国定假日,State Holiday,亚利桑那
+,45459,星期日,父亲节,Father's Day,纪念,Observance
+,45460,周一,古尔邦节（暂定日期）,Eid al-Adha (Tentative Date),穆斯林,Muslim
+,45460,周一,邦克山日,Bunker Hill Day,当地假期,Local holiday,马萨诸塞州*
+,45460,周一,六月自由日（替补）,Juneteenth Freedom Day (substitute),国定假日,State Holiday,犹他州
+,45462,周三,六月节,Juneteenth,联邦假日,Federal Holiday
+,45462,周三,六月十一全国自由日,Juneteenth National Freedom Day,国家纪念,State Observance,19 个州
+,45462,周三,六月节,Juneteenth Day,国定假日,State Holiday,18 个州
+,45462,周三,六月节,Juneteenth,国家纪念,State Observance,北卡罗来纳州、西弗吉尼亚州
+,45462,周三,六月十六自由日,Juneteenth Freedom Day,国定假日,State Holiday,犹他州
+,45462,周三,解放日,Emancipation Day,国定假日,State Holiday,德克萨斯州
+,45463,周四,西弗吉尼亚日,West Virginia Day,国定假日,State Holiday,西弗吉尼亚
+,45463,周四,美国鹰日,American Eagle Day,纪念,Observance
+,45463,周四,六月至日,June Solstice,季节,Season
+,45464,星期五,六月节,Juneteenth Day,国定假日,State Holiday,新泽西州
+,45471,星期五,卡罗莱纳日,Carolina Day,国家纪念,State Observance,南卡罗来纳
+,45477,周四,独立日,Independence Day,国定假日,State Holiday,阿拉巴马州、阿拉巴马州、阿肯色州、亚利桑那州、加利福尼亚州、OK
+,45477,周四,独立日,Independence Day,联邦假日,Federal Holiday
+,45481,周一,穆哈兰姆（暂定日期）,Muharram (Tentative Date),穆斯林,Muslim
+,45486,周六,内森·贝德福德·福雷斯特·日,Nathan Bedford Forrest Day,当地的庆祝活动,Local observance,田纳西州
+,45487,星期日,巴士底日,Bastille Day,纪念,Observance
+,45489,周二,农村交通日,Rural Transit Day,纪念,Observance
+,45490,周三,阿修罗（暂定日期）,Ashura (Tentative Date),穆斯林,Muslim
+,45497,周三,先锋日,Pioneer Day,国定假日,State Holiday,犹他州
+,45500,周六,朝鲜战争退伍军人表彰日,Korean War Veteran Recognition Day,国家纪念,State Observance,西弗吉尼亚
+,45500,周六,全国朝鲜战争退伍军人停战日,National Korean War Veterans Armistice Day,纪念,Observance
+,45501,星期日,父母节,Parents' Day,纪念,Observance
+,8 月 1 日,周四,科罗拉多日,Colorado Day,国家纪念,State Observance,科罗拉多州
+,8 月 4 日,星期日,海岸警卫队生日,Coast Guard Birthday,纪念,Observance
+,8 月 4 日,星期日,巴拉克·奥巴马日,Barack Obama Day,纪念,Observance,伊利诺伊州
+,8 月 4 日,星期日,美国家庭日,American Family Day,国定假日,State Holiday,亚利桑那
+,8 月 7 日,周三,紫心勋章日,Purple Heart Day,国家纪念,State Observance,西弗吉尼亚州、怀俄明州
+,8 月 7 日,周三,紫心勋章日,Purple Heart Day,纪念,Observance
+,8 月 12 日,周一,胜利日,Victory Day,国定假日,State Holiday,罗德岛
+,8 月 13 日,周二,蒂莎·巴夫,Tisha B'Av,犹太节日,Jewish holiday
+,45519,周四,圣母升天,Assumption of Mary,基督教,Christian
+,45520,星期五,夏威夷建州日,Hawaii Statehood Day,国定假日,State Holiday,夏威夷
+,45520,星期五,本宁顿战役日,Bennington Battle Day,国定假日,State Holiday,佛蒙特
+,8 月 18 日,星期日,全国纳瓦霍语密码对话者日,National Navajo Code Talkers Day,国定假日,State Holiday,亚利桑那
+,8 月 18 日,星期日,全国老年人日,National Senior Citizens Day,纪念,Observance
+,8 月 19 日,周一,罗刹班丹,Raksha Bandhan,印度教假期,Hindu Holiday
+,8 月 19 日,周一,全国航空日,National Aviation Day,纪念,Observance
+,45530,周一,建摩斯达密,Janmashtami,印度教假期,Hindu Holiday
+,45530,周一,苏珊·B·安东尼·戴,Susan B. Anthony Day,国家纪念,State Observance,马萨诸塞州
+,45530,周一,妇女平等日,Women's Equality Day,纪念,Observance
+,45531,周二,林登·贝恩斯·约翰逊·戴,Lyndon Baines Johnson Day,国定假日,State Holiday,德克萨斯州
+,45537,周一,劳动节,Labor Day,国定假日,State Holiday,全部
+,45537,周一,劳动节,Labor Day,联邦假日,Federal Holiday
+,45541,星期五,加内什·查图蒂,Ganesh Chaturthi,印度教假期,Hindu Holiday
+,45542,周六,卡尔·加纳联邦土地清洁日,Carl Garner Federal Lands Cleanup Day,纪念,Observance
+,45542,周六,美洲原住民日,Native American Day,国家纪念,State Observance,特拉华州
+,45543,星期日,全国祖父母节,National Grandparents Day,纪念,Observance
+,45544,周一,加州入学日,California Admission Day,国定假日,State Holiday,加利福尼亚州*
+,45546,周三,急救人员日,First Responders Day,国家纪念,State Observance,北卡罗来纳
+,45546,周三,爱国者日,Patriot Day,国家纪念,State Observance,阿拉斯加州
+,45546,周三,爱国者日,Patriot Day,纪念,Observance
+,45550,星期日,全国西班牙裔遗产月的第一天,First Day of National Hispanic Heritage Month,每年每月的纪念活动,Annual Monthly Observance
+,45550,星期日,宪法纪念日,Constitution Commemoration Day,国定假日,State Holiday,亚利桑那
+,45551,周一,先知诞辰（暂定日期）,The Prophet's Birthday (Tentative Date),穆斯林,Muslim
+,45552,周二,宪法日和公民日,Constitution Day and Citizenship Day,纪念,Observance
+,45553,周三,空军生日,Air Force Birthday,纪念,Observance
+,45555,星期五,全国战俘/失踪人员表彰日,National POW/MIA Recognition Day,纪念,Observance
+,45557,星期日,解放日,Emancipation Day,当地的庆祝活动,Local observance,俄亥俄州
+,45557,星期日,九月春分,September Equinox,季节,Season
+,45558,周一,美国印第安人日,American Indian Day,国家纪念,State Observance,田纳西州
+,45562,星期五,美洲原住民日,Native American Day,国家纪念,State Observance,加利福尼亚州、内华达州
+,45562,星期五,美洲印第安人遗产日,American Indian Heritage Day,国家纪念,State Observance,蒙大拿州、德克萨斯州
+,45562,星期五,密歇根印第安人日,Michigan Indian Day,国家纪念,State Observance,密歇根州
+,45563,周六,公共土地日,Public Lands Day,国家纪念,State Observance,怀俄明州
+,45563,周六,全国公共土地日,National Public Lands Day,纪念,Observance
+,45564,星期日,金星母亲节,Gold Star Mother's Day,纪念,Observance
+,10 月 3 日,周四,九夜,Navratri,印度教假期,Hindu Holiday
+,10 月 3 日,周四,犹太新年,Rosh Hashana,犹太节日,Jewish holiday
+,10 月 3 日,周四,犹太新年,Rosh Hashana,国定假日,State Holiday,德克萨斯州***
+,10 月 4 日,星期五,阿西西圣方济各盛宴,Feast of St Francis of Assisi,基督教,Christian
+,10 月 6 日,星期日,德国美国日,German American Day,纪念,Observance
+,10 月 7 日,周一,弗朗西斯·泽维尔·卡布里尼日,Frances Xavier Cabrini Day,国定假日,State Holiday,科罗拉多州
+,10 月 7 日,周一,儿童健康日,Child Health Day,纪念,Observance
+,10 月 9 日,周三,莱夫·埃里克森日,Leif Erikson Day,纪念,Observance
+,10 月 9 日,周三,莱夫·埃里克森日,Leif Erikson Day,当地的庆祝活动,Local observance,科罗拉多州
+,10 月 11 日,星期五,卡西米尔普拉斯基日,Casimir Pulaski Day,国家纪念,State Observance,"麻省,密歇根州, RI"
+,10 月 12 日,周六,十胜节,Dussehra,印度教假期,Hindu Holiday
+,10 月 12 日,周六,赎罪日,Yom Kippur,犹太节日,Jewish holiday
+,10 月 12 日,周六,罗伯特·E·李诞辰,Robert E. Lee's Birthday,国家纪念,State Observance,阿肯色州
+,10 月 12 日,周六,赎罪日,Yom Kippur,国定假日,State Holiday,德克萨斯州***
+,10 月 13 日,星期日,海军生日,Navy Birthday,纪念,Observance
+,10 月 13 日,星期日,芝加哥马拉松（暂定日期）,Chicago Marathon (Tentative Date),体育赛事,Sporting event
+,10 月 14 日,周一,哥伦布日,Columbus Day,国家法定节假日,State Legal Holiday,田纳西州
+,10 月 14 日,周一,哥伦布日,Columbus Day,国定假日,State Holiday,22 个州
+,10 月 14 日,周一,哥伦布日,Columbus Day,联邦假日,Federal Holiday
+,10 月 14 日,周一,兄弟日,Fraternal Day,国定假日,State Holiday,阿拉巴马州
+,10 月 14 日,周一,约克镇胜利日,Yorktown Victory Day,国定假日,State Holiday,弗吉尼亚州
+,10 月 14 日,周一,发现者日,Discoverers’ Day,国家纪念,State Observance,夏威夷
+,10 月 14 日,周一,美洲原住民日,Native American Day,国家纪念,State Observance,俄克拉荷马州
+,10 月 14 日,周一,美洲原住民日,Native American Day,国定假日,State Holiday,南达科他州
+,10 月 14 日,周一,原住民日,Indigenous People's Day,国家纪念,State Observance,28 个州
+,10 月 14 日,周一,原住民日,Indigenous People's Day,国定假日,State Holiday,直流、ME、NE、NM
+,10 月 14 日,周一,原住民日（暂定日期）,Indigenous People's Day (Tentative Date),国家纪念,State Observance,密歇根州、明尼苏达州
+,10 月 14 日,周一,美洲印第安人遗产日,American Indian Heritage Day,国定假日,State Holiday,阿拉巴马州
+,10 月 15 日,周二,白手杖安全日,White Cane Safety Day,纪念,Observance
+,10 月 16 日,周三,老板节,Boss's Day,纪念,Observance
+,10 月 17 日,周四,住棚节第一天,First Day of Sukkot,犹太节日,Jewish holiday
+,10 月 18 日,星期五,阿拉斯加日,Alaska Day,国定假日,State Holiday,阿拉斯加州
+,10 月 19 日,周六,最甜蜜的一天,Sweetest Day,纪念,Observance,13 个州
+,10 月 23 日,周三,住棚节的最后一天,Last Day of Sukkot,犹太节日,Jewish holiday
+,10 月 24 日,周四,施米尼·阿泽雷特,Shmini Atzeret,犹太节日,Jewish holiday
+,10 月 25 日,星期五,辛查托拉,Simchat Torah,犹太节日,Jewish holiday
+,10 月 25 日,星期五,内华达日,Nevada Day,国定假日,State Holiday,内华达州
+,10 月 31 日,周四,排灯节/屠妖节,Diwali/Deepavali,印度教假期,Hindu Holiday
+,10 月 31 日,周四,万圣节,Halloween,纪念,Observance
+,11 月 1 日,星期五,万圣节,All Saints' Day,基督教,Christian
+,11 月 1 日,星期五,美洲原住民传统月的第一天,First Day of Native American Heritage Month,每年每月的纪念活动,Annual Monthly Observance
+,11 月 2 日,周六,万灵节,All Souls' Day,基督教,Christian
+,11 月 3 日,星期日,纽约市马拉松,New York City Marathon,体育赛事,Sporting event
+,11 月 3 日,星期日,夏令时结束,Daylight Saving Time ends,时钟更改/夏令时,Clock change/Daylight Saving Time
+,11 月 5 日,周二,选举日（大选）,Election Day (General Election),纪念,Observance
+,11 月 5 日,周二,选举日,Election Day,国定假日,State Holiday,12 个州
+,11 月 5 日,周二,苏珊·B·安东尼·戴,Susan B. Anthony Day,国家纪念,State Observance,西弗吉尼亚
+,11 月 7 日,周四,返回日,Return Day,国定假日,State Holiday,特拉华州*
+,11 月 10 日,星期日,海军陆战队生日,Marine Corps Birthday,纪念,Observance
+,11 月 11 日,周一,巴拉克·奥巴马日,Barack Obama Day,当地的庆祝活动,Local observance,阿拉巴马州**
+,11 月 11 日,周一,退伍军人节,Veterans Day,联邦假日,Federal Holiday
+,11 月 11 日,周一,退伍军人节,Veterans Day,国定假日,State Holiday,除马萨诸塞州、怀俄明州以外的所有地区
+,11 月 19 日,周二,乔治·罗杰斯·克拉克日,George Rogers Clark Day,国家纪念,State Observance,俄亥俄州
+,11 月 28 日,周四,感恩节,Thanksgiving Day,联邦假日,Federal Holiday
+,11 月 28 日,周四,感恩节,Thanksgiving Day,国定假日,State Holiday,全部
+,11 月 29 日,星期五,内莉·泰洛·罗斯诞辰,Nellie Tayloe Ross's Birthday,国家纪念,State Observance,怀俄明州
+,11 月 29 日,星期五,国定假日,State Holiday,国定假日,State Holiday,乔治亚州
+,11 月 29 日,星期五,总统日,Presidents' Day,国定假日,State Holiday,新墨西哥
+,11 月 29 日,星期五,林肯诞辰/林肯日,Lincoln's Birthday/Lincoln's Day,国定假日,State Holiday,印第安纳州
+,11 月 29 日,星期五,感恩节后一天,Day After Thanksgiving,国定假日,State Holiday,22 个州
+,11 月 29 日,星期五,黑色星期五,Black Friday,纪念,Observance
+,11 月 29 日,星期五,美洲印第安人遗产日,American Indian Heritage Day,国定假日,State Holiday,马里兰州
+,11 月 29 日,星期五,美洲原住民遗产日,Native American Heritage Day,纪念,Observance
+,11 月 29 日,星期五,美洲原住民遗产日,Native American Heritage Day,国定假日,State Holiday,华盛顿
+,12 月 1 日,星期日,将临期第一主日,First Sunday of Advent,基督教,Christian
+,12 月 1 日,星期日,罗莎·帕克斯日,Rosa Parks Day,当地的庆祝活动,Local observance,俄亥俄州
+,12 月 1 日,星期日,罗莎·帕克斯日,Rosa Parks Day,国家纪念,State Observance,阿拉巴马州
+,12 月 2 日,周一,网络星期一,Cyber Monday,纪念,Observance
+,12 月 3 日,周二,周二奉献,Giving Tuesday,纪念,Observance
+,45632,星期五,圣尼古拉斯日,St Nicholas Day,纪念,Observance
+,12 月 7 日,周六,珍珠港事件纪念日,Pearl Harbor Remembrance Day,纪念,Observance
+,12 月 7 日,周六,珍珠港事件纪念日,Pearl Harbor Remembrance Day,国家纪念,State Observance,阿拉斯加、怀俄明州
+,12 月 7 日,周六,特拉华日,Delaware Day,国家纪念,State Observance,特拉华州
+,12 月 9 日,周一,圣母无染原罪节,Feast of the Immaculate Conception,基督教,Christian
+,45636,周二,怀俄明日,Wyoming Day,国家纪念,State Observance,怀俄明州
+,12 月 12 日,周四,瓜达卢佩圣母节,Feast of Our Lady of Guadalupe,基督教,Christian
+,12 月 13 日,星期五,国民警卫队生日,National Guard Birthday,纪念,Observance
+,12 月 15 日,星期日,权利法案日,Bill of Rights Day,纪念,Observance
+,12 月 17 日,周二,泛美航空日,Pan American Aviation Day,纪念,Observance
+,12 月 17 日,周二,莱特兄弟日,Wright Brothers Day,纪念,Observance
+,12 月 21 日,周六,十二月至日,December Solstice,季节,Season
+,12 月 24 日,周二,圣诞节前夕,Christmas Eve,纪念，基督教,"Observance, Christian"
+,12 月 24 日,周二,圣诞节前夕,Christmas Eve,国定假日,State Holiday,AR、KS*、KY、MI、NC、ND、OK、SC、TX、VA*、WI
+,45651,周三,圣诞节,Christmas Day,联邦假日,Federal Holiday
+,45651,周三,圣诞节,Christmas Day,国定假日,State Holiday,全部
+,45652,周四,光明节/光明节（第一天）,Chanukah/Hanukkah (first day),犹太节日,Jewish holiday
+,45652,周四,宽扎节（第一天）,Kwanzaa (first day),纪念,Observance
+,45652,周四,圣诞节后一天,Day After Christmas Day,国定假日,State Holiday,"堪萨斯州,北卡罗来纳州,南卡罗来纳州,德克萨斯州"
+,12 月 31 日,周二,除夕,New Year's Eve,纪念,Observance
+,12 月 31 日,周二,除夕,New Year's Eve,国定假日,State Holiday,"洛杉矶,密歇根州,威斯康星州"
+英国,日期,,名称,Name,类型,Type,细节
+,45292,周一,元旦,New Year's Day,银行假期,Bank Holiday
+,45293,周二,45293,2nd January,当地银行假期,Local Bank Holiday,苏格兰
+,45296,星期五,第十二夜,Twelfth Night,纪念，基督教,"Observance, Christian"
+,45297,周六,顿悟,Epiphany,纪念，基督教,"Observance, Christian"
+,45298,星期日,东正教圣诞节,Orthodox Christmas Day,纪念，东正教,"Observance, Orthodox"
+,45305,星期日,东正教新年,Orthodox New Year,纪念，东正教,"Observance, Orthodox"
+,45316,周四,Tu B'Shevat（植树节）,Tu B'Shevat (Arbor Day),犹太节日,Jewish Holiday
+,45316,周四,彭斯之夜,Burns Night,当地的庆祝活动,Local Observance,苏格兰
+,45329,周三,伊斯拉和米拉吉,Isra and Mi'raj,穆斯林,Muslim
+,45332,周六,农历新年,Lunar New Year,纪念,Observance
+,45335,周二,嘉年华/忏悔星期二/煎饼日,Carnival / Shrove Tuesday / Pancake Day,纪念，基督教,"Observance, Christian"
+,45336,周三,嘉年华/圣灰星期三,Carnival / Ash Wednesday,纪念，基督教,"Observance, Christian"
+,45336,周三,情人节,Valentine's Day,纪念,Observance
+,45352,星期五,圣大卫日,St. David's Day,当地的庆祝活动,Local Observance,威尔士
+,45359,星期五,摩诃湿婆夜,Maha Shivaratri,印度教假期,Hindu Holiday
+,45361,星期日,母亲节,Mother's Day,纪念,Observance
+,45362,周一,斋月开始（暂定日期）,Ramadan Start (Tentative Date),穆斯林,Muslim
+,45368,星期日,圣帕特里克节,St Patrick's Day,当地银行假期,Local Bank Holiday,近红外
+,45369,周一,圣帕特里克节休息一天,Day off for St Patrick's Day,当地银行假期,Local Bank Holiday,近红外
+,45371,周三,三月春分,March Equinox,季节,Season
+,45375,星期日,棕枝主日,Palm Sunday,纪念，基督教,"Observance, Christian"
+,45375,星期日,普珥节,Purim,犹太节日,Jewish Holiday
+,45379,周四,濯足节,Maundy Thursday,纪念，基督教,"Observance, Christian"
+,45380,星期五,耶稣受难日,Good Friday,银行假期,Bank Holiday
+,45381,周六,圣周六,Holy Saturday,纪念，基督教,"Observance, Christian"
+,45382,星期日,复活节,Easter Sunday,纪念，基督教,"Observance, Christian"
+,45382,星期日,夏令时开始,Daylight Saving Time starts,时钟更改/夏令时,Clock change/Daylight Saving Time
+,45383,周一,复活节星期一,Easter Monday,当地共同假期,Common Local Holiday,"近红外,近红外"
+,45383,周一,复活节星期一,Easter Monday,当地的庆祝活动,Local Observance,苏格兰
+,45387,星期五,Laylatul Qadr（力量之夜）,Laylatul Qadr (Night of Power),穆斯林,Muslim
+,45392,周三,开斋节（暂定日期）,Eid ul Fitr (Tentative Date),穆斯林,Muslim
+,45404,周一,斯蒂芬·劳伦斯·戴,Stephen Lawrence Day,纪念,Observance
+,45405,周二,逾越节第一天,First day of Passover,犹太节日,Jewish Holiday
+,45405,周二,圣乔治节,St. George's Day,当地的庆祝活动,Local Observance
+,45405,周二,莎士比亚日,Shakespeare Day,纪念,Observance
+,45412,周二,逾越节的最后一天,Last day of Passover,犹太节日,Jewish Holiday
+,45415,星期五,东正教耶稣受难日,Orthodox Good Friday,纪念，东正教,"Observance, Orthodox"
+,45416,周六,东正教圣周六,Orthodox Holy Saturday,纪念，东正教,"Observance, Orthodox"
+,45417,星期日,赎罪日,Yom HaShoah,犹太人纪念活动,Jewish Commemoration
+,45417,星期日,东正教复活节,Orthodox Easter,纪念，东正教,"Observance, Orthodox"
+,45418,周一,东正教复活节星期一,Orthodox Easter Monday,纪念，东正教,"Observance, Orthodox"
+,45418,周一,五月初银行假期,Early May Bank Holiday,银行假期,Bank Holiday
+,45421,周四,耶稣升天节,Ascension Day,纪念，基督教,"Observance, Christian"
+,45426,周二,赎罪日,Yom HaAtzmaut,犹太节日,Jewish Holiday
+,45431,星期日,五旬节,Pentecost,纪念，基督教,"Observance, Christian"
+,45432,周一,圣灵降临节星期一,Whit Monday,纪念，基督教,"Observance, Christian"
+,45438,星期日,三一主日,Trinity Sunday,纪念，基督教,"Observance, Christian"
+,45438,星期日,滞后博梅尔,Lag B'Omer,犹太节日,Jewish Holiday
+,45439,周一,春季银行假期,Spring Bank Holiday,银行假期,Bank Holiday
+,45442,周四,科珀斯克里斯蒂,Corpus Christi,纪念，基督教,"Observance, Christian"
+,45455,周三,五旬节,Shavuot,犹太节日,Jewish Holiday
+,45458,周六,国王生日,King's Birthday,纪念,Observance
+,45459,星期日,父亲节,Father's Day,纪念,Observance
+,45460,周一,古尔邦节（暂定日期）,Eid al-Adha (Tentative Date),穆斯林,Muslim
+,45463,周四,六月至日,June Solstice,季节,Season
+,45465,周六,疾风日,Windrush Day,纪念,Observance
+,45481,周一,穆哈兰姆/伊斯兰新年（暂定日期）,Muharram/Islamic New Year (Tentative Date),穆斯林,Muslim
+,45485,星期五,博因河之战,Battle of the Boyne,当地银行假期,Local Bank Holiday,近红外
+,45490,周三,阿修罗（暂定日期）,Ashura (Tentative Date),穆斯林,Muslim
+,45509,周一,夏季银行假期,Summer Bank Holiday,当地共同假期,Common Local Holiday,苏格兰
+,8 月 13 日,周二,蒂莎·巴夫,Tisha B'Av,犹太节日,Jewish Holiday
+,45519,周四,圣母升天,Assumption of Mary,纪念，基督教,"Observance, Christian"
+,45530,周一,建摩斯达密 (Smarta),Janmashtami (Smarta),印度教假期,Hindu Holiday
+,45530,周一,建摩斯达密,Janmashtami,印度教假期,Hindu Holiday
+,45530,周一,夏季银行假期,Summer Bank Holiday,当地共同假期,Common Local Holiday,"近红外,近红外"
+,45541,星期五,加内什·查图蒂,Ganesh Chaturthi,印度教假期,Hindu Holiday
+,45551,周一,Milad un Nabi (Mawlid)（暂定日期）,Milad un Nabi (Mawlid) (Tentative Date),穆斯林,Muslim
+,45557,星期日,九月春分,September Equinox,季节,Season
+,10 月 3 日,周四,犹太新年,Rosh Hashana,犹太节日,Jewish Holiday
+,10 月 4 日,星期五,阿西西圣方济各盛宴,Feast of St Francis of Assisi,纪念，基督教,"Observance, Christian"
+,10 月 12 日,周六,赎罪日,Yom Kippur,犹太节日,Jewish Holiday
+,10 月 17 日,周四,住棚节第一天,First day of Sukkot,犹太节日,Jewish Holiday
+,10 月 23 日,周三,霍沙纳·拉巴,Hoshana Rabbah,犹太节日,Jewish Holiday
+,10 月 24 日,周四,谢米尼·阿泽雷特,Shemini Atzeret,犹太节日,Jewish Holiday
+,10 月 25 日,星期五,辛查托拉,Simchat Torah,犹太节日,Jewish Holiday
+,10 月 27 日,星期日,夏令时结束,Daylight Saving Time ends,时钟更改/夏令时,Clock change/Daylight Saving Time
+,10 月 31 日,周四,万圣节,Halloween,纪念,Observance
+,11 月 1 日,星期五,万圣节,All Saints' Day,纪念，基督教,"Observance, Christian"
+,11 月 1 日,星期五,排灯节/屠妖节,Diwali/Deepavali,印度教假期,Hindu Holiday
+,11 月 2 日,周六,万灵节,All Souls' Day,纪念，基督教,"Observance, Christian"
+,11 月 5 日,周二,盖伊·福克斯日,Guy Fawkes Day,纪念,Observance
+,11 月 10 日,星期日,纪念周日,Remembrance Sunday,纪念,Observance
+,11 月 30 日,周六,圣安德鲁日,St Andrew's Day,当地银行假期,Local Bank Holiday,苏格兰
+,12 月 1 日,星期日,将临期第一主日,First Sunday of Advent,纪念，基督教,"Observance, Christian"
+,12 月 2 日,周一,庆祝圣安德鲁日,St Andrew's Day observed,当地银行假期,Local Bank Holiday,苏格兰
+,12 月 8 日,星期日,圣母无染原罪节,Feast of the Immaculate Conception,纪念，基督教,"Observance, Christian"
+,12 月 21 日,周六,十二月至日,December Solstice,季节,Season
+,12 月 24 日,周二,圣诞节前夕,Christmas Eve,纪念，基督教,"Observance, Christian"
+,45651,周三,圣诞节,Christmas Day,银行假期,Bank Holiday
+,45652,周四,光明节第一天,First Day of Hanukkah,犹太节日,Jewish Holiday
+,45652,周四,节礼日,Boxing Day,银行假期,Bank Holiday
+,12 月 31 日,周二,除夕,New Year's Eve,纪念,Observance
+德国,日期,,名称,Name,类型,Type,Details
+,45292,周一,元旦,New Year's Day,法定假日,National holiday
+,45297,周六,顿悟,Epiphany,当地常见节日,Common local holiday,"BW, BY, ST"
+,45297,周六,顿悟,Epiphany,纪念，基督教,"Observance, Christian","NDS*, SN, TH"
+,45313,周一,法德日,Franco-German Day,纪念,Observance
+,45318,周六,国家社会主义受害者纪念日,Remembrance Day for the Victims of National Socialism,纪念,Observance
+,45334,周一,忏悔星期一,Shrove Monday,纪念,Observance
+,45335,周二,周二嘉年华,Carnival Tuesday,纪念,Observance
+,45336,周三,嘉年华/圣灰星期三,Carnival / Ash Wednesday,寂静的日子,Silent Day
+,45336,周三,情人节,Valentine's Day,纪念,Observance
+,45338,星期五,希兹尔快,Hizir Fast,纪念,Observance,"Bremen, Hamburg"
+,45359,星期五,国际妇女节,International Women's Day,纪念,Observance,"All except B, MVP"
+,45359,星期五,国际妇女节,International Women's Day,当地常见节日,Common local holiday,"Berlin, MVP"
+,45368,星期日,圣帕特里克节,St. Patrick's Day,纪念，基督教,"Observance, Christian"
+,45369,周一,三月革命周年纪念日,Anniversary of the March Revolution,纪念,Observance,Berlin
+,45371,周三,三月春分,March Equinox,季节,Season
+,45372,周四,阿列维语新年,Alevitic New Year,纪念,Observance,"Bremen, Hamburg"
+,45375,星期日,棕枝主日,Palm Sunday,纪念，基督教,"Observance, Christian"
+,45379,周四,濯足节,Maundy Thursday,寂静的日子,Silent Day,"BY, HE, NRW, RLP, SL"
+,45379,周四,濯足节,Maundy Thursday,纪念，基督教,"Observance, Christian","All except BY, HE, NRW, RLP, SL"
+,45380,星期五,耶稣受难日,Good Friday,国庆节、基督教,"National holiday, Christian"
+,45381,周六,圣周六,Holy Saturday,寂静的日子,Silent Day,"BY, HE, NDS, RLP, SL"
+,45382,星期日,复活节,Easter Sunday,基督教、当地共同节日,"Christian, Common local holiday",Brandenburg
+,45382,星期日,复活节,Easter Sunday,纪念，基督教,"Observance, Christian",All except BB
+,45382,星期日,夏令时开始,Daylight Saving Time starts,时钟更改/夏令时,Clock change/Daylight Saving Time
+,45383,周一,复活节星期一,Easter Monday,国庆节、基督教,"National holiday, Christian"
+,45392,周三,开斋节,Eid ul Fitr,纪念，穆斯林,"Observance, Muslim","Bremen, Hamburg"
+,45405,周二,德国啤酒日,German Beer Day,纪念,Observance
+,45405,周二,逾越节第一天,First Day of Passover,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,45406,周三,逾越节第二天,Second Day of Passover,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,45407,周四,女孩节/男孩节,Girls' Day / Boys' Day,纪念,Observance
+,45410,星期日,逾越节第六天,Sixth Day of Passover,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,45411,周一,逾越节第七日,Seventh Day of Passover,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,45412,周二,沃尔普吉斯之夜,Walpurgis Night,纪念,Observance
+,45413,周三,劳动节,May Day,法定假日,National holiday
+,45417,星期日,欧洲日（欧洲委员会）,Europe Day (Council of Europe),纪念,Observance
+,45420,周三,第二次世界大战结束周年纪念日,Anniversary of the End of World War II,纪念,Observance,"B, BB, HB, MVP, TH"
+,45421,周四,父亲节,Fathers' Day,纪念,Observance
+,45421,周四,耶稣升天节,Ascension Day,国庆节、基督教,"National holiday, Christian"
+,45421,周四,欧洲日（欧盟）,Europe Day (European Union),纪念,Observance
+,45424,星期日,母亲节,Mothers' Day,纪念,Observance
+,45431,星期日,圣灵降临节,Whit Sunday,基督教、当地共同节日,"Christian, Common local holiday",Brandenburg
+,45431,星期日,圣灵降临节,Whit Sunday,纪念，基督教,"Observance, Christian",All except BB
+,45432,周一,圣灵降临节星期一,Whit Monday,国庆节、基督教,"National holiday, Christian"
+,45435,周四,宪法日,Constitution Day,纪念,Observance
+,45442,周四,科珀斯克里斯蒂,Corpus Christi,基督教、当地共同节日,"Christian, Common local holiday","BW, BY, HE, NRW, RLP, SL, SN*, TH*"
+,45444,周六,国际儿童节,International Childrens' Day,纪念,Observance
+,45446,周一,欧洲自行车日,European Bicycle Day,纪念,Observance
+,45455,周三,五旬节第一天,First Day of Shavuot,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,45456,周四,五旬节第二天,Second Day of Shavuot,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,45459,星期日,周日无车,Car-free Sunday,纪念,Observance
+,45460,周一,纪念 SED 不公正行为的受害者,Remembrance of the Victims of SED Injustice,纪念,Observance,"Berlin, Thuringia"
+,45460,周一,宰牲节,Eid al-Adha,纪念，穆斯林,"Observance, Muslim","Bremen, Hamburg"
+,45463,周四,六月至日,June Solstice,季节,Season
+,45467,周一,圣约翰,St. John,纪念，基督教,"Observance, Christian",Saxony
+,45472,周六,建筑日,Architecture Day,纪念,Observance
+,45472,周六,圣彼得和保罗,St Peter and Paul,纪念，基督教,"Observance, Christian",Saxony
+,45490,周三,阿修罗（暂定日期）,Ashura (Tentative Date),纪念，穆斯林,"Observance, Muslim","Bremen, Hamburg"
+,8 月 8 日,周四,奥格斯堡和平节,Peace Festival in Augsburg,当地假期,Local holiday,Bavaria**
+,45519,周四,圣母升天,Assumption of Mary,基督教、当地共同节日,"Christian, Common local holiday","Bavaria*, Saarland"
+,45519,周四,圣母升天,Assumption of Mary,纪念，基督教,"Observance, Christian","Saxony, Thuringia"
+,45536,星期日,反战日,Anti War Day,纪念,Observance
+,45543,星期日,欧洲遗产日,European Heritage Days,纪念,Observance
+,45549,周六,德语日,German Language Day,纪念,Observance
+,45555,星期五,德国世界儿童日,German World Children's Day,当地常见节日,Common local holiday,Thuringia
+,45555,星期五,德国世界儿童日,German World Children's Day,纪念,Observance
+,45556,星期六,慕尼黑啤酒节（十月节）,Oktoberfest,纪念,Observance
+,45557,星期日,九月春分,September Equinox,季节,Season
+,10 月 3 日,周四,犹太新年,Rosh Hashana,纪念，希伯来语,"Observance, Hebrew","BY, HB, NRW, SL"
+,10 月 3 日,周四,德国统一日,Day of German Unity,法定假日,National holiday
+,10 月 4 日,星期五,犹太新年第二天,Second Day of Rosh Hashana,纪念，希伯来语,"Observance, Hebrew","BY, HB, NRW, SL"
+,10 月 6 日,星期日,丰收节日,Harvest Festival,纪念,Observance
+,10 月 12 日,周六,赎罪日,Yom Kippur,纪念，希伯来语,"Observance, Hebrew","BY, HB, NRW, SL"
+,10 月 13 日,星期日,祖父母节,Grandparents' Day,纪念,Observance,Bavaria
+,10 月 17 日,周四,住棚节第一天,First day of Sukkot,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,10 月 18 日,星期五,住棚节第二天,Second Day of Sukkot,纪念，希伯来语,"Observance, Hebrew","BY, HB, SL"
+,10 月 22 日,周二,住棚节第六天,Sixth Day of Sukkot,纪念，希伯来语,"Observance, Hebrew",Bavaria
+,10 月 23 日,周三,住棚节第七日,Seventh Day of Sukkot,纪念，希伯来语,"Observance, Hebrew",Bavaria
+,10 月 24 日,周四,谢米尼·阿泽雷特,Shemini Atzeret,纪念，希伯来语,"Observance, Hebrew","Bremen, Saarland"
+,10 月 25 日,星期五,辛查托拉,Simchat Torah,纪念，希伯来语,"Observance, Hebrew",Bremen
+,10 月 27 日,星期日,夏令时结束,Daylight Saving Time ends,时钟更改/夏令时,Clock change/Daylight Saving Time
+,45595,周三,世界节俭日,World Thrift Day,纪念,Observance
+,10 月 31 日,周四,宗教改革日,Reformation Day,当地常见节日,Common local holiday,"BB, HB, HH, MVP, NDS, SH, SN, ST, TH"
+,10 月 31 日,周四,宗教改革日,Reformation Day,纪念，基督教,"Observance, Christian","Bremen, BW"
+,10 月 31 日,周四,万圣节,Halloween,纪念,Observance
+,11 月 1 日,星期五,万圣节,All Saints' Day,纪念，基督教,"Observance, Christian","HB, NDS*, SN, TH"
+,11 月 1 日,星期五,万圣节,All Saints' Day,无声日、公众假期,"Silent Day, public holiday","BW, BY, NRW, RLP, SL"
+,11 月 2 日,周六,万灵节,All Souls' Day,寂静的日子,Silent Day,Lower Saxony*
+,11 月 9 日,周六,碎玻璃之夜纪念日,Night of Broken Glass Remembrance Day,纪念,Observance
+,11 月 9 日,周六,11 月 9 日,9th of November,纪念,Observance,Berlin
+,11 月 9 日,周六,柏林墙倒塌,Fall of the Berlin Wall,纪念,Observance
+,11 月 11 日,周一,圣马丁节,St. Martin's Day,纪念，基督教,"Observance, Christian"
+,11 月 17 日,星期日,全国哀悼日,National Day of Mourning,寂静的日子,Silent Day
+,11 月 20 日,周三,悔改日,Repentance Day,纪念，基督教,"Observance, Christian","BW, HE, NDS, RLP, TH"
+,11 月 20 日,周三,悔改日,Repentance Day,基督教、当地共同节日,"Christian, Common local holiday",Saxony
+,11 月 20 日,周三,悔改日,Repentance Day,寂静的日子,Silent Day,"BY, SL, SN"
+,11 月 24 日,星期日,亡灵周日,Sunday of the Dead,寂静的日子,Silent Day
+,12 月 1 日,星期日,第一个降临主日,First Advent Sunday,纪念，基督教,"Observance, Christian"
+,45632,星期五,圣尼古拉斯日,Saint Nicholas Day,纪念，基督教,"Observance, Christian"
+,12 月 8 日,星期日,第二个降临主日,Second Advent Sunday,纪念，基督教,"Observance, Christian"
+,12 月 8 日,星期日,圣母无染原罪节,Feast of the Immaculate Conception,纪念，基督教,"Observance, Christian",Saxony
+,12 月 15 日,星期日,第三个降临主日,Third Advent Sunday,纪念，基督教,"Observance, Christian"
+,12 月 19 日,周四,纪念在种族灭绝中丧生的罗姆人和辛提人的纪念日,Remembrance Day for Roma and Sinti killed by Genocide,纪念,Observance
+,12 月 21 日,周六,十二月至日,December Solstice,季节,Season
+,45648,星期日,第四个降临主日,Fourth Advent Sunday,纪念，基督教,"Observance, Christian"
+,12 月 24 日,周二,圣诞节前夕,Christmas Eve,寂静的日子,Silent Day
+,45651,周三,圣诞节,Christmas Day,国庆节、基督教,"National holiday, Christian"
+,45652,周四,节礼日,Boxing Day,国庆节、基督教,"National holiday, Christian"
+,12 月 31 日,周二,除夕,New Year's Eve,银行假日,Bank holiday

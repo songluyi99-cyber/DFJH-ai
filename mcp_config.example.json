@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "sellfox-dingfeng": {
+      "url": "https://api-mcp.sellfox.com/mcp",
+      "headers": {
+        "X-MCP-Key": "<YOUR_DINGFENG_SELLFOX_MCP_KEY>"
+      }
+    },
+    "sellfox-lingxi": {
+      "url": "https://api-mcp.sellfox.com/mcp",
+      "headers": {
+        "X-MCP-Key": "<YOUR_LINGXI_SELLFOX_MCP_KEY>"
+      }
+    },
+    "sellersprite": {
+      "url": "https://mcp.sellersprite.com/v2/mcp",
+      "headers": {
+        "secret-key": "<YOUR_SELLERSPRITE_SECRET_KEY>"
+      }
+    },
+    "yishu-zhongtai": {
+      "url": "https://api-yajie.yishulink.com/mcp-server/mcp/",
+      "headers": {
+        "Authorization": "Bearer <YOUR_YISHU_ZHONGTAI_TOKEN>"
+      }
+    }
+  }
+}

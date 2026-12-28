@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>鼎丰 AI 中台 · 开发与运营总纲</title>
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --line:#2b3550; --text:#e6e9f2; --muted:#8b93a8; --accent:#5b8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; gap:10px; align-items:center; padding:12px 18px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  input[type=search] { background:#0b101a; border:1px solid var(--line); color:var(--text); padding:6px 10px; border-radius:6px; width:240px; }
+  button { background:#22304d; border:1px solid var(--line); color:var(--text); padding:6px 12px; border-radius:6px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  #stats { color:var(--muted); font-size:12px; margin-left:auto; }
+  main { display:flex; height:calc(100vh - 56px); }
+  #tree { flex:1; overflow:auto; padding:18px 24px 80px; }
+  #editor { width:42%; display:none; border-left:1px solid var(--line); flex-direction:column; }
+  #editor.open { display:flex; }
+  #editor textarea { flex:1; background:#0b101a; color:var(--text); border:none; padding:14px; font-family:Consolas,monospace; font-size:13px; line-height:1.55; resize:none; }
+  #editor .bar { padding:8px; display:flex; gap:8px; background:var(--panel); }
+  ul { list-style:none; margin:0; padding-left:22px; border-left:1px dashed var(--line); }
+  #tree > ul { border-left:none; padding-left:0; }
+  li { margin:6px 0; }
+  .node { display:inline-block; padding:6px 10px; border-radius:8px; background:var(--panel); border:1px solid var(--line); cursor:pointer; max-width:1000px; }
+  .node .t { font-weight:600; }
+  .node .d { display:block; color:var(--muted); font-size:12.5px; margin-top:3px; line-height:1.5; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; margin-left:6px; border-radius:10px; background:#24345a; color:#a9c1ff; font-weight:400; }
+  .lvl1 > .node { background:#1d2a4a; border-color:#3a5aa8; font-size:17px; }
+  .lvl2 > .node { border-left:4px solid var(--accent); }
+  .lvl3 > .node { border-left:4px solid #3fb68b; }
+  .leaf > .node { border-left:4px solid #c99a3b; }
+  li.collapsed > ul { display:none; }
+  li.has-kids > .node::before { content:"▾ "; color:var(--muted); }
+  li.has-kids.collapsed > .node::before { content:"▸ "; }
+  .hit > .node { outline:2px solid #ffcc4d; }
+  .dim { opacity:.35; }
+</style>
+</head>
+<body>
+<header>
+  <h1>鼎丰 AI 中台 · 开发与运营总纲</h1>
+  <input type="search" id="q" placeholder="搜索节点（如 熔断 / CTR / Oura）">
+  <button id="expand">全部展开</button>
+  <button id="collapse">折叠到二级</button>
+  <button id="edit">编辑 Markdown</button>
+  <span id="stats"></span>
+</header>
+<main>
+  <div id="tree"></div>
+  <div id="editor">
+    <textarea id="src" spellcheck="false"></textarea>
+    <div class="bar">
+      <button id="apply">应用到导图</button>
+      <button id="save">下载 .md（回写源文件）</button>
+      <span style="color:var(--muted);font-size:12px;align-self:center">修改保存在本页浏览器缓存；下载后覆盖 mindmap 目录下的 .md 才算永久生效</span>
+    </div>
+  </div>
+</main>
+<script id="md-source" type="text/markdown"># 鼎丰 AI 中台 · 开发与运营总纲 v2.0 [AI原生 | 10→100款/月]
+> AI 原生跨境电商操作系统：从每月 2 款跃迁至 10–100 款上新，以系统复利对抗单品衰退，人机共用持续进化。
+
+## 零、AI 原生战略北极星 [顶层母公式]
+> 统领开发与运营的底层经营公式、AI 原生判据与两大核心焦虑的结构性解法。
+
+### 1. 核心经营母公式（5大变量） [变量:N×p×Π−L−F]
+> 整批预期经营贡献 ≈ N × [p × 成功款平均贡献 − (1−p) × 失败款平均亏损] − 本批新增固定成本。
+- 放大 N（上新吞吐）+ 压低 F（固定成本） [变量:放大N | 变量:压F]：每天看 10 个品 → AI 每天初筛 100 个机会；每月 2 款 → 10 款 → 100 款，靠 AI 自动化把单品固定人力成本打到趋近于零。
+- 拉高 p（成功率）+ 放大成功款贡献 [变量:提p | 变量:提Π]：开发指标 = 目标市场容量 × 客单价 × 利润率 × 产品数量；靠 2.1 方法论与高斜率新趋势生态蓝海同步拉升。
+- 锁死 (1−p) × 失败款平均亏损 [变量:锁死L]：放量前必先装刹车：首单砍尾码轻备货 + 45 天 $1,500 硬熔断，绝不允许像传统铺货那样单款烧 $5K、压货 215 天。
+
+### 2. AI 原生判据与人的护城河 [品味与审美 | 随模型进化]
+> 判据：系统会不会随底层 AI 模型能力进步而自动变强？人的壁垒：品味与审美、全局商业判断力、持续复盘与善用新技术。
+
+### 3. 两大焦虑的结构性解法 [系统复利 | 全球高斜率]
+> 对抗单品衰退：把“永续上升的茅台”上移到 AI 选品-运营复利飞轮；对抗大盘放缓：用现金牛供养全球高斜率新趋势雷达与新站点/新平台。
+
+### 4. 抢滩 + 筑墙双轮战略（多垂直品牌矩阵） [中台+多品牌 | 开疆/守城切分]
+> 早入场低阻力抢滩，跑通即以多产品矩阵、供应链深改与高品位调性筑墙；AI 高水平 Skill 接管 80% 守城与侦察日常，解放特种兵。
+- 低阻力抢滩 → 矩阵与供应链筑墙 [抢滩+筑墙]：高 Cerebro 供需比早入场拿第一入口；跑通即用材质/功能矩阵（钛→纯银）、工艺降退货（守 4.2★+）与统一品位调性深挖护城河。
+- 战略广告防御底线（防净利滑坡） [防御红线]：防御期允许 TACOS 阶段性放宽至 18%–22% 卡位，但死守综合净利率 ≥18% 且自然单 ≥50%，触线即靠新品矩阵换战场。
+- 一个 AI 中台底座 + N 个垂直精品品牌 [多品牌矩阵 | 防精力撕裂]：绝不把跨品类杂货塞进同一品牌毁调性；团队任务物理切分「开疆线（追 N 与 p）」与「守城线（追矩阵与工艺深改）」。
+
+## 一、开发模块（5步闭环） [变量:N·p·Π]
+> 负责拉高 N（日筛 100 机会）、拉高 p（成功率）与成功款平均贡献，并在源头压低首单风险。
+
+### 1. 机会与赛道洞察 [日筛100机会]
+> 融合亚声威格底层开发思路、Track 1 智能硬件生态寄生与亚杰饰品标杆库。
+- 亚声威格开发业务思路 [底层方法论]：避开正面同质化竞争（「你打你的，我打我的」中长尾 70%+ 高胜率）；数量(Bulk 2/3/4 Pack 渐进打包)/尺寸(大小长尾)/颜色；Google 图片站外搬迁；开发方法 × 使用强度 = 业绩增长（「广泛用于」跨线迁移 + 大容量市场细分优先）。
+- Track 1：智能硬件生态寄生蓝海 [变量:提Π | 高斜率]：第一优先级高斜率赛道：紧盯 Oura Ring Gen 3/4/5 等穿戴硬件的饰品化配件缺口，高客单、低 CPC、30%+ 净利率。
+- 亚杰标杆库与全球痛点扫描 [信息源扩张]：监控美区自驱标杆（TACOS≤18%、自然单≥53%、退货≤12%）及站外社媒/竞品差评痛点。
+
+### 2. 方案创新与选品立项 [Skill:选品2.1 | 模板:选品上传表]
+> 容量 / 竞争 / 利润率 / 选品方案真实需求验证四大核心分析，叠加 Kill List 1.0 六大红线过滤。
+- 容量 / 竞争 / 利润率分析 [单位经济压测]：核实核心词容量、垄断度与头部均评、15% TACOS 与类目退货压测净利率（Track 2 ≥18%，Track 1/3 ≥22%）。
+- 单件性价比定价铁律（8折 / 6折硬红线） [0.8×常规 | 0.6×强竞品]：按同材质/同形态折算单件价格校验定价竞争力——常规竞争市场必须 ≤ 直接竞品单件价 8 折（≤0.80×）；强竞争市场（竞品广告占比高、页面与产品品质及变体俱佳）必须压至 ≤ 竞品单件价 6 折以下（≤0.60×），否则直接否决或重构件数/成本。
+- 选品方案的真实需求验证 [变量:提p]：拷问痛点是否刚需、多件组合是否真实契合同一人群/指围（如防痛垫+舞赛耳夹成立，2/4/6mm 同号三戒则错位）。
+- Kill List 1.0 六大否决红线 [Skill:dingfeng-jewelry-selection-v2]：拦截无痛点纯镀金耳圈、晚入场无切口平底耳钉、高 SKU 多尺码戒指、<$9.99 内卷款、莫桑石常规耳饰伪溢价与易差评内螺纹体环。
+
+### 3. 选品审核（Go / Kill） [立项闸门]
+> 三赛道路由复核、变体矩阵宽度卡控（套装 1–4V / 基础款 8–25V / 尺码例外 ≤15–25 核心 SKU）、客单价分段 CVR 门槛校验与签字放行。
+
+### 4. 主图 / 痛点卖点交接包 [品味与审美]
+> 注入品味与审美壁垒：输出首图视觉差异化脚本、五点与 A+ 痛点框架、竞品差评避坑清单、目标客单与盈亏平衡 TACOS 基准。
+
+### 5. 打样品控与首单控险 [变量:锁死L]
+> 物理品控雷区实测（纯银叠戴 Oura 防刮厚镀铑与戒壁厚度、夹力、尺码公差）；首单砍尾码轻备货，压死失败亏损底板。
+- 链接亚杰中台 MCP [数据源:亚杰中台MCP]：方便查看采购成本，已有产品可以快速判断成本。
+
+## 二、运营模块（对齐赛狐 Skill） [Skill:dingfeng-amazon-ops-review | v3.3多卡并行引擎]
+> 负责压低新增固定成本 F、锁死失败亏损 L，以「多卡并行 + 限量推送（单 ASIN ≤3 张/天、单人 ≤20 张/天、余量进待办池）」驱动精准动作卡（健康净利率 ≥10%，首批已上线库存扩展/促销BD/评论变动/配送费重测/Listing异常五大新卡）。
+
+### 1. 底层引擎：Listing 六类信息输入 [Skill:six-info-ops-diagnostic | 数据源:赛狐MCP | 数据源:卖家精灵MCP | 数据源:亚杰中台]
+> 内置广告结构与 TACOS / FBA 库存周转 / 退货差评与利润复盘；沉淀独立六类信息采集、口径排雷与多卡并行动作引擎（鼎丰/灵犀硬隔离、废除黑话“三门全绿”、竞品锚定调价）。
+- 内置三大经营诊断流 [变量:压F]：**双轨利润闸门**（CPA vs 广告前毛利 + 父体整体净利率 **≥10% 绿灯**、`0%–10%` 低利按超毛利活动/变体错配/自然单`<40%`三分支对标具体活动，新品`≤45d`设控损测词层）；**3/7/14/30 加权流速与分层库存门**（拆看 `FBA可售DoS` 与 `含在途总DoS`：`可售=0` 立即关停广告、`1≤可售DoS<15d` 一票否决扩量先控流催补货、`可售DoS≥21d` 准入扩量；在投零库存子体先核断货后 2 天消耗再按组内已有变体/专属词根/通用词三分支处置）；**退货陡升三重防误报门控**（`>类目P50且≥5%` + `销量分母≥50` + `退货≥8件且升≥+3pp`）自动抓 1–3★ 差评。
+- 高阶判据：精准顶部 CTR (<5%) 与全 4 版位最差效率止血 [Top CTR<5% | 砍最差CPA版位 | ≥40点&≥5单&≥15%量级]：精准活动 Top CTR 警戒线 < 5%；全盘拉齐 TOS / ROS / PP / Off-Amazon 及 SB 归因；**超毛利活动优先靶向压降 `点击≥15` 且 `CPA最高` 的最差效率版位（ROS/站外失血则降底价+补优效版位溢价，严禁盲砍最大花费版位）**；加码版位须满足 ≥40 点击、≥5 单、7d/14d 同向且次要版位点击 ≥ 主力版位 15%。
+- 信息获取与口径排雷 [8类产品定位 | 显式三门阈值 | 自然vs广告CVR]：前置绑定 **8 类产品定位差异化闸门**；**严禁单独输出黑话“三门全绿”，强制显式输出三门实测值与判定阈值**；鼎丰/灵犀硬隔离；取 T-8~T-2 成熟窗；强制拆解本品归因纯度(<50%标红)与**自然 CVR vs 广告 CVR**；卖家精灵词库/差评 + 亚杰含料全价 + 美欧 VAT 核验。
+- v3.3 多卡并行与全量 11 类行动卡库 [单ASIN≤3张 | 单人≤20张 | 单类≤4张]：告别“一款一卡”抢占吞卡——三批能力全链路打通：**Batch-1**（库存补货/冗余长仓/货件卡收货、促销到期/BD、评论异动、同口径配送费重测、Listing丢车/变狗）+ **Batch-2**（赛狐导出 14d SP 客户搜索词全量表 → 角色分级精准否词 + **词根转化率统计词组否定(含防误杀锁)** + 已精准去重机会词收割）+ **Batch-3**（`ss_mcp` 卖家精灵核心词自然位下降预警 + 竞品同材质单件价 0.8×/0.6× 锚定调价，守住折后净利率 ≥10%）；每张卡=飞书一行，超额自动入待办池。
+
+### 2. 流量与转化落地动作卡 [文件:全13款赛狐执行清单.xlsx]
+> 所有分析最终收口到曝光 / 点击率 / 转化率三大精准优化动作卡，直接写入运营表 D 列或飞书行动卡台账，并挂接周/月度产品线进化动作。
+- 曝光（Exposure）动作卡 [曝光面]：按活动角色分层的预算消耗率调优、非捡漏活动相关性与竞品校验否词、在投零库存变体三分支精准停投/承接、**月度反查 Top 10+ 竞品流量词池**。
+- 点击率（CTR）动作卡 [点击面]：精准顶部 CTR 异常或广告达标但自然单占比偏低（`<40%`）触发新主图测试、标题核心词前置、价格锚点与星级修复动作。
+- 转化率（CVR）与产品进化动作卡 [转化面 | 产品线进化]：自然 vs 广告 CVR 剪刀差排查、三重门控退货陡升自动汇总 1–3★ 差评驱动图文与包装升级、**Creator Connections 寄样返开箱视频**、淘汰低效冗余变体与**老品衍生新品反哺开发**。
+
+### 3. 库存与利润中控（上架产品维护） [表页:上架产品维护]
+> 承载周一/四库存补货节奏、产品生命周期判断、45 天熔断止损与老品利润控制。
+- 库存状况（周一 / 四巡检） [周频巡检]：3/7/14/30 加权日均（含旺季属性与 Top 2–3 主力子体并看）、**`FBA可售DoS` 与 `含在途总DoS` 双轨门控**（`<15d` 禁扩控流、`0` 库存立停广告）、在推广无库存变体断货后消耗核验、工厂全工序排产周期与首批交期。
+- 利润分析与生命周期熔断 [变量:锁死L | 双轨利润闸门]：显式 3-Gate 闸门健康度 + **成熟款父体整体净利 < 0 强制 P0 亏损止血**；新品冲量期（`DoS≥14d` 且周亏`≤$150`）控损测词 + **45 天 $1,500 硬熔断**；成长期自然单破 53% 放量；清库存标签专走 Coupon/价格阶梯去化。
+
+## 三、自动化交接与反哺接口（10→100款引擎） [变量:压F·提p]
+> 让上新规模放大 5–50 倍而不失控的核心数据契约：开发零损耗交接，运营实盘自动校准开发模型。
+
+### 1. 正向契约：开发 → 运营立项基线卡 [零损耗交接]
+> 立项通过自动写入运营表 5 项硬字段：目标客单价、盈亏平衡 TACOS、赛道 CVR 底线、45 天 $1,500 熔断线、主图痛点交接包。
+
+### 2. 逆向反哺：运营 → 开发模型自动校准 [飞轮复利]
+> 三大实盘信号自动回流：① 精准顶部 CTR 沉淀审美知识库；② 高退货尺码/工艺差评自动更新 Kill List；③ 自然单破 53% 爆款自动触发材质/色系/生态延伸立项池。
+
+### 3. 10→100 款放量三道防线 [规模化刹车]
+> ① 人机分工防线（AI 日筛 100 机会 + 自动出动作卡，人做最后 10% 审美与拍板）；② 月度试错预算池上限；③ 45 天无条件熔断清仓。
+</script>
+<script>
+const KEY = 'dingfeng-mindmap-md';
+const original = document.getElementById('md-source').textContent.trim();
+let md = localStorage.getItem(KEY) || original;
+
+function tags(text) {
+  const out = []; let t = text;
+  t = t.replace(/\[([^\]]+)\]/g, (m, g) => { g.split('|').forEach(x => out.push(x.trim())); return ''; });
+  return { title: t.trim(), tags: out };
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function parse(src) {
+  const root = { level:0, title:'', desc:'', kids:[] }; const stack=[root];
+  for (const raw of src.split(/\r?\n/)) {
+    const line = raw.trimEnd(); if (!line.trim()) continue;
+    let m;
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+      const lvl = m[1].length; const n = { level:lvl, ...tags(m[2]), desc:'', kids:[] };
+      while (stack[stack.length-1].level >= lvl) stack.pop();
+      stack[stack.length-1].kids.push(n); stack.push(n);
+    } else if ((m = line.match(/^>\s?(.*)$/))) {
+      const cur = stack[stack.length-1]; cur.desc += (cur.desc?' ':'') + m[1];
+    } else if ((m = line.match(/^\s*[-*]\s+(.*)$/))) {
+      const body = m[1]; const i = body.search(/[：:]/);
+      const head = i>0 ? body.slice(0,i) : body; const rest = i>0 ? body.slice(i+1) : '';
+      const n = { level:99, ...tags(head), desc:rest.trim(), kids:[] };
+      stack[stack.length-1].kids.push(n);
+    }
+  }
+  return root;
+}
+let count = 0;
+function render(n, depth) {
+  const li = document.createElement('li'); count++;
+  li.className = (n.level===99?'leaf':'lvl'+Math.min(n.level,3)) + (n.kids.length?' has-kids':'');
+  const div = document.createElement('div'); div.className='node';
+  div.innerHTML = '<span class="t">'+esc(n.title)+'</span>' + n.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('') + (n.desc?'<span class="d">'+esc(n.desc)+'</span>':'');
+  div.onclick = () => li.classList.toggle('collapsed');
+  li.appendChild(div);
+  if (n.kids.length) { const ul=document.createElement('ul'); n.kids.forEach(k=>ul.appendChild(render(k, depth+1))); li.appendChild(ul); }
+  return li;
+}
+function draw() {
+  count = 0; const tree = document.getElementById('tree'); tree.innerHTML='';
+  const root = parse(md); const ul = document.createElement('ul'); root.kids.forEach(k=>ul.appendChild(render(k,1))); tree.appendChild(ul);
+  document.getElementById('stats').textContent = '节点数：' + count + (md!==original?' · 含本地未回写修改':'');
+}
+document.getElementById('expand').onclick=()=>document.querySelectorAll('li.collapsed').forEach(l=>l.classList.remove('collapsed'));
+document.getElementById('collapse').onclick=()=>document.querySelectorAll('li.lvl2.has-kids, li.lvl3.has-kids').forEach(l=>l.classList.add('collapsed'));
+document.getElementById('q').oninput=e=>{
+  const q=e.target.value.trim().toLowerCase(); const lis=document.querySelectorAll('#tree li');
+  lis.forEach(l=>l.classList.remove('hit','dim'));
+  if(!q) return;
+  lis.forEach(l=>{ const own=l.querySelector(':scope > .node').textContent.toLowerCase();
+    if(own.includes(q)){ l.classList.add('hit'); let p=l; while(p&&p.id!=='tree'){ if(p.tagName==='LI') p.classList.remove('collapsed'); p=p.parentElement; } }
+    else l.classList.add('dim'); });
+};
+const ed=document.getElementById('editor'), ta=document.getElementById('src');
+document.getElementById('edit').onclick=()=>{ ta.value=md; ed.classList.toggle('open'); };
+document.getElementById('apply').onclick=()=>{ md=ta.value; localStorage.setItem(KEY,md); draw(); };
+document.getElementById('save').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ta.value],{type:'text/markdown'})); a.download='鼎丰AI中台-开发运营总纲思维导图-v2.md'; a.click(); };
+draw();
+</script>
+</body>
+</html>
