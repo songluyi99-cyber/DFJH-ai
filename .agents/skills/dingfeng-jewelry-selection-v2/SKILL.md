@@ -5,14 +5,19 @@ description: "Evaluate and audit Amazon US jewelry product development proposals
 
 # dingfeng-jewelry-selection-v2
 
-> **Antigravity 工作区数据底座绑定（相对路径 · 跨机便携版）**
-> - 中台根目录：当前工作区根（参见 `AGENTS.md`、总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
-> - 总纲唯一真相源：`mindmap/鼎丰AI中台-开发运营总纲思维导图-v2.md`（修改后运行 `python mindmap/build_mindmap.py` 重建 HTML）。
-> - MCP 服务严格按主体物理隔离调用：`sellfox-dingfeng`（仅鼎丰 7 店）、`sellfox-lingxi`（仅灵犀四店及亚杰基准，严禁与鼎丰混查）、`sellersprite`、`yishu-zhongtai`（贵金属必取含料全价）。密钥仅存于本机 `~/.gemini/config/mcp_config.json`。
+> **Antigravity 本地化与数据底座绑定（迁移自 Gemini 网页版 + Google Drive，2026-12-11）**
+> - 中台根目录：当前工作区根（参见 `AGENTS.md`）（总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
+> - 总纲唯一真相源：`mindmap/鼎丰AI中台-开发运营总纲思维导图-v2.md`（42 节点，修改后运行 `python mindmap/build_mindmap.py` 重建 HTML）。
+> - 已配置全局 MCP 服务（严格按主体物理隔离调用）：
+>   - `sellfox-dingfeng`：鼎丰专用赛狐 MCP（仅鼎丰 7 店）
+>   - `sellfox-lingxi`：灵犀/亚杰赛狐 MCP（灵犀四店及亚杰统计基准，严禁与鼎丰混查混出）
+>   - `sellersprite` / `ss_mcp`：卖家精灵 MCP（`ss_mcp` 为新版主力 Streamable HTTP 服务，Python 脚本经 Windows 原生 `curl.exe`/Schannel 严格校验证书调用）
+>   - `yishu-zhongtai`：易数中台 MCP（查实采价，贵金属必取含料全价而非工费）
+> - 密钥仅存于 `~/.gemini/config/mcp_config.json`，绝不写入技能文件、脚本、工作簿或对话。
 
-> **本技能工作区基线路径**：
+> **本技能本地基线路径**：
 > - 二级类目退货率与动态闸门 CSV（含 246 款底层样本）：`data/benchmarks/退货率与经营约束基准表_v1.0/`
-> - 标准选品上传模板与已审样板（Oura 双线 / 舞赛耳钉双线 / B07R5DMHGC）：`data/dingfeng_exclusive/` 及云盘原件 `data/drive/02_鼎丰运营与选品输出/`
+> - 标准选品上传模板与已审样板（Oura 双线 / 舞赛耳钉双线 / B07R5DMHGC）：`data/dingfeng_exclusive/` 及 `data/drive/02_鼎丰运营与选品输出/`
 
 ## Founder Hard Rule: Unit-Price Competitiveness Gate (单件性价比定价铁律 · 2026-12-11 固化)
 

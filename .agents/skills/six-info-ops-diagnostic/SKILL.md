@@ -5,15 +5,115 @@ description: "Acquire, validate, and diagnose Amazon listings using the Six-Info
 
 # six-info-ops-diagnostic
 
-> **Antigravity 工作区数据底座绑定（相对路径 · 跨机便携版）**
-> - 中台根目录：当前工作区根（参见 `AGENTS.md`、总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
-> - 总纲唯一真相源：`mindmap/鼎丰AI中台-开发运营总纲思维导图-v2.md`（修改后运行 `python mindmap/build_mindmap.py` 重建 HTML）。
-> - MCP 服务严格按主体物理隔离调用：`sellfox-dingfeng`（仅鼎丰 7 店）、`sellfox-lingxi`（仅灵犀四店及亚杰基准，严禁与鼎丰混查）、`sellersprite`、`yishu-zhongtai`（贵金属必取含料全价）。密钥仅存于本机 `~/.gemini/config/mcp_config.json`。
+> **Antigravity 本地化与数据底座绑定（迁移自 Gemini 网页版 + Google Drive，2026-12-11）**
+> - 中台根目录：当前工作区根（参见 `AGENTS.md`）（总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
+> - 总纲唯一真相源：`mindmap/鼎丰AI中台-开发运营总纲思维导图-v2.md`（42 节点，修改后运行 `python mindmap/build_mindmap.py` 重建 HTML）。
+> - 已配置全局 MCP 服务（严格按主体物理隔离调用）：
+>   - `sellfox-dingfeng`：鼎丰专用赛狐 MCP（仅鼎丰 7 店）
+>   - `sellfox-lingxi`：灵犀/亚杰赛狐 MCP（灵犀四店及亚杰统计基准，严禁与鼎丰混查混出）
+>   - `sellersprite` / `ss_mcp`：卖家精灵 MCP（`ss_mcp` 为新版主力 Streamable HTTP 服务，Python 脚本经 Windows 原生 `curl.exe`/Schannel 严格校验证书调用）
+>   - `yishu-zhongtai`：易数中台 MCP（查实采价，贵金属必取含料全价而非工费）
+> - 密钥仅存于 `~/.gemini/config/mcp_config.json`，绝不写入技能文件、脚本、工作簿或对话。
 
-> **本技能工作区基线路径（按主体硬隔离读取）**：
+> **本技能本地基线路径（按主体硬隔离读取）**：
 > - 共享退货基准（246 父体 19 类目 + 动态闸门映射 CSV）：`data/benchmarks/退货率与经营约束基准表_v1.0/`
 > - 鼎丰专属基线与毛利 CSV：`data/dingfeng_exclusive/全13款赛狐实时回填与执行清单_20261208/`
-> - 灵犀专属基线（四店 56 款 v2.0 + 美站 L/S 毛利 + 欧站 WMM/SZQ 毛利 CSV）：`data/lingxi_exclusive/`（欧站新人合规速查：`docs/灵犀-欧洲站运营新人速查卡片-21UK-21EU.md`；飞书只读拉取：`python tools/feishu_bitable.py`）
+> - 灵犀专属基线（四店 56 款 v2.0 + 美站 L/S 毛利 + 欧站 WMM/SZQ 毛利 CSV）：`data/lingxi_exclusive/`（欧站新人合规速查：`docs/灵犀-欧洲站运营新人速查卡片-21UK-21EU.md`）
+
+## v3.2 运营实战与三员实盘反馈校准规范（2026-12-15 · 融合黄柳怡 + 林倩芬 + 孙子琴二轮实盘反馈 & 创始人人工标杆）
+
+All operational diagnostics (`six-info-ops-diagnostic`), workbook builds (`dingfeng-amazon-ops-review`), and Feishu Bitable / card pushes MUST enforce these **v3.2 hard rules (Rule 0 – Rule 8)**:
+
+0. **产品定位前置总开关 + 新品冲量期控损分层（8 类定位差异化闸门，严禁统一标尺一刀切）**：
+   - Before running any 3-Gate check or ad recommendation, bind every parent ASIN to ONE of 8 explicit lifecycle/mission tags: `① 新品冷启动(≤45d)`、`② 增长款`、`③ 爆款主推`、`④ 稳定现金牛`、`⑤ 长尾利润款`、`⑥ 节日/季节脉冲款`、`⑦ 衰退老品`、`⑧ 清库存`.
+   - **新品冷启动 (≤45d) 控损分层**：New launches intentionally push volume and keyword indexing early before harvesting profit.
+     - When **`FBA可售DoS ≥ 14天`** AND **`7d净亏 ≤ $150`** AND **`广告 CPA ≤ 1.3 × 广告前毛利`**: classify as **`🟡 P1-新品控损测词`** (allow controlled scaling/testing, protected by the **45-day `$1,500` cumulative ad spend + `<35%` organic share / negative net profit hard circuit breaker**).
+     - Whenever **`FBA可售DoS < 14天`** (e.g., 26 units / 9 days left or 7 units / 1 day left): **hard-veto any scaling/budget hike**, immediately switch to **控流防断货（压低广泛/自动出价或卡日预算）+ 催补货/盯快递入库**!
+     - Whenever **`7d净亏 > $150`** OR **`TACOS > 35%` & `CPA > 1.3 × 广告前毛利`**: escalate to **`🔴 P0-新品超损收口`**.
+   - **爆款主推 / 增长款**：常规扩量要求 `FBA可售DoS ≥ 21天`（含在途 `≥ 35天`）；叠加旺季属性时，安全库存绿线 = `(工厂全工序产期 + 头程上架天数) × 旺季放大系数(1.3–1.5)`（`FBA可售DoS ≥ 30天` 且 `含在途总DoS ≥ 40–45天`）。
+   - **长尾利润款 / 稳定现金牛**：考核净利率与自然位稳定度；预算花不完（利用率 `<70%`）属正常搜索容量上限，**严禁机械催加预算**。
+   - **节日/季节脉冲款 & 衰退老品 / 清库存**：淡季/老品低销量期防退货分母失真；`清库存`（`7d ad spend = 0` & clearance pricing）彻底屏蔽「加预算 / 45天熔断 / 改模具」卡片，专走砍冗余变体与 Coupon/价格阶梯回笼现金。
+
+1. **废除无解释黑话“三门全绿” & 主推子 ASIN 动态锁定**：
+   - **Transparent 3-Gate Mandate (禁止黑话“三门全绿”)**: NEVER output an unexplained shorthand label like `"三门全绿"`! Every diagnostic summary, Excel overview, or Feishu card reporting gate status MUST explicitly show **each gate's measured value + exact threshold** (e.g., `利润门🟢(净利率16.1%≥10%, CPA $4.84≤0.85×毛利$7.35)｜库存门🟢(可售38d≥21d)｜口碑退货门🟢(4.2★≥4.2★, 30d退4.0%≤黄线4.8%)`).
+   - **Dynamic Hero Child Lock**: Cross-join `get_product_analyze_list(dim_type=1)` (mature 7d/14d units & ad spend) with `get_sp_ad_product_list(state="enabled")` to dynamically lock the true active Hero Child ASIN(s) ranked by **ad spend share + order share (Top 1–3)**; never copy static hero SKUs from legacy sheets.
+
+2. **分层库存天数硬门控（已断货关停 vs 临断禁扩控流）+ 在投零库存子体三分支处置**：
+   - **3/7/14/30 加权流速防失真**: Compute weighted daily velocity (`0.35×7d + 0.30×14d + 0.20×30d + 0.15×3d`). If a hero SKU hits `FBA可售 = 0` or 7d sales drop `> 40%` due to stockout, **backtrack to pre-stockout 14d/30d normal daily velocity**. Always separate **`FBA可售DoS`** (can we sell/scale right now?) from **`含在途总DoS`** (will inbound bridge the gap?).
+   - **库存三级硬动作（严禁把远期在途当现成可售去扩量，严禁 0 库存还写降 Bid）**:
+     - **① 已断货 (`FBA可售 = 0`)**：立即 **暂停/关闭对应断货子体或单品广告**！**严禁输出“小幅降 Bid 稳住不断货”**（已经 0 库存无法靠降 Bid 稳住）。
+     - **② 临断控流区（成熟款 `1 ≤ FBA可售DoS < 15天`；新品冷启动 `1 ≤ FBA可售DoS < 14天`）**：**一票否决任何扩量 / 加预算 / 提 Bid 建议**！优先输出 **「控流防断货（小幅下调大词/自动 Bid 或锁定日预算上限）+ 核查在途签收节点/紧急催补货」**（仅当快递在途已处于 `接收中/5天内必上架` 且总 DoS 充足时可维持原速观察）。
+     - **③ 安全扩量绿线**：常规款必须满足 **`FBA可售DoS ≥ 21天`**（且 `含在途总DoS ≥ 35天`；旺季爆款 `可售DoS ≥ 30天` 且 `含在途 ≥ 40–45天`），才允许输出提预算/扩量动作卡（`15 ≤ 可售DoS < 21天` 为黄灯稳流观察区，维持不扩）。
+   - **在投零库存子体雷达（区分断货前历史花费 + 处置三分支）**:
+     - **Pre-Stockout Spend Check**: Cross-check `T-1 / T-2` (post-stockout days) spend/clicks on the `FBA可售 = 0` child ASIN! If the 7d spend (e.g., `$37` for 7 orders) occurred *before* stockout at healthy ACOS and post-stockout spend is already `$0`, state clearly `"7d花费系断货前正常出单产生，仅核实广告组内该零库存子体已暂停防复烧"`, NOT `"断货仍在空烧"`.
+     - **Three-Branch Handover Logic (严禁一律机械写“交接给有货子体”)**:
+       1. **同组已含主力/其他在售子体**（如自动/多变体同组）→ **仅在该广告组暂停零库存子体，无需交接**；
+       2. **该断货子体专属词根/特定颜色尺寸活动**（其余变体属性不匹配）→ **直接暂停该广告活动，待到货重开**（严禁塞入不匹配变体）；
+       3. **通用词单子体活动且组内无其他在售子体** → **暂停零库存子体，并将通用词承接至同父体 `FBA可售DoS ≥ 21天` 的主力子体**。
+
+3. **全 4 版位（TOS / ROS / PP / Off-Amazon）最差效率版位靶向止血 + 悬殊样本保护锁**：
+   - Always pull **clicks, orders, CTR, CVR, and CPA/ACOS** across **TOS (顶部)**, **ROS (其余搜索)**, **PP (商品页)**, and **Off-Amazon (站外)**, plus SB (`get_sb_campaign_list` & `get_sb_hour_placement_report`).
+   - **Target Worst-Efficiency Placement, NOT Highest-Spend Placement (严禁盲砍第一大花费版位)**: When a campaign's blended `CPA > 广告前毛利`, compare CPA across all 4 placements and target the **bleeding placement with `clicks ≥ 15` (or spend share `≥ 15%`) AND the highest CPA / worst over-GP ratio** (e.g., if `PP` CPA is `$8.94` while `ROS` has 47 clicks / 1 order / CPA `$23.27`, target `ROS`, NOT `PP`!).
+     - If the bleeding placement is **TOS or PP** → lower its placement Bid+ modifier.
+     - If the bleeding placement is **ROS or Off-Amazon** (no negative modifier in Amazon Ads) → **lower campaign Base Bid by `15%–20%` AND add `+20%–30%` placement modifier to profitable/efficient TOS or PP** so ROS/Off-Amazon shrinks without starving winning placements.
+   - **Sample & Volume-Disparity Lock**: Boosting a placement requires **`clicks ≥ 40 AND orders ≥ 5`** with 7d/14d directional consistency; if a secondary placement has `< 15%` of the primary placement's clicks, never crown it "superior" or cut the primary placement based on it.
+
+4. **广告活动角色分层（主攻 vs 捡漏）+ 精确点名具体活动与预算消耗率分流**：
+   - Classify campaigns by role: **SP 精准**、**SP 广泛**、**SP 高价自动**（严否词）、**SP 低价捡漏自动**（宽容留低 CPC 长尾，禁套用大词严苛否词线）、**SB 品牌广告**。
+   - **Mandatory Exact Campaign Citation**: Every ad optimization, bleed-control, or low-margin card MUST name **exact Campaign Name (& ID), role, daily budget, 7d spend, utilization %, CPA/ACOS, and offending search terms/placements**. Never emit generic advice without naming specific campaigns.
+   - **Budget Utilization & Inventory Triple-Check for Scaling**: Recommend `"+20% 日预算"` ONLY when **`预算利用率 ≥ 80%` AND `活动 CPA ≤ 广告前毛利` AND `FBA可售DoS ≥ 21天`**; if **`利用率 < 70%`** (预算花不完), forbid raising budget and route to raising core keyword Bid / winning placement Bid+ / exact long-tail expansion.
+
+5. **退货率陡升三重防误报门控 + 自动拉取汇总买家 1–3★ 差评**：
+   - **Three-Condition AND Gate for Return Spike (彻底消除低基数与主推断货缩量误报)**: Trigger **「退货陡升查 VOC」** ONLY when ALL THREE conditions hold simultaneously:
+     1. **绝对水位过线**: Short-term (7d/14d) return rate **`> 该二级类目健康中位数 P50` AND `≥ 5.0%`** (any fluctuation still `≤ P50` or `< 5.0%`, e.g., `1.8% → 2.8%`, is healthy noise—NEVER alert, and NEVER label a rate `< P80` as `"超P80红线"`!);
+     2. **销量分母充足防断货失真**: Current window shipped units **`≥ 50 件`** (if hero stockout or tail shrinkage drops 7d sales `< 50` units—e.g., 24 sales with 6 lagged returns = `25%`—automatically evaluate on **14d or 30d sales denominator `≥ 50`** instead of alerting on a shrunken 7d denominator);
+     3. **绝对退货增量显著**: Current window return units **`≥ 8 件` AND absolute increase vs 30d baseline `≥ +3.0pp`** (abolish standalone `≥ +30%` relative-change triggers!).
+   - **Mandatory Auto-Review Summary**: Whenever 30d return rate breaches dynamic red line `MAX(P80, P50 + 3.0pp)`, passes the 3-condition return-spike gate, or rating `< 4.2★`, automatically call SellerSprite `asin_review_list` (`star: [1, 2, 3]`, `sortField: "DATE"`, `size: 50`) to output **Top 3 差评痛点、占比与问题子体** (认知差 vs 实物品控硬伤).
+
+6. **双轨利润闸门 + 低净利（`0%–10%`）三分支精准根因路由**：
+   - Gate 1 checks BOTH **Ad Unit Economics (`CPA` vs `模拟广告前毛利 GP`)** AND **Parent Shipped Full-Chain Net Profit / Margin**. Mature parent 7d/30d net profit `< $0` → **`🔴 P0-整体亏损止血`**; net margin `0%–10%` → **`🟡 P1-低利改善预警`**.
+   - **Three-Branch Low-Margin (`0%–10%`) Routing (严禁无脑刷“收口泛流量聚焦主推”)**:
+     - **分支 ① 广告超毛利失血 (`CPA > 广告前毛利` 或存在明显亏损活动)** → **点名具体超毛利高耗费广告活动名称**，执行最差版位压降 / 降 Bid / 否高点击 0 单词；
+     - **分支 ② 跨变体预算错配 (`直接归因纯度 < 50%` 且核实预算确花在低转化慢动子体)** → **点名具体混投活动与慢动子体 ASIN**，暂停慢动子体把预算切回主推；
+     - **分支 ③ 广告本身盈利达标 (`CPA ≤ 广告前毛利` 且预算已集中在主推子体，如 `B0H1R3ML7W`)** → **严禁误砍合格广告！** 明确指出低利根因为 **`自然单占比偏低（<40% 致总 TACOS 高）` 或 `放量期 CTR/CVR 滑坡` 或 `Coupon/退货损耗/头程成本挤压`**，动作直接指向 **测试新主图提 CTR、拆查自然 vs 广告 CVR 优化详情页、或校准价格与 Coupon 力度**。
+
+7. **任务标签联动前置降噪**：
+   - Enforce Rule 0 mission tags upfront so `清库存` / `衰退老品` / `新品冷启动` / `节日脉冲` / `稳定现金牛` never receive contradictory mechanical scaling, false stockout-denominator return spikes, or off-mission alarms.
+
+8. **经营复利与产品线进化层（纠正“只止血不进化”偏差）**：
+   - **Natural CVR vs Ad CVR Split**: Always split **自然转化率** vs **广告转化率** (plus MoM trend) to distinguish ad-traffic mismatch from listing conversion drop (e.g., scaling dilution requiring main-image testing).
+   - **Weekly/Monthly Evolution 4-Point Check**: ① Retire slow redundant variants; ② Turn recurring physical VOC limits (e.g., single-bar-size spring lock, half-eternity spinning) into next-gen redesign briefs for `dingfeng-dev-radar`; ③ Monthly reverse-ASIN keyword gap mining across Top 10+ competitors; ④ Creator Connections unboxing/fit-demo video seeding.
+
+9. **v3.3 多卡并行架构与全量 11 类行动卡库（Batch 1 + 2 + 3 全链路打通 · 2026-12-15 固化）**：
+   - **Multi-Card Parallel Evaluation**: Never use a single mutually-exclusive `if/elif` chain that swallows secondary opportunities when a listing hits stockout/loss. Run all 11 card families independently so one parent ASIN can emit multiple distinct single-variable action cards (each card = 1 row in Feishu with a dedicated `卡片类型` column and 4 mandatory fields: `触发证据(数值+阈值)` / `精确对象` / `单一动作` / `7/14天验证目标`).
+   - **Balanced Quota Control (防信息过载 & 防单类刷屏)**: Sort all cards by `P0 > P1 > P2` and estimated weekly dollar impact. Cap the daily main push queue at **Max 3 cards per Parent ASIN**, **Max 20 cards per Operator**, and **Max 4 cards per Card Family per Operator** (reserving balanced operational slots per operator for `广告否词 / 机会词加投 / 价格促销 / 达标扩量`); overflow cards enter the `待办池` view automatically without being dropped.
+   - **Batch-1 Active Card Families (赛狐现成接口全自动触发)**:
+     1. **库存预警扩展**：① **补货下单提醒**（非清仓品 `加权日销 ≥ 1.0/天` 且 `含在途总DoS < 交期+15天安全垫` [常规50d/爆款60d] → 输出建议补货下单量）；② **冗余库存与长仓费预警**（`可售DoS > 120d` 且 `可售 ≥ 80件`，或 `库龄>180天 ≥ 20件`，或近 60d 长仓费 `≥ $5` → 清货/移除）；③ **FBA 货件卡收货预警**（`DELIVERED/CHECKED_IN/RECEIVING` 货件超 7 天无更新，且 **`未收件数 ≥ 10 件` 且（`未收占比 ≥ 3%` 或 `≥ 30 件`）** → 过滤零星 1–9 件尾差噪音，索取 POD 开 Case 索赔）。
+     2. **促销与 BD/LD 策略**：① **促销异常修复 / 7 天内到期续期**（Coupon / 秒杀 BD·LD / 会员折扣状态为 `SUPPRESSED/NEEDS_ATTENTION` 或 7 天内到期 → 修复/按折后净利率 `≥10%` 续期，泛欧多站同款券合并出卡防刷屏）；② **BD/LD 提报机会**（无在跑秒杀、`可售DoS ≥ 60d` 且 `可售 ≥ 150件`、`净利率 ≥ 12%`、`星级 ≥ 4.2★` 且折后净利率仍 `≥ 10%`）。
+     3. **评论变动预警**：近 7 天新增 1–3★ 差评 `≥ 2 条`（新品 `≥ 1 条` 1–2★），或周环比星级下降 `≥ 0.1★`、评论数骤减/监控到被删评论（`reviewStatus=2`）→ 汇总原文痛点区分认知差 vs 品控硬伤。
+     4. **配送费变动 → 申请重测（严守同口径对比防欧洲低价 FBA 误报）**：① `amz_profit_fields(dimension="asin", profit_caliber_type="shipment")` 近 7d **实扣**单件 FBA 配送费 vs 上月**实扣**基线（两期销量均 `≥ 5 件`），**同时满足上涨 `≥ 0.25`（当地币种）AND `≥ +8%`**；② 同父体**同件数/同规格**在售兄弟子体前台 `fbaFees` 较中位数跳档 **`≥ +0.45` 且 `≥ +15%`**（自动剔除多件装/套组差异，严禁拿前台标准预估价去比欧洲站低价 FBA 实扣价）→ 核实尺寸开 Case 申请 Cubiscan 重测与索赔。
+     5. **Listing 异常预警**：扫描 `get_online_product_page_list` 在售库存子体（`可售 ≥ 3 件`）：① **`onlineStatus != Active`**（变狗/禁售/不完整）→ P0 排查申诉；② **`buyBoxWinner == False`**（丢购物车/跟卖或价格抑制）→ P0/P1 赶跟卖或调价恢复；③ `get_product_change_record_list` 异常/同步失败日志。
+   - **Batch-2 Active Card Families (赛狐 `create_ad_download_task(report_type_code="adSearchTermReport")` 14天客户搜索词全量导出)**:
+     6. **广告否词·双轨否词（精准否词 + 词根转化率词组否定 Negative Phrase）**：剔除 `精确匹配`（精确词改降 Bid）及已否词表，并隔离多品混投 Bulk 活动防错配——① **精准否定 / 否 ASIN**：常规广泛/词组/高价自动 **`点击 ≥ 12 且 0 单` 或 `花费 ≥ 1.5×毛利 且点击 ≥ 8`**（低价捡漏自动放宽至 **`点击 ≥ 25` 或 `花费 ≥ 2.0×毛利`**），自动区分 `Negative Exact` 与 `否定商品(ASIN)`；② **词根转化率统计 → 词组否定 (`Negative Phrase`)**：按活动聚合非精确搜索词 1-gram 词根（跨 `≥ 2` 个不同搜索词），当 **`词根点击 ≥ 15 且 0 单`（花费 `≥ 1.2×毛利`）** 或 **`词根点击 ≥ 25 且词根 CVR < 3.5%`（低于活动均值 45% 且 `CPA > 1.5×毛利`）** 时推荐词组否定；**强制核心词根防误杀锁**：自动剔除所有通用类目词、本品标题词及任何高转化盈利词（`≥2单 & CPA≤毛利 & CVR≥8%`）所含词根，严禁误杀主力流量！
+     7. **机会词加投·高转化词收割**：前置校验库存门（`FBA可售DoS ≥ 15天`，新品 `≥ 14天`），从广泛/词组/自动词中挖出 **尚未建精准投放**（同时核对 `get_sp_keyword_list` 与报告内 `精确匹配` 行去重）且满足 **`本品订单 ≥ 2 单`（本品归因占比 `≥ 50%`）、`CPA ≤ 0.85×毛利`、`CVR ≥ 10%`** 的高转化词，给出建议初始 Bid（`CPC × 1.05`）新建/加入【SP精准】。
+   - **Batch-3 Active Card Families (卖家精灵 `ss_mcp` Streamable HTTP · Windows Schannel 严格 TLS · 额度按周缓存复用)**:
+     8. **核心词自然位下降预警**：调用 `keyword_asin_list` 对比当前滚动近 30 天（`LAST_30_DAYS`）与上月归档（`MONTH`）Top 8 高流量份额核心词（月搜 `≥ 800`、原自然位 `≤ 50`）：**掉出首页（`≤48 → >48` 或跌出榜单）或自然位下降 `≥ 5 位`** 即预警，自动关联同期库存断码/降星/低自然占比诱因，路由至【SP精准】TOS 卡位与标题/主图核查。
+     9. **价格策略·竞品锚定调价（严禁按自身净利率 ≥15% 单独提价）**：调用 `asin_detail` + `asin_related_list` 严格同形态同材质过滤直接竞品（支持英/德/法/西/意多语件数折算 `Paare/Pairs/Lot de/Set of`），计算竞品单件价中位数与竞争红线（强竞争 **`0.60×`** / 常规竞争 **`0.80×`**）：① **降价/加券**：我方到手单件价 `> 红线 × 1.05` 且 `CVR < 类目 P50 × 0.88`，按安全折扣上限 `(当前净利率 - 10%) / 0.85` 给出 **守住折后净利 ≥10%** 的优惠券方案（若连 5% 券都会破 10% 底线则严禁裸降，改走主图/件数重构）；② **提价空间**：我方到手单件价 **`≤ 红线 × 0.85`** 且 `CVR ≥ 类目 P50`、`可售 ≥ 30天`、`评分 ≥ 4.2★` → 建议 `+3%–5%` 小步测提（提价后单件价仍须 `≤ 红线`）。
+
+10. **v3.4 卖家精灵流量趋势前置判定、规则门禁去噪与主管验收闭环（2026-12-28 固化）**：
+    - **SellerSprite 流量趋势与季节性前置雷达 (`ss_traffic_trend.py`)**：通过 `ss_mcp` 周期缓存 13 大品类 36 个月亚马逊月度搜量（`keyword_trend`，30天刷新）+ 周度 Google 热度（`keyword_google_trend`，周一刷新，周二至周日 0 消耗），自动识别强季节品（峰谷比 `≥1.55×`）、淡季低谷（月指数 `≤0.80×`）及大促/节后回落窗（如圣诞节后 `12-24~01-05`、情人节后、母亲节后、Prime Day/BFCM）。
+      - 淡季/节后回落期：**禁止激进 `达标扩量`**，**禁止 `BD/LD` 盲报**，**禁止冗余/价格策略直接上 `20%` 大额裸券**（先稳价控广或 5%–10% 小步测弹，防白损净利）。
+    - **v3.4 精准规则门禁去噪**：
+      - **机会词加投**：在 `FBA可售DoS ≥ 15d` 基础上追加硬门槛 **`评分 ≥ 4.2★` 且 `7d CVR ≥ 5%` 且 `父体净利 ≥ 10%`**（低分/低转化链接先修页面与质量，严禁扩词放大亏损）。
+      - **核心词自然位预警**：自动过滤竞品品牌词（如 `lolias/pavoi/fine4u/...`）与超大泛词（如 `earrings for women / women's earrings / stud earrings` 及抓球器类 `piercing kit / nose ring`），且 **`FBA可售DoS < 15d` 禁推自然位加价卡**。
+      - **配送费重测双护栏**：美国站父/子体 `DoS < 28d` 跳过实扣跳涨（排除**低库存水平费**），且交叉校验赛狐目录标准 `fbaFees` 未跳档时跳过附加费波动。
+      - **Listing 有货不可售**：可用库存门槛提至 **`≥ 5 件`**（剔除 1–2 件瑕疵残次误报）。
+      - **复产冷启豁免**：断货刚补回 `≤ 5 天` 的链接暂降级为 `🟡 P1 复产冷启观察`，不按成熟款发 `🔴 P0 整体亏损止血`。
+    - **3 天反馈静默期 + 主管验收红榜 + 分轨效果验真与沉淀库**：
+      - **3 天静默**：锚定运营真实 `反馈日期`（锁入不可变台账，系统回写验真绝不重置时钟），按 `(店铺, 父ASIN, 细分场景)` 在 Top-20 配额分配**之前**前置静默 3 天。
+      - **反敷衍校验 + 主管验收焦点**：`已执行/微调执行` 反馈 `< 4` 个有效字自动打标 `⚠️ 敷衍待补动作`，与 `🔴 未处理P0`、`🔴 T+7恶化需复盘` 三合一汇总到 `🚨 主管验收红榜`。
+      - **分轨验真 + 季节校准**：运营备注「暂不调整/旺季已过/观望」归为 `⚪ 策略观望(非失效)`；`广告否词` 行为优先（先看是否退出高耗榜与 CPA）；节后/淡季结合卖家精灵流量趋势与同店中位环比做相对校准防误杀；`评论变动/退货VOC` 改走 **T+14 / T+30 长周期质量观察**（仅急性崩盘如降星 `≥0.2★` 或 7d 利润暴跌 `≥$200 & 销量-40%` 立即告警）。
+      - **沉淀库去虚胖 + 反面避坑库**：在 `🏆 灵犀有效改善动作沉淀库` 中打标 `归因纯净度`（`🎯 单动作纯归因` vs `🔀 同ASIN多动作并发(共因)` 防重复累加利润），并同步沉淀 `⛔ 反面避坑教训` 供周会复盘。
 
 Universal Amazon listing data-acquisition, anti-distortion auditing, and single-variable operational action-card engine built on the Six-Information-Sources Standard v2.0 and Five-Step Compounding Loop. Works across both Dingfeng (鼎丰) and Lingxi (灵犀) and supports US (USD) and EU (EUR) marketplaces while enforcing strict company data isolation.
 
@@ -91,10 +191,10 @@ Collect data automatically first (Sellfox MCP, SellerSprite MCP, Yajie Middle Pl
 
 ## Step 2: Run the 3-Gate Health Check
 
-Evaluate every listing against three hard gates before issuing growth actions:
+Evaluate every listing against three hard gates before issuing growth actions (NEVER print an unexplained `"三门全绿"` — always display each gate's measured value and threshold explicitly):
 
-- Profit Gate: Compare CPA vs Simulated Pre-Ad Gross Margin. If CPA > Pre-Ad Margin (negative ad unit economics) or Advertised-ASIN Order Share < 50%, block scaling and route to P0 Profit Bleed Control.
-- Inventory Gate: Compare 7-day velocity FBA sellable days vs restock lead time. If sellable days < lead time (or hero child SKU is near stockout), block scaling and route to P0 Stockout Defense (cut broad/auto budget 30%-50% to protect organic rank while expediting restock). Also flag > 120d overstock red light on aging SKUs.
+- Gate 1 — Dual-Track Profit Gate (Unit Ad CPA + Parent Full-Chain Net Margin): Red (`🔴`) if mature Parent Net Profit `< $0` OR `CPA > Pre-Ad GP` (or `< 50%` attribution purity with unprofitable cross-ASIN orders) → route to P0 Profit Bleed Control (targeting the worst-efficiency placement among TOS/ROS/PP/Off-Amazon with `clicks >= 15` and naming exact campaigns). Yellow (`🟡`) if Parent Net Margin is `0%–10%` (route via 3-branch check: ① `CPA > GP` -> name bleeding campaigns; ② `<50%` purity on slow child -> pause slow child; ③ `CPA <= GP` & budget already on hero -> forbid cutting profitable ads, fix `<40%` low organic share / main-image CTR / CVR / Coupon squeeze) OR `0.85 * GP < CPA <= GP` OR missing real COGS. Green (`🟢`) if Parent Net Margin `>= 10%` AND `CPA <= 0.85 * GP`. (New launches `<= 45d` with `FBA可售DoS >= 14d`, `7d loss <= $150`, and `CPA <= 1.3 * GP` run as `🟡 P1-新品控损测词` under the `$1,500` 45d circuit breaker.)
+- Gate 2 — Tiered Inventory Gate (3/7/14/30-Day Weighted Velocity & `FBA可售DoS` First): Compute weighted daily velocity (falling back to pre-stockout 14d/30d velocity if stocked out or 7d sales drop `> 40%`) and evaluate `FBA可售DoS` separately from `含在途总DoS`. Red (`🔴`) if `FBA可售 = 0` (**immediately pause/close the OOS ad** — never suggest lowering bids on 0 stock!) OR `1 <= FBA可售DoS < 15d` (new launch `< 14d`) (**hard-veto scaling**, control ad spend/bids to prevent stockout + expedite restock). Yellow (`🟡`) if `15d <= FBA可售DoS < 21d` (or peak hero `< 30d` sellable / `< 40–45d` total; or aging overstock `> 120d`) — hold steady, no budget expansion. Green (`🟢`) for scaling ONLY when `FBA可售DoS >= 21d` (and total DoS `>= 35d`; peak hero `>= 30d` sellable & `>= 40–45d` total). For `enabled` zero-stock child ASINs, verify post-stockout (`T-1/T-2`) spend first and apply 3-branch handling: ① sibling hero already in ad group -> pause OOS child only (no handover); ② SKU-specific keyword campaign -> pause campaign until restock; ③ generic-keyword single-child campaign -> hand over to in-stock hero (`DoS >= 21d`).
 - Quality & Dynamic Return Gate (Replace One-Size-Fits-All 15% Red Line):
 - Sub-Category Dynamic Red Line (calibrated on 246 US parent ASINs / 1.03M units, weighted avg 5.4%; Yellow = P50 x 1.3, Red = MAX(P80, P50 + 3pp)):
 - Low-Return Tier: Piercing tools (5.1%), Basic studs (6.0%), Nose/Septum (6.2%), Belly rings (6.3%), Hoops (6.4%), Flat-back/Cartilage (6.7%).
@@ -104,7 +204,7 @@ Evaluate every listing against three hard gates before issuing growth actions:
 - Tag each listing for T1 强场景/脉冲 (P50 11.5%), T2 高客单价 >= $20 (P50 10.9% inflection), T3 强尺码敏感 (P50 8.5%), T4 单款孤品 (higher return than multi-pack in flat-back & rings; exception: sub-$11 nose/belly singles), T5 高期待材质验证 (Moissanite 8.1% / 925 silver 4.7%), and T6 卫生/拆封全损 (unsellable 56%–79.5%).
 - Tag-Stacking Red Line (Count of T1–T5) when sub-category sample is small: 0–1 tags alert at > 6.5%–7%; 2 tags alert at > 11%; >= 3 tags alert at > 14%–15%.
 - T6 Unsellable-Loss Audit: Even if headline return rate is below red line, flag packaging/QC action whenever unsellable return share > 55% (e.g., nose/belly/ear-cuff/bridal) and prioritize transparent see-through tamper-evident packaging.
-- If 30-day return rate breaches the dynamic sub-category/tag red line OR star rating < 4.2, route to P0 VOC / Quality Repair (drilling down to offending child ASINs first).
+- Gate 3 Verdict & 3-Condition Return-Spike Filter: Red (`🔴`) if star rating `< 4.2★`, OR 30d return rate `> MAX(P80, P50 + 3.0pp)`, OR short-term return rate passes ALL 3 spike gates (`rate > sub-category P50 AND >= 5.0%` + `window sales >= 50 units [fallback 14d/30d if <50]` + `return units >= 8 AND >= +3.0pp vs 30d`) → auto-pull 1–3★ reviews (`asin_review_list`) and route to P0 VOC / Quality Repair. Yellow (`🟡`) if `4.2★ <= rating < 4.3★`, OR 30d return rate in `(P50 * 1.3, Red]`, OR T6 unsellable share `> 55%`. Green (`🟢`) otherwise.
 - New-Launch Circuit Breaker: If a new listing reaches 45 days live with >= $1,500 cumulative ad spend (or EUR equivalent) and still shows organic order share < 35% or negative net profit, trigger a mandatory stop-loss / root-cause kill review.
 
 ## Step 3: Route Signals to Single-Variable Action Cards

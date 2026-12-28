@@ -68,7 +68,9 @@ try {
                 $_ -match '(^|/)\.env(\.|$)' -or
                 $_ -match '~\$' -or
                 $_ -match '^data/drive/' -or
-                $_ -match '^output/'
+                $_ -match '^output/' -or
+                $_ -match '_cache_.*\.json$' -or
+                $_ -match '^data/lingxi_exclusive/feishu_v33_snapshots/'
             }
             if ($blocked) {
                 Write-Host "[BLOCKED] 检测到敏感配置、锁文件或云盘大表目录被暂存，已中止推送：" -ForegroundColor Red
