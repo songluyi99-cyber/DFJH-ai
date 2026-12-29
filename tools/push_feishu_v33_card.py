@@ -110,6 +110,8 @@ def main():
     pit_cnt = vs.get("pitfall_count", bad_cnt)
     pb_tid = cfg.get("v33_playbook_table_id", "")
     pb_url = f"{BASE_URL}?table={pb_tid}" if pb_tid else f"{BASE_URL}?table={tid}"
+    prof_tid = cfg.get("v33_profile_table_id", "")
+    prof_url = f"{BASE_URL}?table={prof_tid}" if prof_tid else f"{BASE_URL}?table={tid}"
     verify_line = (
         f"\n🔇 3天静默跳过 **{silenced_cnt}** 张｜🔬 T+3/T+7 复盘：🟢 有效沉淀 **{eff_cnt}**"
         + (f"（T+3有效 **{t3_eff}**）" if t3_eff else "")
@@ -124,7 +126,7 @@ def main():
                 "template": "indigo",
                 "title": {
                     "tag": "plain_text",
-                    "content": f"📊 灵犀运营中台 v3.3 每日行动早报（{anchor} · 主推 {len(push_cards)} 张 / 池内共 {len(all_cards)} 张）",
+                    "content": f"📊 灵犀运营中台 v3.5 每日行动早报（{anchor} · 主推 {len(push_cards)} 张 / 池内共 {len(all_cards)} 张）",
                 },
             },
             "elements": [
@@ -169,6 +171,7 @@ def main():
                         {"tag": "button", "text": {"tag": "plain_text", "content": "✂️ 否词与词根专项"}, "type": "default", "url": vurl(["✂️ 广告否词与词根否词专项"])},
                         {"tag": "button", "text": {"tag": "plain_text", "content": "🔬 T+3/T+7复盘"}, "type": "default", "url": vurl(["🔬 T+3/T+7 效果复盘", "✅ 已处理与反馈留存"])},
                         {"tag": "button", "text": {"tag": "plain_text", "content": "🏆 有效动作沉淀库"}, "type": "default", "url": pb_url},
+                        {"tag": "button", "text": {"tag": "plain_text", "content": "🧬 单品规格档案"}, "type": "default", "url": prof_url},
                         {"tag": "button", "text": {"tag": "plain_text", "content": "📦 全部待办池"}, "type": "default", "url": vurl(["📦 待办池(备选)", "📋 全部行动卡(按紧急度)"])},
                         {"tag": "button", "text": {"tag": "plain_text", "content": "🚨 主管红榜(宋萧帆)"}, "type": "danger", "url": vurl(["🚨 主管验收红榜（宋萧帆）"])},
                     ],

@@ -1,0 +1,2208 @@
+{
+  "meta": {
+    "version": "v3.5-ProductProfiles",
+    "anchor_date": "2026-12-29",
+    "total_profiles": 56,
+    "with_auto_excluded": 44,
+    "with_manual_overrides": 2,
+    "with_hero_carat": 6,
+    "with_hero_mm": 20
+  },
+  "profiles": {
+    "48-US|B0DY1RN3CW": {
+      "shop_label": "48-US",
+      "parent_asin": "B0DY1RN3CW",
+      "hero_asin": "B0DY1P8PB2",
+      "short_name": "抓球器/穿刺辅助器",
+      "owner": "林倩芬",
+      "active_colors": [],
+      "materials": [],
+      "hero_var_str": "[Piercing Tapers (14G 16G 18G) + Ball Grabber Tool]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "gauge_g": 14
+      },
+      "spec_display": "14G",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0CT52MPGD": {
+      "shop_label": "48-US",
+      "parent_asin": "B0CT52MPGD",
+      "hero_asin": "B0CT5G4YRH",
+      "short_name": "莫桑石蝴蝶扣耳钉",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[4 Prong-White Gold,1.0ctw(0.5ct Each)-5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:0.6–8.0ctw, 尺寸:4.0–10.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FC2977KX": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FC2977KX",
+      "hero_asin": "B0FC2FP4TN",
+      "short_name": "G23钛平扣耳钉",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black",
+        "Rainbow"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,18G(1.0MM) Bar-6/7/8mm & CZ-2/3/4mm]",
+      "hero_spec": {
+        "gauge_g": 18,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 8.0
+      },
+      "spec_display": "8.0mm | 18G",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0G4D1L7GN": {
+      "shop_label": "48-US",
+      "parent_asin": "B0G4D1L7GN",
+      "hero_asin": "B0G4CY572G",
+      "short_name": "平背穿刺耳钉套装",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold -18G(1.0MM)-Bar-6/8MM&CZ-2/3/4MM]",
+      "hero_spec": {
+        "gauge_g": 18,
+        "pack_count": 4,
+        "pack_unit": "pair",
+        "size_mm": 8.0
+      },
+      "spec_display": "8.0mm | 18G | 4 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FJMB6LZ1": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FJMB6LZ1",
+      "hero_asin": "B0FJMCCJFS",
+      "short_name": "莫桑石Halo耳钉",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[White Gold - Round Halo,1.0ctw(0.5ct each)-5mm moissanite]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:0.2–8.0ctw, 尺寸:3.0–10.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H2J714K2": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H2J714K2",
+      "hero_asin": "B0H2J737KH",
+      "short_name": "925纯银半圈耳环",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold",
+        "Blue",
+        "Pearl",
+        "Opal"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[CZ-3 Pairs-Gold]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair"
+      },
+      "spec_display": "3 pair",
+      "auto_excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H8CW9QTC": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8CW9QTC",
+      "hero_asin": "B0FC2C8GNS",
+      "short_name": "莫桑石肚脐环",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Gold",
+        "Blue",
+        "Rainbow"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium",
+        "Stone/Jade"
+      ],
+      "hero_var_str": "[Gold -D Color Moissanite,10mm Length]",
+      "hero_spec": {
+        "size_mm": 10.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "10.0mm (全变体: 尺寸:10.0–12.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0DBR3248W": {
+      "shop_label": "48-US",
+      "parent_asin": "B0DBR3248W",
+      "hero_asin": "B0FC2L5X8R",
+      "short_name": "14K镀金925银耳钉",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Gold , Style F]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold , Style F]",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "lolias"
+      ],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced",
+        "rose gold",
+        "rosegold",
+        "lolias"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FSXQJ9C7": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSXQJ9C7",
+      "hero_asin": "B0FSXTXRSS",
+      "short_name": "穿刺钳工具套装",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Rainbow"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silver Forceps+Piercing Tapers+Ball Grabber Tool]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Silver Forceps+Piercing Tapers+Ball Gra",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H11RGSLX": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H11RGSLX",
+      "hero_asin": "B0H11QWGLZ",
+      "short_name": "莫桑石经典耳钉",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Green"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Gold , Bezel, 5.5mm(1.2ctw)]",
+      "hero_spec": {
+        "carat_ctw": 1.2,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.5
+      },
+      "spec_display": "1.2ctw | 5.5mm (全变体: 克拉:1.0–2.0ctw, 尺寸:5.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GGQH7QLC": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGQH7QLC",
+      "hero_asin": "B0GGQVSCC7",
+      "short_name": "5对耳圈套装",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Gold - 5 Pairs]",
+      "hero_spec": {
+        "pack_count": 5,
+        "pack_unit": "pair"
+      },
+      "spec_display": "5 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H8DLGLRX": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8DLGLRX",
+      "hero_asin": "B0GYMHWQJC",
+      "short_name": "莫桑石开口耳钉",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[White Gold,Pear]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[White Gold,Pear]",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0F1YC356J": {
+      "shop_label": "28-US",
+      "parent_asin": "B0F1YC356J",
+      "hero_asin": "B0DYYPB8RN",
+      "short_name": "十字架项链主力(N001)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "925 Silver",
+        "Steel"
+      ],
+      "hero_var_str": "[Rustic Cross Necklace,20 inch (50cm)Chain Average Length for Men]",
+      "hero_spec": {
+        "length_in": 20.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "20.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0GS5C2BL6": {
+      "shop_label": "28-US",
+      "parent_asin": "B0GS5C2BL6",
+      "hero_asin": "B0GS587SL6",
+      "short_name": "曲奇耳钉(E0001)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Round,M(10MM)]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 10.0
+      },
+      "spec_display": "10.0mm (全变体: 尺寸:8.0–20.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0FH5MJFHC": {
+      "shop_label": "28-US",
+      "parent_asin": "B0FH5MJFHC",
+      "hero_asin": "B0FH5LW62P",
+      "short_name": "古巴链115变体(N002)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[8mm Width - 18K Gold Plated,20 in (51 cm)]",
+      "hero_spec": {
+        "size_mm": 8.0,
+        "length_in": 20.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "8.0mm | 20.0in (全变体: 尺寸:5.0–14.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0H87L7R6G": {
+      "shop_label": "28-US",
+      "parent_asin": "B0H87L7R6G",
+      "hero_asin": "B0H8857Q1N",
+      "short_name": "9对半圈耳环(E0004)",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Gold Plated]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pair"
+      },
+      "spec_display": "9 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0FR8WTBR4": {
+      "shop_label": "28-US",
+      "parent_asin": "B0FR8WTBR4",
+      "hero_asin": "B0FRGCB79F",
+      "short_name": "耶稣雕塑大十字架(N004)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Oxidized Sterling Silver tone Cross Pendant with Stainless Steel Chain,20 in (50cm) Chain - Average Length for Men]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "length_in": 20.0
+      },
+      "spec_display": "20.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0GCD763DM": {
+      "shop_label": "28-US",
+      "parent_asin": "B0GCD763DM",
+      "hero_asin": "B0GCD1Y884",
+      "short_name": "十字架项链(N008)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Oxidized Sterling Silver tone Pendant with Stainless Steel Chain,20 in (50cm) Chain - Average Length for Men]",
+      "hero_spec": {
+        "length_in": 20.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "20.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0FR27RQHQ": {
+      "shop_label": "28-US",
+      "parent_asin": "B0FR27RQHQ",
+      "hero_asin": "B0FR2725RL",
+      "short_name": "嘻哈牙套(G001)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[18K Gold Plated]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pc"
+      },
+      "spec_display": "9 pc",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HP8ZDZPC": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HP8ZDZPC",
+      "hero_asin": "B0HLDQTS1G",
+      "short_name": "13对耳环套装(E0005)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Gold 1]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold 1]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HN23HMQM": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HN23HMQM",
+      "hero_asin": "B0HN25VH7Y",
+      "short_name": "Astm F136 Implant Grad",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Silver tone]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Silver tone]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HQH6FT1G": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HQH6FT1G",
+      "hero_asin": "B0HQHW8L73",
+      "short_name": "GEMQUEEN Moissanite AS",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Rainbow"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,1.0ctw(0.5ct Each)-5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:0.2–2.4ctw, 尺寸:3.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0G6XYTMPM": {
+      "shop_label": "28-US",
+      "parent_asin": "B0G6XYTMPM",
+      "hero_asin": "B0G6Y4R8XK",
+      "short_name": "两条装古巴链(N007)",
+      "owner": "孙子琴",
+      "active_colors": [],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[2pcs 20in Chain - Average Fit]",
+      "hero_spec": {
+        "length_in": 20.0,
+        "pack_count": 2,
+        "pack_unit": "pc"
+      },
+      "spec_display": "20.0in | 2 pc",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HQH9X9N3": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HQH9X9N3",
+      "hero_asin": "B0HQJ22324",
+      "short_name": "GEMQUEEN 3/5 Pairs Moi",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,3 pairs|3-5mm]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm | 3 pair (全变体: 尺寸:5.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0GL29JJQF": {
+      "shop_label": "29-US",
+      "parent_asin": "B0GL29JJQF",
+      "hero_asin": "B0GL2SF1WV",
+      "short_name": "3双装4D鞋垫(B0003)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Black,US 9-11|0.6 IN/1 IN/1.4 IN-3 Pairs]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair"
+      },
+      "spec_display": "3 pair",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0GYNNZ86T": {
+      "shop_label": "29-US",
+      "parent_asin": "B0GYNNZ86T",
+      "hero_asin": "B0GYNM5S8Q",
+      "short_name": "健身助力带(EF0002)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Black",
+        "Pink",
+        "Blue",
+        "Green",
+        "Purple",
+        "Red"
+      ],
+      "materials": [],
+      "hero_var_str": "[black-white logo]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[black-white logo]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0H6JDL37H": {
+      "shop_label": "29-US",
+      "parent_asin": "B0H6JDL37H",
+      "hero_asin": "B0H6J54XGQ",
+      "short_name": "带木柄丝瓜络(B0005)",
+      "owner": "林倩芬",
+      "active_colors": [],
+      "materials": [
+        "Silicone"
+      ],
+      "hero_var_str": "[1 Count (Pack of 2)]",
+      "hero_spec": {
+        "pack_count": 2,
+        "pack_unit": "pc"
+      },
+      "spec_display": "2 pc",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0H1R3ML7W": {
+      "shop_label": "29-US",
+      "parent_asin": "B0H1R3ML7W",
+      "hero_asin": "B0H1QXDC4Z",
+      "short_name": "猫咪金属书立(D0005)",
+      "owner": "孙子琴",
+      "active_colors": [],
+      "materials": [],
+      "hero_var_str": "[2 Pairs Bookends&6 Pcs Bookmarks-style a]",
+      "hero_spec": {
+        "pack_count": 2,
+        "pack_unit": "pair"
+      },
+      "spec_display": "2 pair",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0H1GRRQZZ": {
+      "shop_label": "29-US",
+      "parent_asin": "B0H1GRRQZZ",
+      "hero_asin": "B0H1GZGCX7",
+      "short_name": "Magnetic Heart Necklac",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Silver Tone]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Silver Tone]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0G65DBWMR": {
+      "shop_label": "29-US",
+      "parent_asin": "B0G65DBWMR",
+      "hero_asin": "B0G64QPBHR",
+      "short_name": "婚礼流沙画框(D0001)",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Red"
+      ],
+      "materials": [],
+      "hero_var_str": "[Classic]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Classic]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0H2VDRQPW": {
+      "shop_label": "29-US",
+      "parent_asin": "B0H2VDRQPW",
+      "hero_asin": "B0H2V9FXNZ",
+      "short_name": "运动心形项链(J0007)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[14K Gold Plated-Basketball]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[14K Gold Plated-Basketball]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0H3ZY61FH": {
+      "shop_label": "29-US",
+      "parent_asin": "B0H3ZY61FH",
+      "hero_asin": "B0H3ZQ3HGT",
+      "short_name": "保定球健身球(H0001)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Black",
+        "Green"
+      ],
+      "materials": [
+        "Stone/Jade"
+      ],
+      "hero_var_str": "[Forest Jade Marble]",
+      "hero_spec": {
+        "pack_count": 2,
+        "pack_unit": "pc"
+      },
+      "spec_display": "2 pc",
+      "auto_excluded_attrs": [
+        "chime",
+        "with chime",
+        "bell",
+        "bells"
+      ],
+      "manual_excluded_attrs": [
+        "chime",
+        "with chime",
+        "bell"
+      ],
+      "excluded_attrs": [
+        "chime",
+        "with chime",
+        "bell",
+        "bells"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0HC5MQCS9": {
+      "shop_label": "29-US",
+      "parent_asin": "B0HC5MQCS9",
+      "hero_asin": "B0G6DGNNY3",
+      "short_name": "8件透明收纳盒(BC0001)",
+      "owner": "林倩芬",
+      "active_colors": [
+        "Black",
+        "Pink",
+        "Blue",
+        "Purple"
+      ],
+      "materials": [],
+      "hero_var_str": "[Black+White,8pcs-4S/2M/2L]",
+      "hero_spec": {
+        "pack_count": 8,
+        "pack_unit": "pc"
+      },
+      "spec_display": "8 pc",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0G64YRGZX": {
+      "shop_label": "29-US",
+      "parent_asin": "B0G64YRGZX",
+      "hero_asin": "B0G64YRGZX",
+      "short_name": "小腿拉伸板(EF0001)",
+      "owner": "林倩芬",
+      "active_colors": [],
+      "materials": [],
+      "hero_var_str": "",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "标准单款",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0H3Z8XJ41": {
+      "shop_label": "29-US",
+      "parent_asin": "B0H3Z8XJ41",
+      "hero_asin": "B0H3ZJS7HV",
+      "short_name": "12件减压戒指(J0008)",
+      "owner": "孙子琴",
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[14K Gold Plated]",
+      "hero_spec": {
+        "pack_count": 12,
+        "pack_unit": "pc"
+      },
+      "spec_display": "12 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0GQRT2SNY": {
+      "shop_label": "29-US",
+      "parent_asin": "B0GQRT2SNY",
+      "hero_asin": "B0GL2J2HCC",
+      "short_name": "3 Sets Baby Shower Gam",
+      "owner": "孙子琴",
+      "active_colors": [],
+      "materials": [],
+      "hero_var_str": "[6 Sets]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[6 Sets]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0HBC6JHZT": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0HBC6JHZT",
+      "hero_asin": "B0FV3675Q6",
+      "short_name": "抓球器DE(P0001)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Ballgreifer 1]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Ballgreifer 1]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0FPQKLLN6": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FPQKLLN6",
+      "hero_asin": "B0FPQL38NV",
+      "short_name": "Chunky项链DE",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Gold Choker]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold Choker]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0GKLCSFWZ": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GKLCSFWZ",
+      "hero_asin": "B0GGH9DPWD",
+      "short_name": "G23钛耳钉DE(E0017)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Goldfarben,16G(1.2MM)]",
+      "hero_spec": {
+        "gauge_g": 16,
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 1.2
+      },
+      "spec_display": "1.2mm | 16G | 3 pair (全变体: 尺寸:1.0–1.2mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0HC25HK66": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0HC25HK66",
+      "hero_asin": "B0FSXQQ6WC",
+      "short_name": "穿刺耳钉DE(E0003)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silberfarben 2]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair"
+      },
+      "spec_display": "3 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HF775NJQ": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HF775NJQ",
+      "hero_asin": "B0G6YYZ9R7",
+      "short_name": "平扣钛耳钉UK(E0015)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold 6,Small]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pc"
+      },
+      "spec_display": "3 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0GV56JK2B": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0GV56JK2B",
+      "hero_asin": "B0GGH9DPWD",
+      "short_name": "G23钛耳钉UK(E0017)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Black"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Or,16G (1,2 mm)]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 2.0,
+        "gauge_g": 16
+      },
+      "spec_display": "2.0mm | 16G | 3 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GGGZ8K1T": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GGGZ8K1T",
+      "hero_asin": "B0GGHFHWSM",
+      "short_name": "穿刺工具套装UK(E0018)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Rainbow"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silver 2]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Silver 2]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HBHY46KV": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HBHY46KV",
+      "hero_asin": "B0GGH9DPWD",
+      "short_name": "G23钛耳钉FR(E0017)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black",
+        "Rainbow"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,16G(1.2mm)]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 1.2,
+        "gauge_g": 16
+      },
+      "spec_display": "1.2mm | 16G (全变体: 尺寸:1.0–1.2mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0GD788ZJ2": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GD788ZJ2",
+      "hero_asin": "B0G6YSMWMD",
+      "short_name": "平扣钛耳钉DE(E0015)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Silberfarben-BFLY,6mm 8mm]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pc",
+        "size_mm": 6.0
+      },
+      "spec_display": "6.0mm | 3 pc",
+      "auto_excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0FW4MVR2T": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FW4MVR2T",
+      "hero_asin": "B0FVRPCTP9",
+      "short_name": "十字架项链DE(N0001)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver",
+        "Steel"
+      ],
+      "hero_var_str": "[Rustikale Kreuzkette]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Rustikale Kreuzkette]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0H1C62WXM": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0H1C62WXM",
+      "hero_asin": "B0FVS8XGVH",
+      "short_name": "9对耳圈UK(E0010)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Gold]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pair"
+      },
+      "spec_display": "9 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HBVH6BQK": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HBVH6BQK",
+      "hero_asin": "B0FV37D2HP",
+      "short_name": "抓球器UK(P0001)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silver-Ball Grabber Tool 2]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Silver-Ball Grabber Tool 2]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0GH7P5JFF": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0GH7P5JFF",
+      "hero_asin": "B0G6YYZ9R7",
+      "short_name": "平扣钛耳钉FR(E0015)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Plaqué or 14 carats Vibe C (lot de 3),18G]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pc",
+        "gauge_g": 18
+      },
+      "spec_display": "18G | 3 pc (全变体: 尺寸:6.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GZTXCB7J": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GZTXCB7J",
+      "hero_asin": "B0GZVGVYCX",
+      "short_name": "4对包边锆石UK(E0027)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Silver,18G(1.0MM)]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 1.0,
+        "gauge_g": 18
+      },
+      "spec_display": "1.0mm | 18G (全变体: 尺寸:1.0–1.2mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0H3Z3JZVP": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0H3Z3JZVP",
+      "hero_asin": "B0GTQGYF84",
+      "short_name": "莫桑开口耳钉UK(E0019)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Silver,4mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 4.0
+      },
+      "spec_display": "4.0mm (全变体: 尺寸:2.0–4.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0H48TJLMN": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0H48TJLMN",
+      "hero_asin": "B0FSXLHXX6",
+      "short_name": "钛莫桑耳钉UK(E0001)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold-White Moissanite,4mm | 0.6CTW (0.3CT Each)]",
+      "hero_spec": {
+        "carat_ctw": 0.6,
+        "size_mm": 4.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "0.6ctw | 4.0mm (全变体: 克拉:0.2–3.0ctw, 尺寸:3.0–7.5mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0G1Y2JJHC": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0G1Y2JJHC",
+      "hero_asin": "B0G1XY39TT",
+      "short_name": "St Christopher项链UK",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[silver]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[silver]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0HC182DS1": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0HC182DS1",
+      "hero_asin": "B0FVWRNPJG",
+      "short_name": "磁吸莫桑耳钉DE(M0002)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [],
+      "materials": [
+        "Moissanite",
+        "Steel"
+      ],
+      "hero_var_str": "[Silberfarben 4,6 mm – 1,6 Karat (jeweils 0,8 Karat)]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.0
+      },
+      "spec_display": "6.0mm (全变体: 尺寸:5.0–6.0mm)",
+      "auto_excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GVH8PR8Q": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GVH8PR8Q",
+      "hero_asin": "B0FVL8Z979",
+      "short_name": "莫桑耳钉UK(E0004)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[4 Prong - White Gold,0.6CTW(0.3CT Each)-4mm]",
+      "hero_spec": {
+        "carat_ctw": 0.6,
+        "size_mm": 4.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "0.6ctw | 4.0mm (全变体: 克拉:0.6–4.0ctw, 尺寸:4.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-ES|B0GKLL26QK": {
+      "shop_label": "21-EU-ES",
+      "parent_asin": "B0GKLL26QK",
+      "hero_asin": "B0GGH9DPWD",
+      "short_name": "G23钛耳钉ES(E0017)",
+      "owner": "肖雨(21EU)",
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Chapado en oro de 14 K,16G (1,2 mm)]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 2.0,
+        "gauge_g": 16
+      },
+      "spec_display": "2.0mm | 16G",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    }
+  }
+}

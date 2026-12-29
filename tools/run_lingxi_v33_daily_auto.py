@@ -83,9 +83,13 @@ def main():
     with open(log_path, "a", encoding="utf-8") as logf:
         logf.write(f"\n================ RUN START {datetime.now().isoformat()} (dry_run={args.dry_run}) ================\n")
         if not args.skip_pull:
-            run_step("Batch 1 (Sellfox Live Metrics/Inv/Promos/Reviews/Fees/Listing)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch1_cards.py")], env, logf)
-            run_step("Batch 2 (Sellfox 14d Search Terms: Exact + Phrase-Root + Opportunity)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch2_search_terms.py")], env, logf)
-            run_step("Batch 3 (SellerSprite ss_mcp Weekly-Cached Rank + Competitor Pricing)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch3_ss_mcp.py")], env, logf)
+            run_step("Batch 1 (Sellfox Live Metrics/Placements/FC-Transfer Inv/Promos/Reviews/Fees/Listing)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch1_cards.py")], env, logf)
+            prof_cmd = [py, os.path.join(TOOLS_DIR, "product_profile_sync.py"), "--anchor-date", today.isoformat()]
+            if not args.dry_run:
+                prof_cmd += ["--apply"]
+            run_step("Product Profile Sync (Auto Variants/Specs + Bi-Directional Feishu Ontology)", prof_cmd, env, logf)
+            run_step("Batch 2 (Sellfox 14d+30d Search Terms: Targeted Live Dedup + Phrase-Root + Opportunity)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch2_search_terms.py")], env, logf)
+            run_step("Batch 3 (SellerSprite ss_mcp Weekly-Cached Rank + Size-Parity Competitor Pricing)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch3_ss_mcp.py")], env, logf)
 
         verify_cmd = [py, os.path.join(TOOLS_DIR, "verify_lingxi_v33_actions.py"), "--anchor-date", today.isoformat()]
         if not args.dry_run:

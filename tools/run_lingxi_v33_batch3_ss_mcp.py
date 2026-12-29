@@ -23,6 +23,7 @@ from datetime import date
 sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
 from ss_mcp_client import SellerSpriteMCPClient
 from ss_traffic_trend import ensure_trend_cache, get_product_trend
+from product_profile_sync import extract_spec_numbers
 
 # ============================================================
 # CONFIG (Dynamic dates + Weekly Monday auto-refresh for ss_mcp quota preservation!)
@@ -33,6 +34,7 @@ BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_
 if not os.path.exists(BATCH1_JSON):
     BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_20261215.json"
 V31_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v31_audit_20261206_1212.json"
+PROFILE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_product_profiles_latest.json"
 BENCHMARK_CSV = r"G:\dingfeng-ai-zhongtai\data\benchmarks\退货率与经营约束基准表_v1.0\01_二级品类经营约束基准总表.csv"
 CACHE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_ss_mcp_cache_20261215.json"
 OUTPUT_JSON = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch3_ss_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json"
@@ -65,9 +67,23 @@ BROAD_GENERIC_HEAD_KWS = {
 }
 
 
-def is_irrelevant_rank_kw(kw, product_text):
+def matches_any_phrase(text, phrases):
+    if not text or not phrases:
+        return False
+    tn = re.sub(r"\s+", " ", (text or "").strip().lower())
+    for ph in phrases:
+        pn = re.sub(r"\s+", " ", (ph or "").strip().lower())
+        if pn and re.search(rf"(?<!\w){re.escape(pn)}(?!\w)", tn):
+            return True
+    return False
+
+
+def is_irrelevant_rank_kw(kw, product_text, excluded_attrs=None):
     k = (kw or "").strip().lower()
     if not k:
+        return True
+    # 0. v3.5 Product Profile auto+manual excluded attributes (e.g. 'chime', 'rose gold')
+    if excluded_attrs and matches_any_phrase(k, excluded_attrs):
         return True
     # 1. Exclude competitor brand keywords
     for br in COMPETITOR_BRAND_TOKENS:
@@ -349,13 +365,18 @@ def main():
 
     # Load/refresh weekly SellerSprite traffic trend & seasonality radar (0 extra units Tue-Sun)
     trend_cache = ensure_trend_cache(anchor_date=ANCHOR_DATE)
+    profiles_by_key = {}
+    if os.path.exists(PROFILE_JSON):
+        profiles_by_key = (json.load(open(PROFILE_JSON, encoding="utf-8")).get("profiles") or {})
+    print(f"Loaded {len(profiles_by_key)} v3.5 product profiles for rank-drop & size-parity filtering.", flush=True)
 
     # ============================================================
     # EVALUATE BATCH-3 CARDS:
-    #   Card 3A: 核心词自然位下降预警 (v3.4: 过滤竞品品牌词/泛词 + DoS<15d禁推加价)
-    #   Card 3B: 价格策略·竞品锚定调价 (v3.4: 叠加卖家精灵流量趋势与淡季禁裸券护栏!)
+    #   Card 3A: 核心词自然位下降预警 (v3.5: 档案核心词优先 + 排除无售属性 + 收紧Top15退出防误报)
+    #   Card 3B: 价格策略·竞品锚定调价 (v3.5: 同克拉/同尺寸/同链长规格对齐 + 人工锚定竞品优先 + 淡季禁裸券)
     # ============================================================
     cards = []
+    v35_stats = defaultdict(int)
 
     for t in targets:
         sh, mp, pa, ha = t["shop_label"], t["marketplace"], t["parent_asin"], t["hero_asin"]
@@ -366,12 +387,16 @@ def main():
         kw_prev_list = cache["kw_prev"].get(k) or []
         rel_list = cache["related"].get(k) or []
         tr_info = get_product_trend(f"{t['short_name']} {t['live_title']}", anchor_date=ANCHOR_DATE, cache=trend_cache)
+        prof = profiles_by_key.get(f"{sh}|{pa}") or {}
+        excl_attrs = prof.get("excluded_attrs") or []
+        pinned_core = {re.sub(r"\s+", " ", x.strip().lower()) for x in (prof.get("pinned_core_kws") or []) if x}
+        pinned_comps = set(prof.get("pinned_comp_asins") or [])
 
         # ---------- CARD 3A: CORE KEYWORD ORGANIC RANK DROP ----------
-        # v3.4 Inventory Gate: DO NOT push rank-recovery bid cards when FBA sellable DoS < 15d!
+        # v3.4/v3.5 Inventory Gate: DO NOT push rank-recovery bid cards when FBA sellable DoS < 15d!
         curr_by_kw = {}
         for it in kw_curr_list:
-            kw = str(it.get("keyword") or "").strip().lower()
+            kw = re.sub(r"\s+", " ", str(it.get("keyword") or "").strip().lower())
             ma = (it.get("matchedAsins") or [{}])[0]
             rk = it.get("bestRank") or ma.get("rank")
             ad_rk = it.get("bestAdRank") or ma.get("adRank")
@@ -386,8 +411,13 @@ def main():
         drops = []
         if t["dos"] >= 15.0:
             for it in kw_prev_list[:10]:
-                kw = str(it.get("keyword") or "").strip().lower()
-                if is_irrelevant_rank_kw(kw, f"{t['short_name']} {t['live_title']}"):
+                kw = re.sub(r"\s+", " ", str(it.get("keyword") or "").strip().lower())
+                if pinned_core and kw not in pinned_core:
+                    continue
+                if matches_any_phrase(kw, excl_attrs):
+                    v35_stats["rank_excl_by_profile"] += 1
+                    continue
+                if is_irrelevant_rank_kw(kw, f"{t['short_name']} {t['live_title']}", excluded_attrs=excl_attrs):
                     continue
                 ma = (it.get("matchedAsins") or [{}])[0]
                 prev_rk = it.get("bestRank") or ma.get("rank")
@@ -399,30 +429,34 @@ def main():
                     continue
                 ci = curr_by_kw.get(kw)
                 curr_rk = ci["rank"] if ci else None
-                # Trigger: dropped out of Top 48 (Page 1) OR dropped >= 5 positions
+                # v3.5 Honest Top-15 Exit Gate: keyword_asin_list returns Top-15 by traffic share ONLY!
+                # Do NOT falsely claim "跌出榜单" on small-volume terms; require prev_rk <= 20 & vol >= 5000!
                 if curr_rk is None:
-                    if prev_rk <= 35:  # Was strong Page-1 keyword and vanished from current Top-15 traffic list
+                    if prev_rk <= 20 and vol >= 5000:
                         drops.append({
                             "keyword": kw, "vol": vol, "prev_rank": prev_rk, "curr_rank": None,
-                            "delta": 99, "out_of_p1": True, "ad_rank": ci["ad_rank"] if ci else None,
+                            "delta": 99, "out_of_p1": False, "exited_top15": True,
+                            "ad_rank": ci["ad_rank"] if ci else None,
                         })
+                    else:
+                        v35_stats["rank_exited_top15_filtered"] += 1
                 else:
                     delta = curr_rk - prev_rk
                     out_of_p1 = (prev_rk <= 48 and curr_rk > 48)
                     if out_of_p1 or delta >= 5:
                         drops.append({
                             "keyword": kw, "vol": vol, "prev_rank": prev_rk, "curr_rank": curr_rk,
-                            "delta": delta, "out_of_p1": out_of_p1, "ad_rank": ci["ad_rank"] if ci else None,
+                            "delta": delta, "out_of_p1": out_of_p1, "exited_top15": False,
+                            "ad_rank": ci["ad_rank"] if ci else None,
                         })
 
         if drops:
-            drops.sort(key=lambda x: (-int(x["out_of_p1"]), -x["vol"], -x["delta"]))
+            drops.sort(key=lambda x: (-int(x["out_of_p1"]), int(x.get("exited_top15", False)), -x["vol"], -x["delta"]))
             top_d = drops[:4]
             def _fmt_drop(d):
-                cr = "跌出榜单" if d["curr_rank"] is None else f"#{d['curr_rank']}(-{d['delta']}位)"
+                cr = "退出Top15流量词(请核对日级排名)" if d["curr_rank"] is None else f"#{d['curr_rank']}(-{d['delta']}位)"
                 return f"「{d['keyword']}」(月搜{d['vol']:,}, 自然位 #{d['prev_rank']}→{cr})"
             d_str = "；".join(_fmt_drop(d) for d in top_d)
-            # Cross-link probable root causes from live Batch-1 snapshot
             causes = []
             if t["dos"] < 15:
                 causes.append(f"库存仅{t['dos']:.0f}d临断/断码")
@@ -431,24 +465,24 @@ def main():
             if t["nat_share_7d"] < 0.45:
                 causes.append(f"自然单占比偏低({t['nat_share_7d']*100:.0f}%)")
             cause_tip = f"（关联诱因：{'/'.join(causes)}）" if causes else ""
-            severe = any(d["out_of_p1"] or d["delta"] >= 15 for d in top_d) and (t["units_7d"] >= 25 or t["sales_7d"] >= 500)
+            severe = any((d["out_of_p1"] and not d.get("exited_top15")) or (d["curr_rank"] is not None and d["delta"] >= 15) for d in top_d) and (t["units_7d"] >= 25 or t["sales_7d"] >= 500)
             prio = "🔴 P0" if severe else "🟡 P1"
             cards.append({
                 "shop_label": sh, "parent_asin": pa, "product_name": t["short_name"],
                 "owner": t["owner"], "priority": prio, "prio_rank": 1 if prio == "🔴 P0" else 2,
-                "card_type": "核心词自然位·排名下降预警", "source_batch": "v3.3-B3(新)",
+                "card_type": "核心词自然位·排名下降预警", "source_batch": "v3.5-B3",
                 "mission_stage": t["mission_stage"], "gate_summary": t["gate_summary"],
                 "est_impact_usd": max(50.0, t["sales_7d"] * 0.20 * fx),
-                "trigger_evidence": f"主推 {ha} 共{len(drops)}个核心流量词自然位明显下滑（对比2026-11月归档）：{d_str}{cause_tip}",
+                "trigger_evidence": f"主推 {ha} 共{len(drops)}个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：{d_str}{cause_tip}",
                 "target_object": f"主推 {ha}｜核心词「{top_d[0]['keyword']}」等{len(top_d)}词",
                 "single_action": (
-                    f"先核查是否因断码/丢购物车/竞品降价导致自然位下滑；若页面与库存正常，对「{top_d[0]['keyword']}」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位，并复核标题核心词埋词"
+                    f"先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「{top_d[0]['keyword']}」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位"
                 ),
                 "verify_kpi": f"14日内「{top_d[0]['keyword']}」自然排名回升至 ≤ #{max(1, top_d[0]['prev_rank'] + 3)}（保住首页）",
                 "raw_drops": top_d,
             })
 
-        # ---------- CARD 3B: COMPETITOR-ANCHORED PRICING (0.80x / 0.60x RULE) ----------
+        # ---------- CARD 3B: COMPETITOR-ANCHORED PRICING (0.80x / 0.60x + v3.5 SIZE/CARAT PARITY!) ----------
         our_price_raw = fnum(det.get("price"), 0.0)
         our_coupon = str(det.get("coupon") or "").strip()
         our_title = str(det.get("title") or t["live_title"])
@@ -458,34 +492,59 @@ def main():
         our_pack, our_unit_kind = extract_pack_count(our_title)
         our_unit_price = round(our_eff_price / our_pack, 2)
         our_form, our_mat = detect_form_and_material(our_title)
+        our_spec = dict(extract_spec_numbers(our_title))
+        for sk_k, sk_v in (prof.get("hero_spec") or {}).items():
+            if sk_k in ("carat_ctw", "size_mm", "gauge_g", "length_in") and sk_v:
+                our_spec[sk_k] = sk_v
         cvr_p50 = map_cvr_p50(f"{t['short_name']} {our_title}", cvr_benches)
 
-        # Strictly filter to TRUE direct same-form & same-material competitors
+        # Strictly filter to TRUE direct same-form, same-material AND same-size/carat competitors!
         direct_comps = []
         for rc in rel_list:
+            casin = str(rc.get("asin") or "").strip().upper()
             cb = str(rc.get("brand") or "").strip().lower()
             if cb in OWN_BRANDS:
                 continue
             cp = fnum(rc.get("price"), 0.0)
             csales = int(fnum(rc.get("monthlySales"), 0))
             ctitle = str(rc.get("title") or "")
-            if cp <= 0 or csales < 30:
+            is_pinned = casin in pinned_comps
+            if cp <= 0 or (not is_pinned and csales < 30):
                 continue
             cform, cmat = detect_form_and_material(ctitle)
-            if cform != our_form:
-                continue
-            # Strict material tier check for moissanite / titanium / 925 silver
-            if our_mat == "moissanite" and cmat != "moissanite":
-                continue
-            if our_mat == "titanium" and cmat not in ("titanium", "silver925"):
-                continue
+            if not is_pinned:
+                if cform != our_form:
+                    continue
+                if our_mat == "moissanite" and cmat != "moissanite":
+                    continue
+                if our_mat == "titanium" and cmat not in ("titanium", "silver925"):
+                    continue
             cpack, _ = extract_pack_count(ctitle)
             c_unit = round(cp / cpack, 2)
-            # Sanity bound: ignore unit-price outliers (>3.5x or <0.25x) caused by weird pack wording
-            if not (our_unit_price * 0.25 <= c_unit <= our_unit_price * 3.5):
+            if not is_pinned and not (our_unit_price * 0.25 <= c_unit <= our_unit_price * 3.5):
                 continue
+
+            # v3.5 Physical Size / Carat / Length Parity Check (stops 1ctw vs 4ctw Halo stud mismatches!)
+            c_spec = extract_spec_numbers(ctitle)
+            if not is_pinned:
+                our_ct, c_ct = our_spec.get("carat_ctw"), c_spec.get("carat_ctw")
+                our_mm, c_mm = our_spec.get("size_mm"), c_spec.get("size_mm")
+                our_in, c_in = our_spec.get("length_in"), c_spec.get("length_in")
+                if our_ct and c_ct and abs(c_ct - our_ct) / max(our_ct, 0.1) > 0.30:
+                    v35_stats["comp_rejected_carat_mismatch"] += 1
+                    continue
+                if our_mm and c_mm and abs(c_mm - our_mm) / max(our_mm, 1.0) > 0.25:
+                    v35_stats["comp_rejected_mm_mismatch"] += 1
+                    continue
+                if our_in and c_in and abs(c_in - our_in) / max(our_in, 1.0) > 0.20:
+                    v35_stats["comp_rejected_length_mismatch"] += 1
+                    continue
+                if our_mat == "moissanite" and our_ct and not c_ct and not (our_unit_price * 0.55 <= c_unit <= our_unit_price * 1.85):
+                    v35_stats["comp_rejected_unverified_carat"] += 1
+                    continue
+
             direct_comps.append({
-                "asin": rc.get("asin"), "brand": rc.get("brand") or "",
+                "asin": casin, "brand": rc.get("brand") or "", "is_pinned": is_pinned,
                 "price": cp, "pack": cpack, "unit_price": c_unit,
                 "rating": fnum(rc.get("rating"), 0.0), "reviews": int(fnum(rc.get("reviewCount"), 0)),
                 "monthly_sales": csales, "title": ctitle[:70],
@@ -494,8 +553,16 @@ def main():
         if len(direct_comps) < 2:
             continue
 
-        direct_comps.sort(key=lambda x: -x["monthly_sales"])
+        direct_comps.sort(key=lambda x: (-int(x["is_pinned"]), -x["monthly_sales"]))
         top_comps = direct_comps[:5]
+        spec_bits = []
+        if our_spec.get("carat_ctw"):
+            spec_bits.append(f"{our_spec['carat_ctw']}ctw")
+        if our_spec.get("size_mm"):
+            spec_bits.append(f"{our_spec['size_mm']}mm")
+        if our_spec.get("length_in"):
+            spec_bits.append(f"{our_spec['length_in']}in")
+        spec_tag = f"（已按同规格{'/'.join(spec_bits)}对齐）" if spec_bits else ""
         comp_unit_med = round(statistics.median(x["unit_price"] for x in top_comps), 2)
         comp_rating_avg = statistics.mean(x["rating"] for x in top_comps if x["rating"] > 0) if any(x["rating"] > 0 for x in top_comps) else 4.3
         comp_rev_med = statistics.median(x["reviews"] for x in top_comps)
@@ -541,7 +608,7 @@ def main():
                 "card_type": "价格策略·竞品锚定降价/加券", "source_batch": "v3.3-B3(新)",
                 "mission_stage": t["mission_stage"], "gate_summary": t["gate_summary"],
                 "est_impact_usd": max(45.0, t["sales_7d"] * 0.15 * fx),
-                "trigger_evidence": f"我方{sym}{our_eff_price:.2f}({our_pack}件={sym}{our_unit_price:.2f}/件, 达竞品{ratio_vs_comp*100:.0f}%) > {comp_label}{sym}{anchor_unit_cap:.2f}，且CVR {t['order_cvr_7d']*100:.1f}%<类目P50({cvr_p50*100:.1f}%)｜对标竞品：{comp_brief}",
+                "trigger_evidence": f"我方{sym}{our_eff_price:.2f}({our_pack}件={sym}{our_unit_price:.2f}/件, 达竞品{ratio_vs_comp*100:.0f}%) > {comp_label}{sym}{anchor_unit_cap:.2f}{spec_tag}，且CVR {t['order_cvr_7d']*100:.1f}%<类目P50({cvr_p50*100:.1f}%)｜对标竞品：{comp_brief}",
                 "target_object": f"主推 {ha}（当前标价{sym}{our_price_raw:.2f}{f'/券{our_coupon}' if our_coupon else ''}）",
                 "single_action": act,
                 "verify_kpi": kpi,
@@ -565,7 +632,7 @@ def main():
                     "card_type": "价格策略·竞品锚定提价空间", "source_batch": "v3.3-B3(新)",
                     "mission_stage": t["mission_stage"], "gate_summary": t["gate_summary"],
                     "est_impact_usd": max(40.0, monthly_gain_usd / 4.0),
-                    "trigger_evidence": f"我方到手单件价{sym}{our_unit_price:.2f}仅占竞品中位数({sym}{comp_unit_med:.2f}/件)的{ratio_vs_comp*100:.0f}%，显著低于{comp_label}{sym}{anchor_unit_cap:.2f}；且CVR {t['order_cvr_7d']*100:.1f}%≥类目P50({cvr_p50*100:.1f}%)、可售{t['dos']:.0f}天≥30天｜对标竞品：{comp_brief}",
+                    "trigger_evidence": f"我方到手单件价{sym}{our_unit_price:.2f}仅占竞品中位数({sym}{comp_unit_med:.2f}/件)的{ratio_vs_comp*100:.0f}%{spec_tag}，显著低于{comp_label}{sym}{anchor_unit_cap:.2f}；且CVR {t['order_cvr_7d']*100:.1f}%≥类目P50({cvr_p50*100:.1f}%)、可售{t['dos']:.0f}天≥30天｜对标竞品：{comp_brief}",
                     "target_object": f"主推 {ha}（当前标价{sym}{our_price_raw:.2f}）",
                     "single_action": f"存在安全提价空间→小步测试提价+{hike_pct*100:.1f}%至 {sym}{target_price:.2f}（提价后单件价{sym}{new_unit:.2f}仍≤{comp_label}{sym}{anchor_unit_cap:.2f}），冻结广告单变量观察7天",
                     "verify_kpi": f"7日内日均销量跌幅≤5%且净利率抬升约+{hike_pct*85:.1f}pp（预计月增利≈${monthly_gain_usd:.0f}）",
@@ -578,12 +645,13 @@ def main():
 
     out = {
         "meta": {
-            "version": "v3.3-Batch3",
+            "version": "v3.5-Batch3 (ProfileFilter+SizeParity+HonestTop15)",
             "ss_mcp_quota_start": q_start,
             "ss_mcp_quota_end": q_end,
             "ss_mcp_charged": charged_now,
             "ss_cache_date": cache.get("refreshed_date", last_ref_str),
             "active_targets_scanned": len(targets),
+            "v35_filter_stats": dict(v35_stats),
             "rank_drop_cards": rk_cnt,
             "price_cut_coupon_cards": pr_down,
             "price_hike_cards": pr_up,

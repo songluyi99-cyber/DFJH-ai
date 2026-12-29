@@ -114,6 +114,19 @@ All operational diagnostics (`six-info-ops-diagnostic`), workbook builds (`dingf
       - **分轨验真 + 季节校准**：运营备注「暂不调整/旺季已过/观望」归为 `⚪ 策略观望(非失效)`；`广告否词` 行为优先（先看是否退出高耗榜与 CPA）；节后/淡季结合卖家精灵流量趋势与同店中位环比做相对校准防误杀；`评论变动/退货VOC` 改走 **T+14 / T+30 长周期质量观察**（仅急性崩盘如降星 `≥0.2★` 或 7d 利润暴跌 `≥$200 & 销量-40%` 立即告警）。
       - **沉淀库去虚胖 + 反面避坑库**：在 `🏆 灵犀有效改善动作沉淀库` 中打标 `归因纯净度`（`🎯 单动作纯归因` vs `🔀 同ASIN多动作并发(共因)` 防重复累加利润），并同步沉淀 `⛔ 反面避坑教训` 供周会复盘。
 
+11. **v3.5 数据真值闭环、全量精准去重与单品规格档案本体（2026-12-29 固化 · 融合孙子琴+林倩芬第三轮实盘反馈）**：
+    - **实盘 7 天 4 版位强制刷新（废除历史静态缓存）**：`Batch 1` 每日并行通过 `create_ad_download_task(report_type_code="adSpaceReport", time_unit="summary", state_list=["enabled"])` 拉取成熟 7 天实时 4 版位（`TOS / ROS / PP / Off-Amazon`），并仅保留 `已开启` 的单品聚焦活动（`≤2` 父体），彻底消除已整改活动（如站外已切限流后的 `E0032`）凭历史缓存反复推卡。
+    - **目标活动级全量分页去重 + 30 天出单词保护（修复美站截断与 `cp_neg=0` 漏洞）**：
+      - **精准词去重**：对候选机会词对应父体的所有在投活动按 `campaign_id` 逐一调用 `get_sp_keyword_list`（精简 `options.fields` + `page_size=200` 全分页），彻底消除全店拉取触发 `RESULT_BUDGET_EXCEEDED` 导致美站在投精准词（如 `baoding balls`）被重复推荐。
+      - **已否词全量核对**：对候选失血活动按 `campaign_id` 全分页拉取 `get_sp_negative_keyword_list`（废除 7,500 条截断）与 `get_sp_campaign_ne_keyword_page(page_size=100)`（严守 schema 上限 100），同时校验 **`Negative Exact` 精准匹配 + `Negative Phrase` 词边界包含**。
+      - **30 天出单词防误否锁**：同步导出近 30 天客户搜索词报告，凡近 30 天出单 `≥ 2 单` 且 `CPA ≤ 1.15×毛利`（或 `≥3单 & ≤1.35×毛利`）的词自动锁定保护，严禁因 14 天偶发 0 单误否潜力词。
+    - **全口径 FBA 现货含库间转运库存**：`Batch 1` 从 `get_online_product_page_list(inventoryManage)` 聚合 `fc_transfer = reservedTransfer + reservedProcessing`，拆分 **`可售 DoS`**、**`现货含转运 DoS`** 与 **`含转运在途总 DoS`**；当库间转运已覆盖 `≥ 15 天` 时，`临断禁扩控流` 自动降级为 `🟡 P1 稳速等转运释放`，`补货下单提醒` 扣除库间转运量防多采误判。
+    - **单品规格与核心词档案本体（`product_profile_sync.py` ↔ 飞书 `🧬 灵犀单品规格与核心词档案`）**：
+      - 每日在 Batch 1 后、Batch 2/3 前自动解析各父体在售子体 `variationChildStr` 与标题，提取在售色系/材质、主推物理规格（`carat_ctw` / `size_mm` / `gauge_g` / `length_in` / `pack_count`）及高置信度自动排除属性（如无玫瑰金变体自动排除 `rose gold/rosegold`、无铃声保定球自动排除 `chime/bell`）。
+      - 双向同步至飞书 `🧬 灵犀单品规格与核心词档案`（**严禁覆盖**运营人工维护的 `人工确认·核心词`、`人工补充·排除属性`、`人工锚定·同尺寸主竞品ASIN`、`核心词保护` 4 列）。
+      - `Batch 2` 机会词剔除所有命中 `excluded_attrs` 的词；`Batch 3` 自然位优先追踪人工核心词、剔除无售属性词并收紧 Top-15 退出告警（仅 `prev_rk ≤ 20 & 月搜 ≥ 5,000` 标为 `退出Top15流量词(请核对日级排名)`，禁用误导性“跌出榜单”）；竞品调价强制对齐 **同克拉（`±30%`）/同尺寸（`±25%`）/同链长（`±20%`）**（人工锚定竞品优先）。
+    - **飞书个人视图必显 `推卡日期`**：所有日常待办与否词视图默认展示 `推卡日期`，确保运营按日期清晰复盘与交接。
+
 Standardize Dingfeng's recurring US Amazon operational review by combining live Sellfox MCP internal metrics, live SellerSprite MCP storefront metrics, and Google Drive baseline templates into a formula-validated Excel workbook governed by the Six-Information-Sources Input Standard (v2.0), 3-Gate Health Check, and Five-Step Compounding Loop.
 
 ## When to Use

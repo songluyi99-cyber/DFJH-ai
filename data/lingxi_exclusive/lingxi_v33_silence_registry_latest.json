@@ -1,8 +1,44 @@
 {
- "anchor_date": "2026-12-28",
- "updated_at": "2026-12-28T13:33:45.285258+08:00",
- "total_silenced_keys": 14,
+ "anchor_date": "2026-12-29",
+ "updated_at": "2026-12-29T17:26:43.699299+08:00",
+ "total_silenced_keys": 70,
  "silenced_keys": {
+  "21-EU-FR|B0GH7P5JFF|评论变动·星级/评数异动": {
+   "record_id": "reczz28pC1vuEJm6",
+   "owner": "肖雨(21EU)",
+   "product_name": "平扣钛耳钉FR(E0015)",
+   "card_type": "评论变动·星级/评数异动",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0HC25HK66|基础·退货VOC排雷": {
+   "record_id": "reczz28paUTNITR6",
+   "owner": "肖雨(21EU)",
+   "product_name": "穿刺耳钉DE(E0003)",
+   "card_type": "基础·退货VOC排雷",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0GZTXCB7J|库存预警·补货下单提醒": {
+   "record_id": "reczz28phcqEToTw",
+   "owner": "肖雨(21EU)",
+   "product_name": "4对包边锆石UK(E0027)",
+   "card_type": "库存预警·补货下单提醒",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "21-EU-UK|B0GVH8PR8Q|库存预警·补货下单提醒": {
+   "record_id": "reczz28phcqEVZ2R",
+   "owner": "肖雨(21EU)",
+   "product_name": "莫桑耳钉UK(E0004)",
+   "card_type": "库存预警·补货下单提醒",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
   "28-US|B0HQH6FT1G|库存预警·临断禁扩控流": {
    "record_id": "reczz28qmD6UX634",
    "owner": "林倩芬",
@@ -128,6 +164,474 @@
    "status": "✅ 已执行",
    "feedback_date": "2026-12-28",
    "silence_until": "2026-12-31"
+  },
+  "48-US|B0CT52MPGD|核心词自然位·排名下降预警": {
+   "record_id": "reczz28qr6KVsiAl",
+   "owner": "林倩芬",
+   "product_name": "莫桑石蝴蝶扣耳钉",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "28-US|B0F1YC356J|核心词自然位·排名下降预警": {
+   "record_id": "reczz28qr6KVtQnQ",
+   "owner": "孙子琴",
+   "product_name": "十字架项链主力(N001)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "29-US|B0H1R3ML7W|库存预警·补货下单提醒": {
+   "record_id": "reczz28qr6KVrUT0",
+   "owner": "孙子琴",
+   "product_name": "猫咪金属书立(D0005)",
+   "card_type": "库存预警·补货下单提醒",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|B0FR8WTBR4|基础·整体亏损止血": {
+   "record_id": "reczz28qr6KVseJx",
+   "owner": "孙子琴",
+   "product_name": "耶稣雕塑大十字架(N004)",
+   "card_type": "基础·整体亏损止血",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|B0GS5C2BL6|核心词自然位·排名下降预警": {
+   "record_id": "reczz28qr6KVs3eU",
+   "owner": "孙子琴",
+   "product_name": "曲奇耳钉(E0001)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "21-EU-DE|B0GKLCSFWZ|库存预警·临断禁扩控流": {
+   "record_id": "reczz28qr6KVuOux",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉DE(E0017)",
+   "card_type": "库存预警·临断禁扩控流",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-FR|B0GV56JK2B|库存预警·临断禁扩控流": {
+   "record_id": "reczz28qr6KVsj3O",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉UK(E0017)",
+   "card_type": "库存预警·临断禁扩控流",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0HBC6JHZT|核心词自然位·排名下降预警": {
+   "record_id": "reczz28qr6KVrBAT",
+   "owner": "肖雨(21EU)",
+   "product_name": "抓球器DE(P0001)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "29-US|B0GYNNZ86T|核心词自然位·排名下降预警": {
+   "record_id": "reczz28qr6KVuGPc",
+   "owner": "孙子琴",
+   "product_name": "健身助力带(EF0002)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "21-EU-UK|B0G1Y2JJHC|库存预警·临断禁扩控流": {
+   "record_id": "reczz28qr6KVquFF",
+   "owner": "肖雨(21EU)",
+   "product_name": "St Christopher项链UK",
+   "card_type": "库存预警·临断禁扩控流",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0GGGZ8K1T|库存预警·主推断货关停": {
+   "record_id": "reczz28qr6KVr6M0",
+   "owner": "肖雨(21EU)",
+   "product_name": "穿刺工具套装UK(E0018)",
+   "card_type": "库存预警·主推断货关停",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "29-US|B0H3ZY61FH|核心词自然位·排名下降预警": {
+   "record_id": "reczz28qr6KVu48K",
+   "owner": "孙子琴",
+   "product_name": "保定球健身球(H0001)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "21-EU-ES|B0GKLL26QK|基础·整体亏损止血": {
+   "record_id": "reczz28qr6KVsXrk",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉ES(E0017)",
+   "card_type": "基础·整体亏损止血",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0G1Y2JJHC|基础·整体亏损止血": {
+   "record_id": "reczz28qr6KVrKSJ",
+   "owner": "肖雨(21EU)",
+   "product_name": "St Christopher项链UK",
+   "card_type": "基础·整体亏损止血",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0GVH8PR8Q|基础·整体亏损止血": {
+   "record_id": "reczz28qr6KVr3sK",
+   "owner": "肖雨(21EU)",
+   "product_name": "莫桑耳钉UK(E0004)",
+   "card_type": "基础·整体亏损止血",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0HBVH6BQK|基础·整体亏损止血": {
+   "record_id": "reczz28qr6KVtomY",
+   "owner": "肖雨(21EU)",
+   "product_name": "抓球器UK(P0001)",
+   "card_type": "基础·整体亏损止血",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "28-US|B0FH5MJFHC|配送费变动·申请重测": {
+   "record_id": "reczz28qr6KVtuND",
+   "owner": "孙子琴",
+   "product_name": "古巴链115变体(N002)",
+   "card_type": "配送费变动·申请重测",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "29-US|B0GYNNZ86T|配送费变动·申请重测": {
+   "record_id": "reczz28qr6KVuIHj",
+   "owner": "孙子琴",
+   "product_name": "健身助力带(EF0002)",
+   "card_type": "配送费变动·申请重测",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "29-US|B0GL29JJQF|配送费变动·申请重测": {
+   "record_id": "reczz28qr6KVsv0Q",
+   "owner": "孙子琴",
+   "product_name": "3双装4D鞋垫(B0003)",
+   "card_type": "配送费变动·申请重测",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|B0F1YC356J|基础·零库存在投停投": {
+   "record_id": "reczz28qr6KVuecG",
+   "owner": "孙子琴",
+   "product_name": "十字架项链主力(N001)",
+   "card_type": "基础·零库存在投停投",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|B0FR8WTBR4|基础·零库存在投停投": {
+   "record_id": "reczz28qr6KVuNKj",
+   "owner": "孙子琴",
+   "product_name": "耶稣雕塑大十字架(N004)",
+   "card_type": "基础·零库存在投停投",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "29-US|B0H1R3ML7W|广告否词·词根词组否定": {
+   "record_id": "reczz28qr6KVszdS",
+   "owner": "孙子琴",
+   "product_name": "猫咪金属书立(D0005)",
+   "card_type": "广告否词·词根词组否定",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "29-US|B0H1R3ML7W|广告否词·高耗0单否词": {
+   "record_id": "reczz28qr6KVr0eO",
+   "owner": "孙子琴",
+   "product_name": "猫咪金属书立(D0005)",
+   "card_type": "广告否词·高耗0单否词",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "48-US|店铺促销(48-US)|价格策略·促销到期续期|ID:1950643": {
+   "record_id": "reczz28qr6KVrpGC",
+   "owner": "林倩芬",
+   "product_name": "48-US店铺促销",
+   "card_type": "价格策略·促销到期续期",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "28-US|店铺促销(28-US)|价格策略·促销到期续期|ID:1928964": {
+   "record_id": "reczz28qr6KVsu2O",
+   "owner": "孙子琴",
+   "product_name": "28-US店铺促销",
+   "card_type": "价格策略·促销到期续期",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|店铺促销(28-US)|价格策略·促销到期续期|ID:1950660": {
+   "record_id": "reczz28qr6KVtPXD",
+   "owner": "孙子琴",
+   "product_name": "28-US店铺促销",
+   "card_type": "价格策略·促销到期续期",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "29-US|店铺促销(29-US)|价格策略·促销到期续期|ID:1928974": {
+   "record_id": "reczz28qr6KVud3w",
+   "owner": "孙子琴",
+   "product_name": "29-US店铺促销",
+   "card_type": "价格策略·促销到期续期",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|B0GS5C2BL6|库存预警·补货下单提醒": {
+   "record_id": "reczz28qr6KVqyfz",
+   "owner": "孙子琴",
+   "product_name": "曲奇耳钉(E0001)",
+   "card_type": "库存预警·补货下单提醒",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "28-US|店铺促销(28-US)|价格策略·促销到期续期|ID:1950662": {
+   "record_id": "reczz28qr6KVuiCY",
+   "owner": "孙子琴",
+   "product_name": "28-US店铺促销",
+   "card_type": "价格策略·促销到期续期",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "48-US|B0H11RGSLX|机会词加投·高转化词收割": {
+   "record_id": "reczz28qr6OeEyrA",
+   "owner": "林倩芬",
+   "product_name": "莫桑石经典耳钉",
+   "card_type": "机会词加投·高转化词收割",
+   "status": "🔧 微调执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "29-US|B0H3ZY61FH|机会词加投·高转化词收割": {
+   "record_id": "reczz28qr6OeEtYE",
+   "owner": "孙子琴",
+   "product_name": "保定球健身球(H0001)",
+   "card_type": "机会词加投·高转化词收割",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "21-EU-FR|B0GV56JK2B|广告否词·高耗0单否词": {
+   "record_id": "reczz28qr6OeELGn",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉UK(E0017)",
+   "card_type": "广告否词·高耗0单否词",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0HF775NJQ|广告否词·高耗0单否词": {
+   "record_id": "reczz28qr6OeDWYk",
+   "owner": "肖雨(21EU)",
+   "product_name": "平扣钛耳钉UK(E0015)",
+   "card_type": "广告否词·高耗0单否词",
+   "status": "🔧 微调执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "28-US|B0F1YC356J|机会词加投·高转化词收割": {
+   "record_id": "reczz28qr6OeENfO",
+   "owner": "孙子琴",
+   "product_name": "十字架项链主力(N001)",
+   "card_type": "机会词加投·高转化词收割",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-28",
+   "silence_until": "2026-12-31"
+  },
+  "21-EU-DE|B0HBC6JHZT|库存预警·临断禁扩控流": {
+   "record_id": "reczz28rHNf7S76G",
+   "owner": "肖雨(21EU)",
+   "product_name": "抓球器DE(P0001)",
+   "card_type": "库存预警·临断禁扩控流",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0G1Y2JJHC|库存预警·补货下单提醒": {
+   "record_id": "reczz28rHNf7VsZf",
+   "owner": "肖雨(21EU)",
+   "product_name": "St Christopher项链UK",
+   "card_type": "库存预警·补货下单提醒",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0GKLCSFWZ|基础·零库存在投停投": {
+   "record_id": "reczz28rHNf7SrsC",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉DE(E0017)",
+   "card_type": "基础·零库存在投停投",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0GKLCSFWZ|库存预警·主推断货关停": {
+   "record_id": "reczz28rHNf7VVm1",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉DE(E0017)",
+   "card_type": "库存预警·主推断货关停",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0HF775NJQ|核心词自然位·排名下降预警": {
+   "record_id": "reczz28rHNf7Vjpt",
+   "owner": "肖雨(21EU)",
+   "product_name": "平扣钛耳钉UK(E0015)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-FR|B0GV56JK2B|基础·零库存在投停投": {
+   "record_id": "reczz28rHNf7TewR",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉UK(E0017)",
+   "card_type": "基础·零库存在投停投",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-ES|B0GKLL26QK|基础·零库存在投停投": {
+   "record_id": "reczz28rHNf7VJ4Y",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉ES(E0017)",
+   "card_type": "基础·零库存在投停投",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0FPQKLLN6|基础·整体亏损止血": {
+   "record_id": "reczz28rHNf7TMo5",
+   "owner": "肖雨(21EU)",
+   "product_name": "Chunky项链DE",
+   "card_type": "基础·整体亏损止血",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-FR|B0GV56JK2B|库存预警·主推断货关停": {
+   "record_id": "reczz28rHNf7TfcA",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉UK(E0017)",
+   "card_type": "库存预警·主推断货关停",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-ES|B0GKLL26QK|库存预警·主推断货关停": {
+   "record_id": "reczz28rHNf7VcS0",
+   "owner": "肖雨(21EU)",
+   "product_name": "G23钛耳钉ES(E0017)",
+   "card_type": "库存预警·主推断货关停",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0HBVH6BQK|评论变动·星级/评数异动": {
+   "record_id": "reczz28rHNf7U93R",
+   "owner": "肖雨(21EU)",
+   "product_name": "抓球器UK(P0001)",
+   "card_type": "评论变动·星级/评数异动",
+   "status": "待处理",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0HC182DS1|配送费变动·申请重测": {
+   "record_id": "reczz28rHNf7VaT7",
+   "owner": "肖雨(21EU)",
+   "product_name": "磁吸莫桑耳钉DE(M0002)",
+   "card_type": "配送费变动·申请重测",
+   "status": "待处理",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0HC25HK66|Listing异常·丢失购物车": {
+   "record_id": "reczz28rHNf7RoKA",
+   "owner": "肖雨(21EU)",
+   "product_name": "穿刺耳钉DE(E0003)",
+   "card_type": "Listing异常·丢失购物车",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0GGGZ8K1T|价格策略·竞品锚定降价/加券": {
+   "record_id": "reczz28rHNf7TN0Z",
+   "owner": "肖雨(21EU)",
+   "product_name": "穿刺工具套装UK(E0018)",
+   "card_type": "价格策略·竞品锚定降价/加券",
+   "status": "待处理",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0HC25HK66|核心词自然位·排名下降预警": {
+   "record_id": "reczz28rHNf7SsFm",
+   "owner": "肖雨(21EU)",
+   "product_name": "穿刺耳钉DE(E0003)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-UK|B0GZTXCB7J|核心词自然位·排名下降预警": {
+   "record_id": "reczz28rHNj2LgTN",
+   "owner": "肖雨(21EU)",
+   "product_name": "4对包边锆石UK(E0027)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "❌ 驳回",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0HC182DS1|核心词自然位·排名下降预警": {
+   "record_id": "reczz28rHNj2Ou1s",
+   "owner": "肖雨(21EU)",
+   "product_name": "磁吸莫桑耳钉DE(M0002)",
+   "card_type": "核心词自然位·排名下降预警",
+   "status": "🔧 微调执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
+  },
+  "21-EU-DE|B0FW4MVR2T|配送费变动·申请重测": {
+   "record_id": "reczz28rHNj2MicE",
+   "owner": "肖雨(21EU)",
+   "product_name": "十字架项链DE(N0001)",
+   "card_type": "配送费变动·申请重测",
+   "status": "✅ 已执行",
+   "feedback_date": "2026-12-29",
+   "silence_until": "2027-01-01"
   }
  }
 }

@@ -30,7 +30,10 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import zipfile
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
@@ -46,22 +49,23 @@ CONTRACTS_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\sellfox_contrac
 BASELINE_CSV = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\全四店56款运营分析_v2.0_20261201-1208\01_灵犀四店经营总览与三道闸门.csv"
 BENCHMARK_CSV = r"G:\dingfeng-ai-zhongtai\data\benchmarks\退货率与经营约束基准表_v1.0\01_二级品类经营约束基准总表.csv"
 FEISHU_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\feishu_feedback_latest.json"
-PREV_AUDIT_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v31_audit_20261206_1212.json"
+ONLINE_PRODUCTS_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_online_products_latest.json"
 OUTPUT_JSON_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_latest.json"
 
 LINGXI_SHOPS = {
-    "56706": {"label": "48-US", "region": "US", "currency": "USD"},
-    "49440": {"label": "28-US", "region": "US", "currency": "USD"},
-    "56580": {"label": "29-US", "region": "US", "currency": "USD"},
-    "57143": {"label": "21-EU-DE", "region": "EU", "currency": "EUR"},
-    "57140": {"label": "21-EU-UK", "region": "EU", "currency": "GBP"},
-    "57141": {"label": "21-EU-FR", "region": "EU", "currency": "EUR"},
-    "57139": {"label": "21-EU-ES", "region": "EU", "currency": "EUR"},
-    "57142": {"label": "21-EU-IT", "region": "EU", "currency": "EUR"},
+    "56706": {"label": "48-US", "sf_name": "AMAZON-48-US", "region": "US", "currency": "USD"},
+    "49440": {"label": "28-US", "sf_name": "AMAZON-28-US", "region": "US", "currency": "USD"},
+    "56580": {"label": "29-US", "sf_name": "AMAZON-29-US", "region": "US", "currency": "USD"},
+    "57143": {"label": "21-EU-DE", "sf_name": "Amazon-21-EU-DE", "region": "EU", "currency": "EUR"},
+    "57140": {"label": "21-EU-UK", "sf_name": "Amazon-21-EU-UK", "region": "EU", "currency": "GBP"},
+    "57141": {"label": "21-EU-FR", "sf_name": "Amazon-21-EU-FR", "region": "EU", "currency": "EUR"},
+    "57139": {"label": "21-EU-ES", "sf_name": "Amazon-21-EU-ES", "region": "EU", "currency": "EUR"},
+    "57142": {"label": "21-EU-IT", "sf_name": "Amazon-21-EU-IT", "region": "EU", "currency": "EUR"},
 }
 ALLOWED_SHOP_IDS = set(LINGXI_SHOPS.keys())
 ALLOWED_SHOP_INTS = [int(x) for x in LINGXI_SHOPS.keys()]
 LABEL_TO_SHOP_ID = {v["label"]: k for k, v in LINGXI_SHOPS.items()}
+SFNAME_TO_SHOP_ID = {v["sf_name"].upper(): k for k, v in LINGXI_SHOPS.items()}
 FX_TO_USD = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27}
 
 # Dynamic date anchor (override with env LINGXI_ANCHOR_DATE=YYYY-MM-DD; defaults to today)
@@ -71,6 +75,8 @@ OUTPUT_JSON = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1
 
 # Mature windows excluding T-0 and T-1 attribution lag
 WIN_7D = ((ANCHOR_DT - timedelta(days=8)).isoformat(), (ANCHOR_DT - timedelta(days=2)).isoformat())
+WIN_7D_TAG = f"{WIN_7D[0].replace('-', '')}_{WIN_7D[1].replace('-', '')[4:]}"
+PLACEMENT_XLSX = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_sp_placements_{WIN_7D_TAG}.xlsx"
 WIN_PREV_7D = ((ANCHOR_DT - timedelta(days=15)).isoformat(), (ANCHOR_DT - timedelta(days=9)).isoformat())
 WIN_14D = ((ANCHOR_DT - timedelta(days=15)).isoformat(), (ANCHOR_DT - timedelta(days=2)).isoformat())
 WIN_30D = ((ANCHOR_DT - timedelta(days=31)).isoformat(), (ANCHOR_DT - timedelta(days=2)).isoformat())
@@ -614,6 +620,148 @@ def pull_fba_ship_fee_compare(active_asins_by_shop):
     return dict(base_map), dict(curr_map)
 
 
+def _read_sellfox_xlsx(path):
+    """Pure-stdlib streaming parser for Sellfox ad download .xlsx (supports inlineStr & sharedStrings)."""
+    ns_main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    t_tag = f"{{{ns_main}}}t"
+    si_tag = f"{{{ns_main}}}si"
+    row_tag = f"{{{ns_main}}}row"
+    c_tag = f"{{{ns_main}}}c"
+    v_tag = f"{{{ns_main}}}v"
+    is_tag = f"{{{ns_main}}}is"
+
+    with zipfile.ZipFile(path) as z:
+        ss = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            with z.open("xl/sharedStrings.xml") as f:
+                for _ev, elem in ET.iterparse(f, events=("end",)):
+                    if elem.tag == si_tag:
+                        ss.append("".join(t.text or "" for t in elem.iter(t_tag)))
+                        elem.clear()
+
+        def col_idx(ref):
+            letters = "".join(ch for ch in ref if ch.isalpha())
+            n = 0
+            for ch in letters:
+                n = n * 26 + (ord(ch.upper()) - 64)
+            return n - 1
+
+        headers, rows = None, []
+        with z.open("xl/worksheets/sheet1.xml") as f:
+            for _ev, elem in ET.iterparse(f, events=("end",)):
+                if elem.tag == row_tag:
+                    vals = {}
+                    max_i = -1
+                    for c in elem.findall(c_tag):
+                        ref = c.attrib.get("r", "")
+                        ci = col_idx(ref) if ref else (max_i + 1)
+                        max_i = max(max_i, ci)
+                        ct = c.attrib.get("t")
+                        v = c.find(v_tag)
+                        if ct == "s" and v is not None and v.text is not None:
+                            vals[ci] = ss[int(v.text)]
+                        elif ct == "inlineStr":
+                            iel = c.find(is_tag)
+                            vals[ci] = "".join(t.text or "" for t in iel.iter(t_tag)) if iel is not None else ""
+                        elif v is not None and v.text is not None:
+                            vals[ci] = v.text
+                        else:
+                            vals[ci] = ""
+                    arr = [vals.get(i, "") for i in range(max_i + 1)]
+                    if headers is None:
+                        headers = arr
+                    else:
+                        rows.append(arr)
+                    elem.clear()
+    return headers or [], rows
+
+
+def pull_live_placements_7d(shop_ids):
+    """v3.5 Live 7d 4-Placement (TOS/ROS/PP/Off-Amazon) pull via Sellfox adSpaceReport (replaces stale PREV_AUDIT_JSON)."""
+    valid_cache = False
+    if os.path.exists(PLACEMENT_XLSX) and os.path.getsize(PLACEMENT_XLSX) > 5000:
+        try:
+            with zipfile.ZipFile(PLACEMENT_XLSX) as z:
+                if "xl/worksheets/sheet1.xml" in z.namelist():
+                    valid_cache = True
+        except Exception:
+            try:
+                os.remove(PLACEMENT_XLSX)
+            except Exception:
+                pass
+    if not valid_cache:
+        r_cr = sf_exec("create_ad_download_task", {
+            "shop_ids": shop_ids, "ad_type_code": "sp", "report_type_code": "adSpaceReport",
+            "time_unit": "summary", "report_start_date": WIN_7D[0], "report_end_date": WIN_7D[1],
+            "state_list": ["enabled"],
+        })
+        tid = str((r_cr.get("data") or {}).get("id") or "")
+        if not tid:
+            print(f"  [W7] WARN create adSpaceReport failed: {r_cr}", flush=True)
+            return {}
+        urls = []
+        for _ in range(24):
+            time.sleep(3)
+            r_st = sf_exec("get_ad_download_task_page_list", {
+                "task_ids": [tid], "shop_ids": shop_ids, "page_no": 1, "page_size": 20,
+            })
+            rows = (r_st.get("data") or {}).get("rows") or []
+            if rows and rows[0].get("reportState") == "已生成" and (rows[0].get("downloadUrl") or []):
+                urls = rows[0]["downloadUrl"]
+                break
+        if not urls:
+            print(f"  [W7] WARN adSpaceReport task {tid} did not finish in time", flush=True)
+            return {}
+        parts = urllib.parse.urlsplit(urls[0])
+        safe_u = urllib.parse.urlunsplit((parts.scheme, parts.netloc, urllib.parse.quote(parts.path, safe="/"), parts.query, parts.fragment))
+        tmp_path = PLACEMENT_XLSX + ".tmp"
+        urllib.request.urlretrieve(safe_u, tmp_path)
+        os.replace(tmp_path, PLACEMENT_XLSX)
+
+    headers, rows = _read_sellfox_xlsx(PLACEMENT_XLSX)
+    hidx = {h.strip(): i for i, h in enumerate(headers)}
+    def g(r, name):
+        i = hidx.get(name)
+        return r[i] if (i is not None and i < len(r)) else ""
+
+    pl_map = {
+        "搜索结果顶部（首页）": "TOS", "搜索结果顶部(首页)": "TOS", "top of search": "TOS",
+        "商品详情页": "PP", "product pages": "PP",
+        "搜索结果其余位置": "ROS", "rest of search": "ROS",
+        "off amazon": "Off-Amazon", "站外": "Off-Amazon",
+    }
+
+    by_camp = {}
+    for r in rows:
+        sid = SFNAME_TO_SHOP_ID.get(g(r, "店铺").strip().upper())
+        if not sid or sid not in ALLOWED_SHOP_IDS:
+            continue
+        run_state = g(r, "广告活动运行状态").strip()
+        if run_state and run_state not in ("已开启", "enabled", "ENABLED"):
+            continue
+        cid = g(r, "广告活动ID").strip()
+        cname = g(r, "广告活动").strip()
+        raw_pl = g(r, "广告位").strip()
+        pkey = pl_map.get(raw_pl) or pl_map.get(raw_pl.lower())
+        if not cid or not pkey:
+            continue
+        rec = by_camp.setdefault((sid, cid), {
+            "shop_id": sid, "shop_label": LINGXI_SHOPS[sid]["label"],
+            "campaign_id": cid, "name": cname,
+            "targeting_type": g(r, "定位类型").strip(),
+            "placements": {p: {"cost": 0.0, "impr": 0, "clicks": 0, "orders": 0, "sales": 0.0} for p in ("TOS", "ROS", "PP", "Off-Amazon")},
+        })
+        pm = rec["placements"][pkey]
+        pm["cost"] += fnum(g(r, "广告花费"))
+        pm["impr"] += int(fnum(g(r, "广告曝光量")))
+        pm["clicks"] += int(fnum(g(r, "广告点击量")))
+        pm["orders"] += int(fnum(g(r, "广告订单量")))
+        pm["sales"] += fnum(g(r, "广告销售额"))
+
+    print(f"  [W7] live 7d adSpaceReport ({WIN_7D[0]}~{WIN_7D[1]}): {len(rows)} rows -> {len(by_camp)} enabled campaigns", flush=True)
+    return by_camp
+
+
 # ============================================================
 # 5. CARD FACTORY & PROMO MATCHING
 # ============================================================
@@ -699,10 +847,6 @@ def main():
     baseline = load_baseline()
     benches = load_benchmarks()
     feishu_notes = load_feishu_notes()
-    prev_audit = json.load(open(PREV_AUDIT_JSON, encoding="utf-8")) if os.path.exists(PREV_AUDIT_JSON) else {}
-    prev_camps_by_parent = defaultdict(list)
-    for c in prev_audit.get("campaign_diagnostics") or []:
-        prev_camps_by_parent[(c["shop_label"], c["parent_asin"])].append(c)
 
     core_parents_by_shop = defaultdict(set)
     core_lookup = {}
@@ -815,17 +959,34 @@ def main():
         print(f"  [W6] coupons={len(cp)} | seckills={len(sk)} | vips={len(vp)} | ltsf={len(lt)} | stuckShips={len(sdet)}/{len(scands)}", flush=True)
         return cp, sk, vp, lt, sdet
 
-    with ThreadPoolExecutor(max_workers=5) as ex:
+    def w7_live_placements():
+        return pull_live_placements_7d(shop_ids)
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
         f1 = ex.submit(w1_product_analyze)
         f2 = ex.submit(w2_sp_ads)
         f34 = ex.submit(w3_online_then_fees)
         f5 = ex.submit(w5_reviews_logs)
         f6 = ex.submit(w6_promos_ltsf_ships)
+        f7 = ex.submit(w7_live_placements)
         p7_rows, p_prev7_rows, p14_rows, p30_rows, c7_rows, c2_rows = f1.result()
         sp_camps, sp_ads = f2.result()
         online_rows, fee_base_map, fee_curr_map = f34.result()
         rev_all, rev_del, change_logs = f5.result()
         coupons, seckills, vips, ltsf_rows, stuck_details = f6.result()
+        live_placements_by_camp = f7.result()
+
+    # Build online catalog maps FIRST so FC-transfer/processing inventory & parent mappings are available everywhere!
+    online_by_parent = defaultdict(list)
+    online_by_child = {}
+    for r in online_rows:
+        sid = r["_shop_id"]
+        pa = str(r.get("parentAsin") or "").strip()
+        ca = str(r.get("asin") or "").strip()
+        if not pa and (sid, ca) in core_lookup:
+            pa = ca
+        online_by_parent[(sid, pa)].append(r)
+        online_by_child[(sid, ca)] = r
 
     def idx_p(rows):
         return {(r["_queried_shop_id"], extract_parent_asin(r)): r for r in rows if extract_parent_asin(r)}
@@ -847,19 +1008,23 @@ def main():
         u30 = get_fm(r, "thirtySaleNum")
         avail = int(get_fm(r, "available"))
         in_transit = int(get_fm(r, "inTransit") + get_fm(r, "inboundShipped") + get_fm(r, "inboundReceiving"))
+        im_c = (online_by_child.get((sid, ca)) or {}).get("inventoryManage") or {}
+        fc_transfer_c = int(fnum(im_c.get("reservedTransfer"))) + int(fnum(im_c.get("reservedProcessing")))
+        fba_onhand_c = avail + fc_transfer_c
         w_daily = 0.15 * (u3 / 3.0) + 0.35 * (u7 / 7.0) + 0.30 * (u14 / 14.0) + 0.20 * (u30 / 30.0)
         pre_oos = max(u14 / 14.0, u30 / 30.0)
         backtrack = (avail == 0 or (u7 / 7.0 < 0.6 * pre_oos and avail < pre_oos * 10)) and pre_oos > 0
         eff_daily = pre_oos if backtrack else w_daily
         dos = round(avail / eff_daily, 1) if eff_daily > 0.01 else (999.0 if avail > 0 else 0.0)
-        dos_tot = round((avail + in_transit) / eff_daily, 1) if eff_daily > 0.01 else (999.0 if (avail + in_transit) > 0 else 0.0)
+        dos_tot = round((fba_onhand_c + in_transit) / eff_daily, 1) if eff_daily > 0.01 else (999.0 if (fba_onhand_c + in_transit) > 0 else 0.0)
         r2 = c2_idx.get((sid, ca))
         cobj = {
             "shop_id": sid, "shop_label": LINGXI_SHOPS[sid]["label"],
             "child_asin": ca, "parent_asin": pa,
             "sku": get_fm_raw(r, "sku"),
             "units_7d": int(u7), "units_30d": int(u30),
-            "eff_daily": round(eff_daily, 2), "available": avail, "in_transit": in_transit,
+            "eff_daily": round(eff_daily, 2), "available": avail, "fc_transfer": fc_transfer_c,
+            "fba_onhand": fba_onhand_c, "in_transit": in_transit,
             "dos": dos, "dos_with_transit": dos_tot,
             "ad_cost_7d": round(get_fm(r, "adTotalCost"), 2),
             "ad_cost_2d": round(get_fm(r2, "adTotalCost"), 2) if r2 else 0.0,
@@ -873,6 +1038,7 @@ def main():
     INACTIVE_SS = {"CAMPAIGN_PAUSED", "AD_POLICING_SUSPENDED", "ARCHIVED", "AD_GROUP_PAUSED", "CAMPAIGN_ARCHIVED", "AD_PAUSED"}
     adgroup_children = defaultdict(set)
     child_adgroups = defaultdict(list)
+    camp_parents_map = defaultdict(set)
     for a in sp_ads:
         sid, cid = a["_shop_id"], str(a.get("campaignId") or "")
         if (sid, cid) not in enabled_camps or str(a.get("servingStatus") or "") in INACTIVE_SS:
@@ -882,17 +1048,59 @@ def main():
         if ca:
             adgroup_children[(sid, cid, agid)].add(ca)
             child_adgroups[(sid, ca)].append((cid, agid, enabled_camps[(sid, cid)].get("name", cid)))
+            pa_m = (
+                child_by_key.get((sid, ca), {}).get("parent_asin")
+                or str((online_by_child.get((sid, ca)) or {}).get("parentAsin") or "").strip()
+                or (ca if (sid, ca) in core_lookup else "")
+            )
+            if pa_m and (sid, pa_m) in core_lookup:
+                camp_parents_map[(sid, cid)].add(pa_m)
 
-    online_by_parent = defaultdict(list)
-    online_by_child = {}
-    for r in online_rows:
-        sid = r["_shop_id"]
-        pa = str(r.get("parentAsin") or "").strip()
-        ca = str(r.get("asin") or "").strip()
-        if not pa and (sid, ca) in core_lookup:
-            pa = ca
-        online_by_parent[(sid, pa)].append(r)
-        online_by_child[(sid, ca)] = r
+    # Map live 7d 4-placement diagnostics to focused (<=2-parent) core campaigns — ZERO stale Dec 6-12 cache!
+    live_camps_by_parent = defaultdict(list)
+    for (sid, cid), pl_rec in live_placements_by_camp.items():
+        if (sid, cid) not in enabled_camps:
+            continue
+        parents = camp_parents_map.get((sid, cid), set())
+        if not parents or len(parents) > 2:
+            continue
+        camp_meta = enabled_camps[(sid, cid)]
+        budget = fnum(camp_meta.get("budget"), 0.0)
+        pls_fmt = {}
+        tot_cost = tot_impr = tot_clicks = tot_orders = tot_sales = 0.0
+        for pkey in ("TOS", "ROS", "PP", "Off-Amazon"):
+            pm = pl_rec["placements"][pkey]
+            c_v, cl_v, o_v, s_v, im_v = pm["cost"], pm["clicks"], pm["orders"], pm["sales"], pm["impr"]
+            tot_cost += c_v
+            tot_impr += im_v
+            tot_clicks += cl_v
+            tot_orders += o_v
+            tot_sales += s_v
+            pls_fmt[pkey] = {
+                "cost": round(c_v, 2), "impr": int(im_v), "clicks": int(cl_v),
+                "orders": int(o_v), "sales": round(s_v, 2),
+                "cpa": round(c_v / o_v, 2) if o_v > 0 else round(c_v, 2),
+                "cvr": round(o_v / cl_v, 4) if cl_v > 0 else 0.0,
+            }
+        tot_cpa = round(tot_cost / tot_orders, 2) if tot_orders > 0 else round(tot_cost, 2)
+        bud_util = round(tot_cost / (budget * 7.0), 4) if budget > 0 else 0.0
+        off_cost = pls_fmt["Off-Amazon"]["cost"]
+        off_share = round(off_cost / tot_cost, 4) if tot_cost > 0 else 0.0
+        for pa_m in parents:
+            live_camps_by_parent[(LINGXI_SHOPS[sid]["label"], pa_m)].append({
+                "shop_label": LINGXI_SHOPS[sid]["label"],
+                "parent_asin": pa_m,
+                "campaign_id": cid,
+                "name": camp_meta.get("name") or pl_rec["name"],
+                "budget": round(budget, 2),
+                "placements_curr_7d": pls_fmt,
+                "curr_7d_total": {
+                    "cost": round(tot_cost, 2), "impr": int(tot_impr), "clicks": int(tot_clicks),
+                    "orders": int(tot_orders), "sales": round(tot_sales, 2),
+                    "cpa": tot_cpa, "budget_util": bud_util,
+                },
+                "off_spend_share": off_share,
+            })
 
     # ============================================================
     # 7. BUILD CORE 56-ASIN CONTEXT & RUN ALL PARALLEL EVALUATORS
@@ -981,12 +1189,19 @@ def main():
 
         avail = int(get_fm(r7, "available")) if r7 else 0
         in_transit = int(get_fm(r7, "inTransit") + get_fm(r7, "inboundShipped") + get_fm(r7, "inboundReceiving")) if r7 else 0
+        fc_transfer = sum(
+            int(fnum((r_on.get("inventoryManage") or {}).get("reservedTransfer")))
+            + int(fnum((r_on.get("inventoryManage") or {}).get("reservedProcessing")))
+            for r_on in online_by_parent.get((sid, pa), [])
+        )
+        fba_onhand = avail + fc_transfer
         w_daily = 0.15 * (u3 / 3.0) + 0.35 * (u7 / 7.0) + 0.30 * (u14 / 14.0) + 0.20 * (u30 / 30.0)
         pre_oos = max(u14 / 14.0, u30 / 30.0)
         backtrack = (avail == 0 or (u7 / 7.0 < 0.6 * pre_oos and avail < pre_oos * 12)) and pre_oos > 0
         eff_daily = pre_oos if backtrack else w_daily
         dos = round(avail / eff_daily, 1) if eff_daily > 0.01 else (999.0 if avail > 0 else 0.0)
-        dos_tot = round((avail + in_transit) / eff_daily, 1) if eff_daily > 0.01 else (999.0 if (avail + in_transit) > 0 else 0.0)
+        dos_onhand = round(fba_onhand / eff_daily, 1) if eff_daily > 0.01 else (999.0 if fba_onhand > 0 else 0.0)
+        dos_tot = round((fba_onhand + in_transit) / eff_daily, 1) if eff_daily > 0.01 else (999.0 if (fba_onhand + in_transit) > 0 else 0.0)
 
         ret_7d = int(get_fm(r7, "returnSaleNumFba")) if r7 else 0
         ret_rate_7d = round(get_fm_pct(r7, "returnRateFba"), 4) if r7 else 0.0
@@ -1064,9 +1279,14 @@ def main():
         else:
             g3_icon = "🟢"
 
+        inv_gate_txt = (
+            f"库存{g2_icon}(可售{dos:.0f}d/现货含转运{dos_onhand:.0f}d[转运{fc_transfer}],在途{in_transit})"
+            if fc_transfer > 0 else
+            f"库存{g2_icon}(可售{dos:.0f}d/绿线{scale_dos_green:.0f}d,在途{in_transit})"
+        )
         gate_summary = (
             f"利润{g1_icon}(净利{profit_rate_7d*100:.1f}%/线10%,CPA {sym}{cpa_7d:.1f}/毛利{sym}{pre_ad_gp:.1f})｜"
-            f"库存{g2_icon}(可售{dos:.0f}d/绿线{scale_dos_green:.0f}d,在途{in_transit})｜"
+            f"{inv_gate_txt}｜"
             f"口碑{g3_icon}({rating_curr:.1f}★,30d退{ret_rate_30d*100:.1f}%/红线{ret_red*100:.1f}%)"
         )
 
@@ -1081,7 +1301,8 @@ def main():
             "ad_cost_7d": ad_cost_7d, "ad_cost_sbv": ad_cost_sbv, "acos_sbv": acos_sbv,
             "ad_orders_7d": ad_orders_7d, "cpa_7d": cpa_7d, "tacos_7d": tacos_7d,
             "pre_ad_gp": round(pre_ad_gp, 2), "direct_purity": direct_purity, "nat_share_7d": nat_share_7d, "order_cvr_7d": order_cvr_7d,
-            "avail": avail, "in_transit": in_transit, "dos": dos, "dos_tot": dos_tot,
+            "avail": avail, "fc_transfer": fc_transfer, "fba_onhand": fba_onhand, "in_transit": in_transit,
+            "dos": dos, "dos_onhand": dos_onhand, "dos_tot": dos_tot,
             "low_dos_red": low_dos_red, "scale_dos_green": scale_dos_green,
             "rating_curr": rating_curr, "rating_prev": rating_prev, "rcnt_curr": rcnt_curr, "rcnt_prev": rcnt_prev,
             "ret_7d": ret_7d, "ret_rate_7d": ret_rate_7d, "ret_30d": ret_30d, "ret_rate_30d": ret_rate_30d,
@@ -1248,15 +1469,27 @@ def main():
                     gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
                 ))
             elif ctx["avail"] > 0 and ctx["dos"] < ctx["low_dos_red"] and ctx["eff_daily"] >= 0.5:
-                all_cards.append(make_card(
-                    sh, pa, prod, owner, "🔴 P0", "库存预警·临断禁扩控流",
-                    max(80.0, ctx["sales_7d"] * 0.4 * fx),
-                    f"父体FBA可售仅{ctx['avail']}件/DoS {ctx['dos']:.1f}天 < 红线{ctx['low_dos_red']:.0f}天（在途{ctx['in_transit']}）",
-                    f"父ASIN {pa}｜主推 {ctx['hero_asin']}",
-                    "一票否决扩量/提预算→压低广泛与自动出价15%-20%控速防断货，同步催查在途签收并加急补货",
-                    f"在途入库前不断货（保持可售>0），入库后恢复正常投放",
-                    gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
-                ))
+                if ctx["fc_transfer"] > 0 and ctx["dos_onhand"] >= 15.0:
+                    all_cards.append(make_card(
+                        sh, pa, prod, owner, "🟡 P1", "库存预警·临断禁扩控流",
+                        max(50.0, ctx["sales_7d"] * 0.25 * fx),
+                        f"父体当前可售{ctx['avail']}件({ctx['dos']:.1f}d) < 红线{ctx['low_dos_red']:.0f}天，但FBA库间转运/处理中已有{ctx['fc_transfer']}件（现货合计{ctx['fba_onhand']}件/{ctx['dos_onhand']:.0f}d，在途{ctx['in_transit']}）",
+                        f"父ASIN {pa}｜主推 {ctx['hero_asin']}",
+                        "转运入仓前暂不扩量/不提预算→小幅稳速控流防止可售瞬间归0（无需恐慌加急补货），同步盯紧库间转运释放节点",
+                        f"库间转运({ctx['fc_transfer']}件)上架前保持可售>0，上架后恢复正常推流",
+                        gate_summary=gs, mission_stage=ms, source_batch="v3.5基础"
+                    ))
+                else:
+                    tr_note = f"，转运{ctx['fc_transfer']}件" if ctx["fc_transfer"] > 0 else ""
+                    all_cards.append(make_card(
+                        sh, pa, prod, owner, "🔴 P0", "库存预警·临断禁扩控流",
+                        max(80.0, ctx["sales_7d"] * 0.4 * fx),
+                        f"父体FBA可售仅{ctx['avail']}件/DoS {ctx['dos']:.1f}天 < 红线{ctx['low_dos_red']:.0f}天（现货含转运{ctx['fba_onhand']}件{tr_note}，在途{ctx['in_transit']}）",
+                        f"父ASIN {pa}｜主推 {ctx['hero_asin']}",
+                        "一票否决扩量/提预算→压低广泛与自动出价15%-20%控速防断货，同步催查在途签收并加急补货",
+                        f"在途入库前不断货（保持可售>0），入库后恢复正常投放",
+                        gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                    ))
 
             # A3. Profit Loss / Low Margin (<10%!) 3-Branch / New Launch Controlled Loss / Post-Restock Grace
             if ctx["profit_7d"] < 0 and (ctx["sales_7d"] > 0 or ctx["ad_cost_7d"] > 0):
@@ -1296,9 +1529,10 @@ def main():
                         gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
                     ))
             elif ctx["sales_7d"] > 0 and 0.0 <= ctx["profit_rate_7d"] < HEALTHY_NET_MARGIN:
-                # 3-Branch Low Margin (<10%) Diagnosis
-                c_list = prev_camps_by_parent.get((sh, pa), [])
+                # 3-Branch Low Margin (<10%) Diagnosis (using live 7d adSpaceReport campaigns!)
+                c_list = live_camps_by_parent.get((sh, pa), [])
                 bleed_c = [c for c in c_list if c["curr_7d_total"]["cpa"] > ctx["pre_ad_gp"] and c["curr_7d_total"]["cost"] >= 20]
+                bleed_c.sort(key=lambda x: -x["curr_7d_total"]["cost"])
                 if ctx["ad_orders_7d"] >= 3 and ctx["pre_ad_gp"] > 0 and ctx["cpa_7d"] > ctx["pre_ad_gp"]:
                     if bleed_c:
                         target_c = f"SP活动「{bleed_c[0]['name']}」等高CPA活动"
@@ -1331,21 +1565,28 @@ def main():
                     gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
                 ))
 
-            # A4. Worst-Efficiency Placement / Off-Amazon Bleed (using latest campaign audit data)
-            for c in prev_camps_by_parent.get((sh, pa), []):
+            # A4. Worst-Efficiency Placement / Off-Amazon Bleed (v3.5 LIVE 7d adSpaceReport, ZERO frozen cache!)
+            live_camps_sorted = sorted(live_camps_by_parent.get((sh, pa), []), key=lambda x: -x["curr_7d_total"]["cost"])
+            a4_non_off_emitted = 0
+            for c in live_camps_sorted:
                 tot = c["curr_7d_total"]
-                if c.get("off_bleed_flag"):
-                    ob = c["placements_curr_7d"]["Off-Amazon"]
+                ob = c["placements_curr_7d"]["Off-Amazon"]
+                off_bleed_live = (
+                    ob["cost"] >= 15.0
+                    and c["off_spend_share"] >= 0.15
+                    and (ob["orders"] == 0 or (ctx["pre_ad_gp"] > 0 and ob["cpa"] > ctx["pre_ad_gp"] * 1.15))
+                )
+                if off_bleed_live:
                     all_cards.append(make_card(
                         sh, pa, prod, owner, "🔴 P0", "基础·站外版位止血",
                         ob["cost"] * fx,
-                        f"活动「{c['name']}」站外7d烧{sym}{ob['cost']:.0f}(占{c['off_spend_share']*100:.0f}%)出{ob['orders']}单，CPA {sym}{ob['cpa']:.1f}",
+                        f"活动「{c['name']}」近7d({WIN_7D[0][5:]}~{WIN_7D[1][5:]})站外实烧{sym}{ob['cost']:.0f}(占{c['off_spend_share']*100:.0f}%)出{ob['orders']}单，CPA {sym}{ob['cpa']:.1f}",
                         f"SP活动「{c['name']}」(ID:{c['campaign_id']})",
                         "立即将该活动站外策略切为 MINIMIZE_SPEND 并小幅下调底Bid",
                         "48h内切MINIMIZE_SPEND，站外花费占比压至<5%",
-                        gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                        gate_summary=gs, mission_stage=ms, source_batch="v3.5实盘"
                     ))
-                elif ctx["pre_ad_gp"] > 0 and tot["cpa"] > ctx["pre_ad_gp"] * 1.15 and tot["clicks"] >= 25:
+                elif a4_non_off_emitted < 2 and ctx["pre_ad_gp"] > 0 and tot["cost"] >= 20.0 and tot["cpa"] > ctx["pre_ad_gp"] * 1.15 and tot["clicks"] >= 25:
                     # v3.2: Target WORST-EFFICIENCY placement (clicks>=15 or spend>=15% & highest CPA), NOT highest-spend!
                     pls = c["placements_curr_7d"]
                     cand_pls = [
@@ -1362,24 +1603,26 @@ def main():
                         all_cards.append(make_card(
                             sh, pa, prod, owner, "🟡 P1", "基础·最差版位精准控CPA",
                             max(35.0, wm["cost"] * 0.5 * fx),
-                            f"活动CPA {sym}{tot['cpa']:.2f}>毛利{sym}{ctx['pre_ad_gp']:.2f}；分版位：{other_summary}",
+                            f"近7d({WIN_7D[0][5:]}~{WIN_7D[1][5:]})活动CPA {sym}{tot['cpa']:.2f}>毛利{sym}{ctx['pre_ad_gp']:.2f}；分版位：{other_summary}",
                             f"SP活动「{c['name']}」·{worst_p}版位",
                             act,
                             f"14日内该活动CPA压降至≤{sym}{ctx['pre_ad_gp']:.2f}",
-                            gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                            gate_summary=gs, mission_stage=ms, source_batch="v3.5实盘"
                         ))
-                elif ctx["g1_icon"] == "🟢" and ctx["g2_icon"] == "🟢" and ctx["g3_icon"] == "🟢":
+                        a4_non_off_emitted += 1
+                elif a4_non_off_emitted < 2 and ctx["g1_icon"] == "🟢" and ctx["g2_icon"] == "🟢" and ctx["g3_icon"] == "🟢":
                     # Triple-lock scaling ONLY when all 3 gates Green AND SellerSprite traffic is NOT in post-event/off-season downturn!
-                    if (not tr_info["is_downturn"]) and tot["budget_util"] >= 0.80 and ctx["pre_ad_gp"] > 0 and tot["cpa"] <= ctx["pre_ad_gp"]:
+                    if (not tr_info["is_downturn"]) and c["budget"] > 0 and tot["cost"] >= 20.0 and tot["orders"] >= 3 and tot["budget_util"] >= 0.80 and ctx["pre_ad_gp"] > 0 and tot["cpa"] <= ctx["pre_ad_gp"]:
                         all_cards.append(make_card(
                             sh, pa, prod, owner, "🟢 P2", "基础·达标扩量",
                             max(45.0, tot["cost"] * 0.25 * fx),
-                            f"{gs}；活动预算利用率{tot['budget_util']*100:.0f}%≥80%且CPA {sym}{tot['cpa']:.2f}≤毛利｜{tr_info['badge']}",
+                            f"{gs}；近7d({WIN_7D[0][5:]}~{WIN_7D[1][5:]})预算利用率{tot['budget_util']*100:.0f}%≥80%且CPA {sym}{tot['cpa']:.2f}≤毛利｜{tr_info['badge']}",
                             f"SP活动「{c['name']}」(当前日预算{sym}{c['budget']:.0f})",
                             f"三门实测达标、可售{ctx['dos']:.0f}天充裕且类目流量平稳/上行→日预算小步+20%(至{sym}{c['budget']*1.2:.0f})，单变量放量",
                             f"7日订单+15%，保持CPA≤{sym}{ctx['pre_ad_gp']:.2f}与净利率≥10%",
-                            gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                            gate_summary=gs, mission_stage=ms, source_batch="v3.5实盘"
                         ))
+                        a4_non_off_emitted += 1
 
             # A5. Return Spike (3-Condition AND) / Dynamic Red-Line Breach
             if ctx["ret_spike_ok"] or ctx["ret_over_red"]:
@@ -1399,18 +1642,19 @@ def main():
                 ))
 
         # ---------- FAMILY B (NEW #1): INVENTORY EXTENSION (Restock PO / Overstock·LTSF) ----------
-        # B1. Restock PO Alert (Total DoS including in-transit < lead_time + 15d buffer)
+        # B1. Restock PO Alert (Total DoS including FC-transfer + in-transit < lead_time + 15d buffer)
         if not ctx["is_clearance"] and ctx["eff_daily"] >= 1.0:
             lead_plus_buf = 60.0 if ctx["mission_stage"] == "爆款主推" else 50.0
-            if ctx["dos_tot"] < lead_plus_buf and ctx["dos"] < 35.0:
+            if ctx["dos_tot"] < lead_plus_buf and ctx["dos_onhand"] < 35.0:
                 target_days = 75 if ctx["mission_stage"] == "爆款主推" else 60
-                po_qty = int(math.ceil(ctx["eff_daily"] * target_days - ctx["avail"] - ctx["in_transit"]))
+                po_qty = int(math.ceil(ctx["eff_daily"] * target_days - ctx["avail"] - ctx["fc_transfer"] - ctx["in_transit"]))
                 if po_qty >= 30:
                     prio = "🔴 P0" if ctx["dos_tot"] < 30 else "🟡 P1"
+                    tr_part = f"+转运{ctx['fc_transfer']}" if ctx["fc_transfer"] > 0 else ""
                     all_cards.append(make_card(
                         sh, pa, prod, owner, prio, "库存预警·补货下单提醒",
                         max(70.0, ctx["eff_daily"] * 14 * max(2.0, ctx["pre_ad_gp"]) * fx),
-                        f"加权日销{ctx['eff_daily']:.1f}件/天，当前可售{ctx['avail']}({ctx['dos']:.0f}d)+在途{ctx['in_transit']}，含在途总DoS仅{ctx['dos_tot']:.0f}天 < 补货线{lead_plus_buf:.0f}天",
+                        f"加权日销{ctx['eff_daily']:.1f}件/天，当前可售{ctx['avail']}({ctx['dos']:.0f}d){tr_part}+在途{ctx['in_transit']}，含转运在途总DoS仅{ctx['dos_tot']:.0f}天 < 补货线{lead_plus_buf:.0f}天",
                         f"父ASIN {pa}｜主推 {ctx['hero_asin']}",
                         f"核对易数中台国内仓现货与在采数量，尽快安排约 {po_qty} 件发货/补单（优先保障Top2主力子体不断码）",
                         f"3日内完成发货计划/采购下单确认，使含在途总DoS回到≥{target_days}天",
@@ -1745,10 +1989,11 @@ def main():
                 "sales_7d": x["sales_7d"], "profit_7d": x["profit_7d"],
                 "profit_rate_7d": x["profit_rate_7d"], "order_cvr_7d": x["order_cvr_7d"],
                 "nat_share_7d": x["nat_share_7d"], "rating_curr": x["rating_curr"],
-                "dos": x["dos"], "dos_tot": x["dos_tot"],
+                "dos": x["dos"], "dos_onhand": x["dos_onhand"], "dos_tot": x["dos_tot"],
                 "ad_cost_7d": x["ad_cost_7d"], "cpa_7d": x["cpa_7d"],
                 "tacos_7d": x["tacos_7d"], "pre_ad_gp": x["pre_ad_gp"],
-                "avail": x["avail"], "in_transit": x["in_transit"],
+                "avail": x["avail"], "fc_transfer": x["fc_transfer"], "fba_onhand": x["fba_onhand"],
+                "in_transit": x["in_transit"],
                 "rcnt_curr": x["rcnt_curr"], "ret_30d": x["ret_30d"],
                 "ret_rate_30d": x["ret_rate_30d"], "gate_summary": x["gate_summary"],
             }
@@ -1760,6 +2005,27 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
     with open(OUTPUT_JSON_LATEST, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
+    # Export lightweight catalog snapshot for v3.5 Product Profile Sync & Batch-2 child->parent mapping
+    light_online = []
+    for r in online_rows:
+        sid = r["_shop_id"]
+        light_online.append({
+            "shop_id": sid,
+            "shop_label": LINGXI_SHOPS[sid]["label"],
+            "parentAsin": str(r.get("parentAsin") or "").strip(),
+            "asin": str(r.get("asin") or "").strip(),
+            "sku": str(r.get("sku") or "").strip(),
+            "title": str(r.get("title") or "").strip(),
+            "variationChildStr": str(r.get("variationChildStr") or "").strip(),
+            "onlineStatus": str(r.get("onlineStatus") or "").strip(),
+            "listingPrice": r.get("listingPrice") or r.get("standardPrice"),
+            "fbaFees": r.get("fbaFees"),
+            "buyBoxWinner": r.get("buyBoxWinner"),
+            "inventoryManage": r.get("inventoryManage") or {},
+        })
+    with open(ONLINE_PRODUCTS_LATEST, "w", encoding="utf-8") as f:
+        json.dump({"anchor_date": ANCHOR_DATE, "rows": light_online}, f, ensure_ascii=False, indent=1)
 
     print(f"\n=== DONE in {output['meta']['elapsed_sec']}s ===", flush=True)
     print(f"Total Cards={len(all_cards)} | Main Push={len(push_queue)} | Backlog={len(backlog_pool)}", flush=True)

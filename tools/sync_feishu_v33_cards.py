@@ -338,20 +338,20 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
     fb_id = fmap["运营反馈 / 驳回理由"][0]
     vf_name = "效果验真评级" if "效果验真评级" in fmap else "次日验真与预警"
 
-    # Aggressive hidden_fields -> ultra-clean 8-column personal views!
+    # Aggressive hidden_fields -> ultra-clean 9-column personal views (v3.5: ALWAYS show 推卡日期 for chronological auditability!)
     hide_personal = _hidden_ids(fmap, [
         "推送队列", "责任运营", "细分场景", "7/14天验证目标",
-        "推卡日期", "反馈日期", "静默截止日", vf_name,
+        "反馈日期", "静默截止日", vf_name,
         "T+3/T+7 复盘数据(前→后)", "主管验收焦点", "提醒人",
     ])
     hide_team_pending = _hidden_ids(fmap, [
         "推送队列", "细分场景", "7/14天验证目标",
-        "推卡日期", "反馈日期", "静默截止日", vf_name,
+        "反馈日期", "静默截止日", vf_name,
         "T+3/T+7 复盘数据(前→后)", "主管验收焦点", "提醒人",
     ])
     hide_neg = _hidden_ids(fmap, [
         "推送队列", "卡片类型", "7/14天验证目标",
-        "推卡日期", "反馈日期", "静默截止日", vf_name,
+        "反馈日期", "静默截止日", vf_name,
         "T+3/T+7 复盘数据(前→后)", "主管验收焦点", "提醒人",
     ])
     hide_review = _hidden_ids(fmap, [
