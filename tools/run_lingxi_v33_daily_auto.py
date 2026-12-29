@@ -28,8 +28,9 @@ import time
 from datetime import date, datetime
 
 START_DATE = date(2026, 12, 17)
-TOOLS_DIR = r"G:\dingfeng-ai-zhongtai\tools"
-LOG_DIR = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\daily_logs"
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+LOG_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive", "daily_logs")
 
 
 def run_step(label, cmd, env, logf):

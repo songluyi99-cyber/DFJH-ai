@@ -26,7 +26,11 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, date, timedelta, timezone
 
-sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 from verify_lingxi_v33_actions import (
     make_silence_key,
     map_card_category_group,
@@ -36,10 +40,10 @@ from verify_lingxi_v33_actions import (
 )
 
 CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "feishu_lingxi.json")
-CARDS_JSON_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_full_cards_latest.json"
-CARDS_JSON_FALLBACK = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_full_cards_20261215.json"
-SILENCE_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_silence_registry_latest.json"
-SNAPSHOT_DIR = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\feishu_v33_snapshots"
+CARDS_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_full_cards_latest.json")
+CARDS_JSON_FALLBACK = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_full_cards_20261215.json")
+SILENCE_PATH = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_silence_registry_latest.json")
+SNAPSHOT_DIR = os.path.join(LINGXI_DATA_DIR, "feishu_v33_snapshots")
 PROTECTED_HISTORICAL_TIDS = {"tbl20oAX4i6bb1n6", "tblX84QR9mFjNbdl", "tblzDYyvU7IlASz3"}
 LEGACY_DUPLICATE_VIEWS = {"📌 林倩芬全部待办", "📌 孙子琴全部待办", "📌 肖雨全部待办(21EU)"}
 

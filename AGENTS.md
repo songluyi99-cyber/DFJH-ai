@@ -4,15 +4,18 @@
 
 ---
 
-## 一、主体与 MCP 双硬隔离铁律（最高优先级）
+## 一、两家独立公司（鼎丰 vs 灵犀）四维硬隔离铁律（最高优先级）
 
-| 业务域 | 专用赛狐 MCP | 专属数据目录 | 绝对禁令 |
-|---|---|---|---|
-| **鼎丰（Dingfeng · 美站 7 店）** | `sellfox-dingfeng` | `data/dingfeng_exclusive/` | 严禁调用 `sellfox-lingxi` 或混入灵犀明细数据 |
-| **灵犀（Lingxi · 美/欧 4 店）** | `sellfox-lingxi` | `data/lingxi_exclusive/` | 严禁调用 `sellfox-dingfeng` 或混入鼎丰明细数据 |
-| **共享工具与统计基准** | `sellersprite`、`yishu-zhongtai` | `data/benchmarks/`、`data/radar_dictionaries/`、`docs/` | 仅共享脱敏统计基准与词典，不得交叉输出店铺经营明细 |
+> **鼎丰**与**灵犀**是**两家完全独立的公司**：允许共享底层方法论、脱敏统计基准与 `.agents/skills/` 通用技能代码，但**店铺经营数据、赛狐 MCP、专属目录、飞书台账与交付报告必须彻底物理隔离，绝对互不干扰**。
 
-- 每次执行查询或生成报告前，必须先确认目标主体（鼎丰 / 灵犀），绝不在同一份表格或报告中混用两家店铺的经营数据。
+| 公司实体 | 专用赛狐 MCP | 专属本地目录 | 专属外部台账 / 交付域 | 绝对禁令 |
+|---|---|---|---|---|
+| **鼎丰公司（Dingfeng · 美站 7 店）** | `sellfox-dingfeng` | `data/dingfeng_exclusive/` | `data/drive/02_鼎丰运营与选品输出/`、`output/鼎丰*` | **严禁**调用 `sellfox-lingxi`、读写 `data/lingxi_exclusive/` 或灵犀飞书多维表格 |
+| **灵犀公司（Lingxi · 美/欧 4 店）** | `sellfox-lingxi` | `data/lingxi_exclusive/` | 灵犀飞书多维表格（`feishu_lingxi.json`）、`data/drive/03_灵犀运营管理文件输出/` | **严禁**调用 `sellfox-dingfeng`、读写 `data/dingfeng_exclusive/` 或混入鼎丰数据 |
+| **共享方法论与脱敏基准** | `sellersprite`、`ss_mcp`、`yishu-zhongtai` | `.agents/skills/`、`data/benchmarks/`、`data/radar_dictionaries/`、`docs/` | 无店铺明细 | 仅共享方法论/词典/脱敏基准；严禁将两家公司经营明细合并于同一表格、飞书表或对话结论 |
+
+- 每次执行查询、脚本或生成报告前，必须先锁定唯一目标公司（鼎丰 / 灵犀），**绝不**在同一份工作簿、行动卡、飞书表或汇报中混用两家公司的经营结果。
+- 修改或升级业务技能时，必须通过 `python tools/build_skills.py`（或直接编辑 `.agents/skills/`）同步更新工作区 `.agents/skills/`，保证双机通过 Git 永远共享同一份最新技能。
 - **线上广告只读默认**：涉及赛狐广告写工具（改预算、改出价、批量否词等），必须先列出完整变更清单并获得用户明确确认后才可执行。
 
 ---

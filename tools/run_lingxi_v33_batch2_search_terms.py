@@ -34,29 +34,31 @@ from datetime import date, timedelta
 # ============================================================
 # CONFIG & ISOLATION (Dynamic daily windows!)
 # ============================================================
-MCP_CONFIG_PATH = r"C:\Users\Administrator\.gemini\config\mcp_config.json"
-CONTRACTS_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\sellfox_contracts_v33.json"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
+MCP_CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "mcp_config.json")
+CONTRACTS_PATH = os.path.join(LINGXI_DATA_DIR, "sellfox_contracts_v33.json")
 ANCHOR_DATE = os.environ.get("LINGXI_ANCHOR_DATE") or date.today().isoformat()
 ANCHOR_DT = date.fromisoformat(ANCHOR_DATE)
 
 ST_START = (ANCHOR_DT - timedelta(days=15)).isoformat()
 ST_END = (ANCHOR_DT - timedelta(days=2)).isoformat()
 ST_TAG = f"{ST_START.replace('-', '')}_{ST_END.replace('-', '')[4:]}"
-SEARCH_TERM_XLSX = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_sp_search_terms_{ST_TAG}_part1.xlsx"
+SEARCH_TERM_XLSX = os.path.join(LINGXI_DATA_DIR, f"lingxi_sp_search_terms_{ST_TAG}_part1.xlsx")
 
 ST30_START = (ANCHOR_DT - timedelta(days=31)).isoformat()
 ST30_TAG = f"{ST30_START.replace('-', '')}_{ST_END.replace('-', '')[4:]}"
-SEARCH_TERM_30D_XLSX = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_sp_search_terms_30d_{ST30_TAG}_part1.xlsx"
+SEARCH_TERM_30D_XLSX = os.path.join(LINGXI_DATA_DIR, f"lingxi_sp_search_terms_30d_{ST30_TAG}_part1.xlsx")
 
-BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_latest.json"
+BATCH1_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json")
 if not os.path.exists(BATCH1_JSON):
-    BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_20261215.json"
-ONLINE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_online_products_latest.json"
-PROFILE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_product_profiles_latest.json"
-BASELINE_CSV = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\全四店56款运营分析_v2.0_20261201-1208\01_灵犀四店经营总览与三道闸门.csv"
-OUTPUT_JSON = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch2_search_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json"
-OUTPUT_JSON_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch2_search_cards_latest.json"
-SP_META_CACHE = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v35_b2_sp_meta_cache_{ANCHOR_DT.strftime('%Y%m%d')}.json"
+    BATCH1_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_20261215.json")
+ONLINE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_online_products_latest.json")
+PROFILE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_product_profiles_latest.json")
+BASELINE_CSV = os.path.join(LINGXI_DATA_DIR, "全四店56款运营分析_v2.0_20261201-1208", "01_灵犀四店经营总览与三道闸门.csv")
+OUTPUT_JSON = os.path.join(LINGXI_DATA_DIR, f"lingxi_v33_batch2_search_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json")
+OUTPUT_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch2_search_cards_latest.json")
+SP_META_CACHE = os.path.join(LINGXI_DATA_DIR, f"lingxi_v35_b2_sp_meta_cache_{ANCHOR_DT.strftime('%Y%m%d')}.json")
 
 # Global stop/generic roots NEVER allowed for Negative Phrase (protects core traffic!)
 PROTECTED_GLOBAL_ROOTS = {
@@ -555,7 +557,7 @@ def main():
             ca = str(r.get("asin") or "").strip()
             if sid and ca and pa:
                 child_to_parent[(sid, ca)] = pa
-    v31_path = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v31_audit_20261206_1212.json"
+    v31_path = os.path.join(LINGXI_DATA_DIR, "lingxi_v31_audit_20261206_1212.json")
     title_by_key = {}
     for (sid, pa), s in snap_by_key.items():
         title_by_key[(sid, pa)] = f"{s.get('live_title') or ''} {s.get('short_name') or ''}"

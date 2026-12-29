@@ -13,20 +13,24 @@ import sys
 from collections import Counter, defaultdict
 from datetime import date
 
-sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 from verify_lingxi_v33_actions import OWNER_OVERRIDES, make_silence_key
 
 def _pick_latest(latest_p, fallback_p):
     return latest_p if os.path.exists(latest_p) else fallback_p
 
 ANCHOR_DATE = os.environ.get("LINGXI_ANCHOR_DATE") or date.today().isoformat()
-B1_PATH = _pick_latest(r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_latest.json", r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_20261215.json")
-B2_PATH = _pick_latest(r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch2_search_cards_latest.json", r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch2_search_cards_20261215.json")
-B3_PATH = _pick_latest(r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch3_ss_cards_latest.json", r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch3_ss_cards_20261215.json")
-SILENCE_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_silence_registry_latest.json"
-VERIFY_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_verification_report_latest.json"
-OUT_PATH = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_full_cards_{ANCHOR_DATE.replace('-', '')}.json"
-OUT_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_full_cards_latest.json"
+B1_PATH = _pick_latest(os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json"), os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_20261215.json"))
+B2_PATH = _pick_latest(os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch2_search_cards_latest.json"), os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch2_search_cards_20261215.json"))
+B3_PATH = _pick_latest(os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch3_ss_cards_latest.json"), os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch3_ss_cards_20261215.json"))
+SILENCE_PATH = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_silence_registry_latest.json")
+VERIFY_PATH = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_verification_report_latest.json")
+OUT_PATH = os.path.join(LINGXI_DATA_DIR, f"lingxi_v33_full_cards_{ANCHOR_DATE.replace('-', '')}.json")
+OUT_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_full_cards_latest.json")
 
 MAX_PER_ASIN = 3
 MAX_PER_OWNER = 20

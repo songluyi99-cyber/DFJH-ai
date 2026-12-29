@@ -5,22 +5,28 @@ description: "Acquire, validate, and diagnose Amazon listings using the Six-Info
 
 # six-info-ops-diagnostic
 
-> **Antigravity 本地化与数据底座绑定（迁移自 Gemini 网页版 + Google Drive，2026-12-11）**
-> - 中台根目录：当前工作区根（参见 `AGENTS.md`）（总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
+> **Antigravity 工作区数据底座绑定（相对路径 · 跨机便携版）**
+> - 中台根目录：当前工作区根（参见 `AGENTS.md`、总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
 > - 总纲唯一真相源：`mindmap/鼎丰AI中台-开发运营总纲思维导图-v2.md`（42 节点，修改后运行 `python mindmap/build_mindmap.py` 重建 HTML）。
-> - 已配置全局 MCP 服务（严格按主体物理隔离调用）：
->   - `sellfox-dingfeng`：鼎丰专用赛狐 MCP（仅鼎丰 7 店）
->   - `sellfox-lingxi`：灵犀/亚杰赛狐 MCP（灵犀四店及亚杰统计基准，严禁与鼎丰混查混出）
+> - 已配置全局 MCP 服务（严格按两家独立公司物理隔离调用）：
+>   - `sellfox-dingfeng`：鼎丰公司专用赛狐 MCP（仅鼎丰 7 店，严禁与灵犀混查混出）
+>   - `sellfox-lingxi`：灵犀公司/亚杰专用赛狐 MCP（仅灵犀四店及亚杰统计基准，严禁与鼎丰混查混出）
 >   - `sellersprite` / `ss_mcp`：卖家精灵 MCP（`ss_mcp` 为新版主力 Streamable HTTP 服务，Python 脚本经 Windows 原生 `curl.exe`/Schannel 严格校验证书调用）
 >   - `yishu-zhongtai`：易数中台 MCP（查实采价，贵金属必取含料全价而非工费）
-> - 密钥仅存于 `~/.gemini/config/mcp_config.json`，绝不写入技能文件、脚本、工作簿或对话。
+> - 密钥仅存于本机 `~/.gemini/config/mcp_config.json`，绝不写入技能文件、脚本、工作簿或对话。
 
-> **本技能本地基线路径（按主体硬隔离读取）**：
+> **本技能工作区基线路径（按两家独立公司硬隔离读取 · 严禁交叉混出）**：
 > - 共享退货基准（246 父体 19 类目 + 动态闸门映射 CSV）：`data/benchmarks/退货率与经营约束基准表_v1.0/`
-> - 鼎丰专属基线与毛利 CSV：`data/dingfeng_exclusive/全13款赛狐实时回填与执行清单_20261208/`
-> - 灵犀专属基线（四店 56 款 v2.0 + 美站 L/S 毛利 + 欧站 WMM/SZQ 毛利 CSV）：`data/lingxi_exclusive/`（欧站新人合规速查：`docs/灵犀-欧洲站运营新人速查卡片-21UK-21EU.md`）
+> - 鼎丰公司专属基线与毛利 CSV：`data/dingfeng_exclusive/全13款赛狐实时回填与执行清单_20261208/`
+> - 灵犀公司专属基线（四店 56 款 v2.0 + 美站 L/S 毛利 + 欧站 WMM/SZQ 毛利 CSV）：`data/lingxi_exclusive/`（欧站新人合规速查：`docs/灵犀-欧洲站运营新人速查卡片-21UK-21EU.md`）
 
 ## v3.2 运营实战与三员实盘反馈校准规范（2026-12-15 · 融合黄柳怡 + 林倩芬 + 孙子琴二轮实盘反馈 & 创始人人工标杆）
+
+> **⚠️ 两家独立公司绝对隔离铁律（鼎丰 vs 灵犀）**：
+> - **鼎丰**与**灵犀**是**两家完全独立的公司**，共用本节 v3.2–v3.5 算法规则与诊断框架，但**所有经营数据、赛狐 MCP、本地目录、飞书台账与交付报告必须物理硬隔离，绝对互不干扰**：
+>   - **鼎丰任务**：仅允许调用 `sellfox-dingfeng` + 读取/输出至 `data/dingfeng_exclusive/`，**严禁调用 `sellfox-lingxi`、严禁读写 `data/lingxi_exclusive/`、严禁读写灵犀飞书多维表格/单品档案/沉淀库**。
+>   - **灵犀任务**：仅允许调用 `sellfox-lingxi` + 读取/输出至 `data/lingxi_exclusive/` 及灵犀飞书台账，**严禁调用 `sellfox-dingfeng`、严禁读写 `data/dingfeng_exclusive/`**。
+>   - 任何单次报告、Excel 工作簿或行动卡中**严禁混排两家公司的店铺、ASIN、利润或广告明细**。
 
 All operational diagnostics (`six-info-ops-diagnostic`), workbook builds (`dingfeng-amazon-ops-review`), and Feishu Bitable / card pushes MUST enforce these **v3.2 hard rules (Rule 0 – Rule 8)**:
 

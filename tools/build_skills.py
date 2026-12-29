@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""把从 Gemini 逐字提取的 4 个 Skill 文本转换为 Antigravity SKILL.md（全局技能目录）。"""
+"""把从 Gemini 逐字提取的 4 个 Skill 文本转换为 Antigravity SKILL.md（自动同步至 .agents/skills/、本机全局目录与 skills-backup/）。"""
 import os, re, sys, io
 
-SRC = r"G:\dingfeng-ai-zhongtai\data\gemini\skills_raw_extract.md"
-DEST_ROOT = r"C:\Users\Administrator\.gemini\config\skills"
-PROJECT = r"G:\dingfeng-ai-zhongtai"
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(PROJECT, "data", "gemini", "skills_raw_extract.md")
+AGENT_SKILLS_ROOT = os.path.join(PROJECT, ".agents", "skills")
+DEST_ROOT = os.path.join(os.path.expanduser("~"), ".gemini", "config", "skills")
+BACKUP_ROOT = os.path.join(PROJECT, "skills-backup")
 
 H2 = {"When to Use", "Hard Guardrails", "Execution Steps", "Steps", "Workflow Steps", "Gotchas",
       "Core Methodology: Yashengweige's 8 Iron Laws (Inherited)",
@@ -13,6 +15,12 @@ H2_PREFIX = ("Six-Information-Sources Input Standard", "Five-Step Compounding Lo
 
 UPGRADE_V3_2_OPS = """
 ## v3.2 运营实战与三员实盘反馈校准规范（2026-12-15 · 融合黄柳怡 + 林倩芬 + 孙子琴二轮实盘反馈 & 创始人人工标杆）
+
+> **⚠️ 两家独立公司绝对隔离铁律（鼎丰 vs 灵犀）**：
+> - **鼎丰**与**灵犀**是**两家完全独立的公司**，共用本节 v3.2–v3.5 算法规则与诊断框架，但**所有经营数据、赛狐 MCP、本地目录、飞书台账与交付报告必须物理硬隔离，绝对互不干扰**：
+>   - **鼎丰任务**：仅允许调用 `sellfox-dingfeng` + 读取/输出至 `data/dingfeng_exclusive/`，**严禁调用 `sellfox-lingxi`、严禁读写 `data/lingxi_exclusive/`、严禁读写灵犀飞书多维表格/单品档案/沉淀库**。
+>   - **灵犀任务**：仅允许调用 `sellfox-lingxi` + 读取/输出至 `data/lingxi_exclusive/` 及灵犀飞书台账，**严禁调用 `sellfox-dingfeng`、严禁读写 `data/dingfeng_exclusive/`**。
+>   - 任何单次报告、Excel 工作簿或行动卡中**严禁混排两家公司的店铺、ASIN、利润或广告明细**。
 
 All operational diagnostics (`six-info-ops-diagnostic`), workbook builds (`dingfeng-amazon-ops-review`), and Feishu Bitable / card pushes MUST enforce these **v3.2 hard rules (Rule 0 – Rule 8)**:
 
@@ -123,31 +131,31 @@ All operational diagnostics (`six-info-ops-diagnostic`), workbook builds (`dingf
 
 LOCAL_NOTE = {
  "common": """
-> **Antigravity 本地化与数据底座绑定（迁移自 Gemini 网页版 + Google Drive，2026-12-11）**
-> - 中台根目录：`G:\\dingfeng-ai-zhongtai`（总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
-> - 总纲唯一真相源：`G:\\dingfeng-ai-zhongtai\\mindmap\\鼎丰AI中台-开发运营总纲思维导图-v2.md`（42 节点，修改后运行 `python G:\\dingfeng-ai-zhongtai\\mindmap\\build_mindmap.py` 重建 HTML）。
-> - 已配置全局 MCP 服务（严格按主体物理隔离调用）：
->   - `sellfox-dingfeng`：鼎丰专用赛狐 MCP（仅鼎丰 7 店）
->   - `sellfox-lingxi`：灵犀/亚杰赛狐 MCP（灵犀四店及亚杰统计基准，严禁与鼎丰混查混出）
+> **Antigravity 工作区数据底座绑定（相对路径 · 跨机便携版）**
+> - 中台根目录：当前工作区根（参见 `AGENTS.md`、总纲脑图 `mindmap/`、全景文档 `docs/云盘原表全景整合字典.md`、结构化数据 `data/`、云盘原表 `data/drive/`）。
+> - 总纲唯一真相源：`mindmap/鼎丰AI中台-开发运营总纲思维导图-v2.md`（42 节点，修改后运行 `python mindmap/build_mindmap.py` 重建 HTML）。
+> - 已配置全局 MCP 服务（严格按两家独立公司物理隔离调用）：
+>   - `sellfox-dingfeng`：鼎丰公司专用赛狐 MCP（仅鼎丰 7 店，严禁与灵犀混查混出）
+>   - `sellfox-lingxi`：灵犀公司/亚杰专用赛狐 MCP（仅灵犀四店及亚杰统计基准，严禁与鼎丰混查混出）
 >   - `sellersprite` / `ss_mcp`：卖家精灵 MCP（`ss_mcp` 为新版主力 Streamable HTTP 服务，Python 脚本经 Windows 原生 `curl.exe`/Schannel 严格校验证书调用）
 >   - `yishu-zhongtai`：易数中台 MCP（查实采价，贵金属必取含料全价而非工费）
-> - 密钥仅存于 `~/.gemini/config/mcp_config.json`，绝不写入技能文件、脚本、工作簿或对话。
+> - 密钥仅存于本机 `~/.gemini/config/mcp_config.json`，绝不写入技能文件、脚本、工作簿或对话。
 """,
  "dingfeng-amazon-ops-review": """
-> **本技能本地基线路径（鼎丰硬隔离）**：
-> - 最新运营控制塔原表：`G:\\dingfeng-ai-zhongtai\\data\\drive\\02_鼎丰运营与选品输出\\运营分析-listing管理-全13款鼎丰产品赛狐实时回填与执行清单-20261208.xlsx`
-> - 毫秒级结构化 CSV（含 `01US-产品毛利` / `02US-产品毛利` / `全13款经营总览与三道闸门` / `13款六类信息全量回填`）：`G:\\dingfeng-ai-zhongtai\\data\\dingfeng_exclusive\\全13款赛狐实时回填与执行清单_20261208\\`
+> **本技能工作区基线路径（鼎丰公司硬隔离 · 严禁混入灵犀数据或灵犀飞书台账）**：
+> - 最新运营控制塔原表：`data/drive/02_鼎丰运营与选品输出/运营分析-listing管理-全13款鼎丰产品赛狐实时回填与执行清单-20261208.xlsx`
+> - 毫秒级结构化 CSV（含 `01US-产品毛利` / `02US-产品毛利` / `全13款经营总览与三道闸门` / `13款六类信息全量回填`）：`data/dingfeng_exclusive/全13款赛狐实时回填与执行清单_20261208/`
 """,
  "six-info-ops-diagnostic": """
-> **本技能本地基线路径（按主体硬隔离读取）**：
-> - 共享退货基准（246 父体 19 类目 + 动态闸门映射 CSV）：`G:\\dingfeng-ai-zhongtai\\data\\benchmarks\\退货率与经营约束基准表_v1.0\\`
-> - 鼎丰专属基线与毛利 CSV：`G:\\dingfeng-ai-zhongtai\\data\\dingfeng_exclusive\\全13款赛狐实时回填与执行清单_20261208\\`
-> - 灵犀专属基线（四店 56 款 v2.0 + 美站 L/S 毛利 + 欧站 WMM/SZQ 毛利 CSV）：`G:\\dingfeng-ai-zhongtai\\data\\lingxi_exclusive\\`（欧站新人合规速查：`docs\\灵犀-欧洲站运营新人速查卡片-21UK-21EU.md`）
+> **本技能工作区基线路径（按两家独立公司硬隔离读取 · 严禁交叉混出）**：
+> - 共享退货基准（246 父体 19 类目 + 动态闸门映射 CSV）：`data/benchmarks/退货率与经营约束基准表_v1.0/`
+> - 鼎丰公司专属基线与毛利 CSV：`data/dingfeng_exclusive/全13款赛狐实时回填与执行清单_20261208/`
+> - 灵犀公司专属基线（四店 56 款 v2.0 + 美站 L/S 毛利 + 欧站 WMM/SZQ 毛利 CSV）：`data/lingxi_exclusive/`（欧站新人合规速查：`docs/灵犀-欧洲站运营新人速查卡片-21UK-21EU.md`）
 """,
  "dingfeng-jewelry-selection-v2": """
-> **本技能本地基线路径**：
-> - 二级类目退货率与动态闸门 CSV（含 246 款底层样本）：`G:\\dingfeng-ai-zhongtai\\data\\benchmarks\\退货率与经营约束基准表_v1.0\\`
-> - 标准选品上传模板与已审样板（Oura 双线 / 舞赛耳钉双线 / B07R5DMHGC）：`G:\\dingfeng-ai-zhongtai\\data\\dingfeng_exclusive\\` 及 `data\\drive\\02_鼎丰运营与选品输出\\`
+> **本技能工作区基线路径**：
+> - 二级类目退货率与动态闸门 CSV（含 246 款底层样本）：`data/benchmarks/退货率与经营约束基准表_v1.0/`
+> - 标准选品上传模板与已审样板（Oura 双线 / 舞赛耳钉双线 / B07R5DMHGC）：`data/dingfeng_exclusive/` 及 `data/drive/02_鼎丰运营与选品输出/`
 
 ## Founder Hard Rule: Unit-Price Competitiveness Gate (单件性价比定价铁律 · 2026-12-11 固化)
 
@@ -157,11 +165,11 @@ Before approving ANY pricing tier or unit-economics P&L, normalize both our prop
 - **Veto / Redesign Trigger**：If our target selling price fails the 0.80× / 0.60× unit-price gate AND lowering price (or raising pack count) breaks either KILL 04 (< $9.99) or the Net Margin / $15,000 6-month profit floor, immediately **KILL** the proposal or redesign the material/pack structure (e.g. `OP-02` 5-pack ceramic cover vs sylacor 4-pack $14.40/$3.60-per-pc -> KILLED; `OP-01` 2 copper CZ rings + 3 clear covers = 5 pcs @ $15.99 = $3.20/pc = 56.5% of BandRain $5.66/pc -> Strong GO).
 """,
  "dingfeng-dev-radar": """
-> **本技能本地基线路径**：
-> - 创新方向 checklist 1.1（16 张带 ABA 权重词典 CSV，含人群/场景/功能/主题/色系/材质/尺寸）：`G:\\dingfeng-ai-zhongtai\\data\\radar_dictionaries\\创新方向checklist_1.1\\`
-> - 亚声威格 432 品牌库（含 25 饰品活跃店 CSV）：`G:\\dingfeng-ai-zhongtai\\data\\radar_dictionaries\\亚声威格品牌名库\\`
-> - 亚声威格 2022–2024 业务信息整理全文：`G:\\dingfeng-ai-zhongtai\\docs\\2022-2024年业务信息整理-全量文本版.md`
-> - 首版双雷达产出对照与 OP-01~OP-18 机会池 CSV：`G:\\dingfeng-ai-zhongtai\\data\\dingfeng_exclusive\\亚声威格饰品打法对照与机会探测表_v1.0\\`
+> **本技能工作区基线路径**：
+> - 创新方向 checklist 1.1（16 张带 ABA 权重词典 CSV，含人群/场景/功能/主题/色系/材质/尺寸）：`data/radar_dictionaries/创新方向checklist_1.1/`
+> - 亚声威格 432 品牌库（含 25 饰品活跃店 CSV）：`data/radar_dictionaries/亚声威格品牌名库/`
+> - 亚声威格 2022–2024 业务信息整理全文：`docs/2022-2024年业务信息整理-全量文本版.md`
+> - 首版双雷达产出对照与 OP-01~OP-18 机会池 CSV：`data/dingfeng_exclusive/亚声威格饰品打法对照与机会探测表_v1.0/`
 
 ## Founder Hard Rule: Unit-Price Competitiveness Pre-Filter (单件性价比 8 折 / 6 折预筛铁律 · 2026-12-11 固化)
 
@@ -276,14 +284,19 @@ def main():
                 "- Recalculate formulas with native Excel COM (`Excel.Application` `CalculateFullRebuild`) or LibreOffice (`libreoffice --headless --convert-to xlsx`), verify zero formula errors (`#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`), and inspect row heights/layout before delivery."
             )
         content = f'---\nname: {sk}\ndescription: "{desc_yaml}"\n---\n\n# {sk}\n{LOCAL_NOTE["common"]}{extra}{v3_block}\n{md_body}'
+        # 1. 工作区权威技能目录（纳入 Git，优先加载，确保双机永远同步最新版）
+        ag_dir = os.path.join(AGENT_SKILLS_ROOT, sk)
+        os.makedirs(ag_dir, exist_ok=True)
+        io.open(os.path.join(ag_dir, "SKILL.md"), "w", encoding="utf-8", newline="\n").write(content)
+        # 2. 本机全局镜像目录
         d = os.path.join(DEST_ROOT, sk)
         os.makedirs(d, exist_ok=True)
         io.open(os.path.join(d, "SKILL.md"), "w", encoding="utf-8", newline="\n").write(content)
-        # 项目内备份
-        bk = os.path.join(PROJECT, "skills-backup", sk)
+        # 3. 项目内历史备份镜像目录
+        bk = os.path.join(BACKUP_ROOT, sk)
         os.makedirs(bk, exist_ok=True)
         io.open(os.path.join(bk, "SKILL.md"), "w", encoding="utf-8", newline="\n").write(content)
-        print(sk, len(content), "chars")
+        print(sk, len(content), "chars -> .agents/skills + global + skills-backup")
 
 if __name__ == "__main__":
     main()

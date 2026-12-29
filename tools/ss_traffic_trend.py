@@ -19,10 +19,13 @@ import sys
 from collections import defaultdict
 from datetime import date, timedelta
 
-sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 from ss_mcp_client import SellerSpriteMCPClient
 
-CACHE_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v34_traffic_trend_cache.json"
+CACHE_PATH = os.path.join(REPO_ROOT, "data", "lingxi_exclusive", "lingxi_v34_traffic_trend_cache.json")
 
 # Representative US benchmark keyword per product sub-category (12 keywords cover all 56 Lingxi active listings!)
 CATEGORY_KEYWORDS = {

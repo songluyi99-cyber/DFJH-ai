@@ -25,10 +25,12 @@ import urllib.request
 from collections import defaultdict
 from datetime import date
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
 CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "feishu_lingxi.json")
-BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_latest.json"
-ONLINE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_online_products_latest.json"
-PROFILE_OUT = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_product_profiles_latest.json"
+BATCH1_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json")
+ONLINE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_online_products_latest.json")
+PROFILE_OUT = os.path.join(LINGXI_DATA_DIR, "lingxi_product_profiles_latest.json")
 PROTECTED_HISTORICAL_TIDS = {"tbl20oAX4i6bb1n6", "tblX84QR9mFjNbdl", "tblzDYyvU7IlASz3"}
 PROFILE_TABLE_NAME = "🧬 灵犀单品规格与核心词档案"
 

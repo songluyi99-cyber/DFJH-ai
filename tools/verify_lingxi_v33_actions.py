@@ -43,11 +43,14 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 from ss_traffic_trend import ensure_trend_cache, get_product_trend
 
 CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "feishu_lingxi.json")
-DATA_DIR = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive"
+DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
 SNAPSHOT_DIR = os.path.join(DATA_DIR, "feishu_v33_snapshots")
 LEDGER_PATH = os.path.join(DATA_DIR, "lingxi_v33_action_ledger.json")
 SILENCE_PATH = os.path.join(DATA_DIR, "lingxi_v33_silence_registry_latest.json")

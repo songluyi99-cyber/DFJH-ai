@@ -18,6 +18,12 @@
         "secret-key": "<YOUR_SELLERSPRITE_SECRET_KEY>"
       }
     },
+    "ss_mcp": {
+      "url": "https://mcp.sellersprite.com/v2/mcp",
+      "headers": {
+        "secret-key": "<YOUR_SELLERSPRITE_SECRET_KEY>"
+      }
+    },
     "yishu-zhongtai": {
       "url": "https://api-yajie.yishulink.com/mcp-server/mcp/",
       "headers": {

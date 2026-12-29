@@ -12,9 +12,11 @@ import json
 import os
 import urllib.request
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
 CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "feishu_lingxi.json")
-CARDS_JSON_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_full_cards_latest.json"
-CARDS_JSON_FALLBACK = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_full_cards_20261215.json"
+CARDS_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_full_cards_latest.json")
+CARDS_JSON_FALLBACK = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_full_cards_20261215.json")
 BASE_URL = "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e"
 ALLOWED_SHOPS = {"48-US", "28-US", "29-US", "21-EU-DE", "21-EU-UK", "21-EU-FR", "21-EU-ES", "21-EU-IT"}
 

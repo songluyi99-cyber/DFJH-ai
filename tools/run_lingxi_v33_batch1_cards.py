@@ -38,19 +38,23 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
 
-sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 from ss_traffic_trend import ensure_trend_cache, get_product_trend
 
 # ============================================================
 # 1. CONFIG & STRICT COMPANY ISOLATION
 # ============================================================
-MCP_CONFIG_PATH = r"C:\Users\Administrator\.gemini\config\mcp_config.json"
-CONTRACTS_PATH = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\sellfox_contracts_v33.json"
-BASELINE_CSV = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\全四店56款运营分析_v2.0_20261201-1208\01_灵犀四店经营总览与三道闸门.csv"
-BENCHMARK_CSV = r"G:\dingfeng-ai-zhongtai\data\benchmarks\退货率与经营约束基准表_v1.0\01_二级品类经营约束基准总表.csv"
-FEISHU_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\feishu_feedback_latest.json"
-ONLINE_PRODUCTS_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_online_products_latest.json"
-OUTPUT_JSON_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_latest.json"
+MCP_CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "mcp_config.json")
+CONTRACTS_PATH = os.path.join(LINGXI_DATA_DIR, "sellfox_contracts_v33.json")
+BASELINE_CSV = os.path.join(LINGXI_DATA_DIR, "全四店56款运营分析_v2.0_20261201-1208", "01_灵犀四店经营总览与三道闸门.csv")
+BENCHMARK_CSV = os.path.join(REPO_ROOT, "data", "benchmarks", "退货率与经营约束基准表_v1.0", "01_二级品类经营约束基准总表.csv")
+FEISHU_JSON = os.path.join(LINGXI_DATA_DIR, "feishu_feedback_latest.json")
+ONLINE_PRODUCTS_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_online_products_latest.json")
+OUTPUT_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json")
 
 LINGXI_SHOPS = {
     "56706": {"label": "48-US", "sf_name": "AMAZON-48-US", "region": "US", "currency": "USD"},
@@ -71,12 +75,12 @@ FX_TO_USD = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27}
 # Dynamic date anchor (override with env LINGXI_ANCHOR_DATE=YYYY-MM-DD; defaults to today)
 ANCHOR_DATE = os.environ.get("LINGXI_ANCHOR_DATE") or date.today().isoformat()
 ANCHOR_DT = date.fromisoformat(ANCHOR_DATE)
-OUTPUT_JSON = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json"
+OUTPUT_JSON = os.path.join(LINGXI_DATA_DIR, f"lingxi_v33_batch1_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json")
 
 # Mature windows excluding T-0 and T-1 attribution lag
 WIN_7D = ((ANCHOR_DT - timedelta(days=8)).isoformat(), (ANCHOR_DT - timedelta(days=2)).isoformat())
 WIN_7D_TAG = f"{WIN_7D[0].replace('-', '')}_{WIN_7D[1].replace('-', '')[4:]}"
-PLACEMENT_XLSX = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_sp_placements_{WIN_7D_TAG}.xlsx"
+PLACEMENT_XLSX = os.path.join(LINGXI_DATA_DIR, f"lingxi_sp_placements_{WIN_7D_TAG}.xlsx")
 WIN_PREV_7D = ((ANCHOR_DT - timedelta(days=15)).isoformat(), (ANCHOR_DT - timedelta(days=9)).isoformat())
 WIN_14D = ((ANCHOR_DT - timedelta(days=15)).isoformat(), (ANCHOR_DT - timedelta(days=2)).isoformat())
 WIN_30D = ((ANCHOR_DT - timedelta(days=31)).isoformat(), (ANCHOR_DT - timedelta(days=2)).isoformat())
@@ -96,7 +100,7 @@ FBA_FEE_JUMP_ABS = 0.25          # >= 0.25 local currency AND >= +8% (same-calib
 FBA_FEE_JUMP_PCT = 0.08          # >= +8%
 SIBLING_FEE_JUMP_ABS = 0.45      # >= 0.45 above parent median
 SIBLING_FEE_JUMP_PCT = 0.15      # >= +15% above parent median
-RAW_SNAPSHOT_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_raw_snapshot_20261215.json"
+RAW_SNAPSHOT_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_raw_snapshot_20261215.json")
 
 FIELD_MODULES = [
     "PRODUCT_INFO", "PROFIT_INFO", "SALE_INFO", "INVENTORY_INFO",

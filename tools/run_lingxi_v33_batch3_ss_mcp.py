@@ -20,7 +20,11 @@ from collections import defaultdict
 
 import argparse
 from datetime import date
-sys.path.insert(0, r"G:\dingfeng-ai-zhongtai\tools")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+LINGXI_DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 from ss_mcp_client import SellerSpriteMCPClient
 from ss_traffic_trend import ensure_trend_cache, get_product_trend
 from product_profile_sync import extract_spec_numbers
@@ -30,15 +34,15 @@ from product_profile_sync import extract_spec_numbers
 # ============================================================
 ANCHOR_DATE = os.environ.get("LINGXI_ANCHOR_DATE") or date.today().isoformat()
 ANCHOR_DT = date.fromisoformat(ANCHOR_DATE)
-BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_latest.json"
+BATCH1_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json")
 if not os.path.exists(BATCH1_JSON):
-    BATCH1_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_20261215.json"
-V31_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v31_audit_20261206_1212.json"
-PROFILE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_product_profiles_latest.json"
-BENCHMARK_CSV = r"G:\dingfeng-ai-zhongtai\data\benchmarks\退货率与经营约束基准表_v1.0\01_二级品类经营约束基准总表.csv"
-CACHE_JSON = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_ss_mcp_cache_20261215.json"
-OUTPUT_JSON = rf"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch3_ss_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json"
-OUTPUT_JSON_LATEST = r"G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch3_ss_cards_latest.json"
+    BATCH1_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_20261215.json")
+V31_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v31_audit_20261206_1212.json")
+PROFILE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_product_profiles_latest.json")
+BENCHMARK_CSV = os.path.join(REPO_ROOT, "data", "benchmarks", "退货率与经营约束基准表_v1.0", "01_二级品类经营约束基准总表.csv")
+CACHE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_ss_mcp_cache_20261215.json")
+OUTPUT_JSON = os.path.join(LINGXI_DATA_DIR, f"lingxi_v33_batch3_ss_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json")
+OUTPUT_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch3_ss_cards_latest.json")
 
 SHOP_TO_MP = {
     "48-US": "US", "28-US": "US", "29-US": "US",

@@ -2,7 +2,7 @@
 r"""
 Clean Streamable-HTTP MCP client for SellerSprite `ss_mcp` using Windows native `curl.exe`
 (Schannel strict TLS verification — NEVER disables certificate verification).
-Reads credentials strictly from C:\Users\Administrator\.gemini\config\mcp_config.json.
+Reads credentials strictly from ~/.gemini/config/mcp_config.json.
 """
 import json
 import os
@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import time
 
-MCP_CONFIG_PATH = r"C:\Users\Administrator\.gemini\config\mcp_config.json"
+MCP_CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".gemini", "config", "mcp_config.json")
 
 
 class SellerSpriteMCPClient:
