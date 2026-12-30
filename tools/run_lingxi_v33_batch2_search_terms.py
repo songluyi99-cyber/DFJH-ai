@@ -58,6 +58,7 @@ PROFILE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_product_profiles_latest.jso
 BASELINE_CSV = os.path.join(LINGXI_DATA_DIR, "全四店56款运营分析_v2.0_20261201-1208", "01_灵犀四店经营总览与三道闸门.csv")
 OUTPUT_JSON = os.path.join(LINGXI_DATA_DIR, f"lingxi_v33_batch2_search_cards_{ANCHOR_DT.strftime('%Y%m%d')}.json")
 OUTPUT_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch2_search_cards_latest.json")
+LIVE_EXACT_INDEX_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v35_live_exact_index_latest.json")
 SP_META_CACHE = os.path.join(LINGXI_DATA_DIR, f"lingxi_v35_b2_sp_meta_cache_{ANCHOR_DT.strftime('%Y%m%d')}.json")
 
 # Global stop/generic roots NEVER allowed for Negative Phrase (protects core traffic!)
@@ -344,17 +345,18 @@ def pull_sp_ads_all(shop_ids):
 
 
 def pull_campaign_keywords(sid, cid):
-    """Pull 100% of enabled keywords for ONE campaign using compact options.fields (ZERO RESULT_BUDGET_EXCEEDED!)."""
+    """v3.7: Pull 100% of enabled + paused + archived keywords for ONE campaign (omitting state returns all states in 1 pass!)
+    so we simultaneously: (a) dedup live Exact, (b) exclude previously paused/killed Exact from Opportunity recs, and
+    (c) ignore 14d historical bleed clicks from targeting keywords that were ALREADY paused!"""
     out = []
     nt = None
     opts = {"fields": ["campaignId", "groupId", "keywordText", "matchType", "state"]}
     for _ in range(50):
-        pr = {"shop_id": sid, "campaign_id": cid, "state": "enabled", "page_size": 200}
+        pr = {"shop_id": sid, "campaign_id": cid, "page_size": 200}
         if nt:
             pr["next_token"] = nt
         res = sf_exec("get_sp_keyword_list", pr, options=opts)
         if res.get("status") != "complete":
-            # Retry once with smaller page_size=100 if budget ever hit on giant campaign
             pr["page_size"] = 100
             res = sf_exec("get_sp_keyword_list", pr, options=opts)
             if res.get("status") != "complete":
@@ -369,6 +371,7 @@ def pull_campaign_keywords(sid, cid):
                 "groupId": str(x.get("groupId") or ""),
                 "keywordText": str(x.get("keywordText") or ""),
                 "matchType": str(x.get("matchType") or ""),
+                "state": str(x.get("state") or "enabled").lower(),
             })
         nt = data.get("next_token") or data.get("nextToken")
         if not nt or not rows:
@@ -546,6 +549,17 @@ def main():
                 m = re.search(r"\(([A-Z]{1,3}\d{3,4})\)", d.get("主子ASIN & 产品简称", ""))
                 if m:
                     code_to_parent[(sid, m.group(1).upper())].append(pa)
+
+    # v3.6.1: Populate live pre_ad_gp & product codes for ALL dynamically auto-enrolled parents from Batch-1 snapshots!
+    for (sid, pa), s in snap_by_key.items():
+        live_gp = fnum(s.get("pre_ad_gp"), 0.0)
+        if (sid, pa) not in gp_by_key or gp_by_key[(sid, pa)] <= 0:
+            if live_gp > 0:
+                gp_by_key[(sid, pa)] = live_gp
+        for txt_c in (s.get("short_name") or "", s.get("live_title") or ""):
+            m = re.search(r"\(([A-Z]{1,3}\d{3,4})\)", txt_c)
+            if m and pa not in code_to_parent[(sid, m.group(1).upper())]:
+                code_to_parent[(sid, m.group(1).upper())].append(pa)
 
     # Build child->parent map from live online catalog snapshot FIRST + v31 fallback
     child_to_parent = {}
@@ -809,9 +823,14 @@ def main():
             cand_bleed_camps.add((sid, cid))
 
     # 4. High-Speed Parallel Targeted Live Sellfox Metadata Pull:
-    #    - Targeted per-campaign keywords ONLY for enabled MANUAL non-PAT campaigns of cand_opp_parents
-    #      (eliminates 17-min shop-wide scans & page-80 truncation on giant shops like 29-US!)
-    #    - 8-thread parallel targeted ag_neg + cp_neg ONLY for genuinely enabled bleeding campaigns!
+    #    - Include ALL opportunity-gate-qualified parents so Batch 3 Track 1 & Track 3 get 100% live Exact dedup too!
+    for (sid_s, pa_s), sn_s in snap_by_key.items():
+        if sn_s.get("mission_stage") in ("清库存", "停推/清仓观察"):
+            continue
+        min_d_s = 14.0 if sn_s.get("mission_stage") == "新品冷启动" else 15.0
+        if (sn_s.get("dos") or 0) >= min_d_s and (sn_s.get("rating_curr") or 0) >= 4.2 and (sn_s.get("order_cvr_7d") or 0) >= 0.05 and (sn_s.get("profit_rate_7d") or 0) >= 0.10:
+            cand_opp_parents.add((sid_s, pa_s))
+
     cand_opp_manual_camps = set()
     for (sid, pa) in cand_opp_parents:
         for cid in parent_to_camps.get((sid, pa), set()):
@@ -822,16 +841,26 @@ def main():
             if str(info.get("targetingType") or "").lower() == "manual" and not any(w in nm_l for w in ("asin", "定投", "商品", "类目", "pat")):
                 cand_opp_manual_camps.add((sid, cid))
 
-    kws_by_camp = meta_cache.setdefault("kws_by_camp", {})
+    # Also include manual bleeding campaigns so we detect targeting keywords that were ALREADY paused!
+    cand_kw_manual_camps = set(cand_opp_manual_camps)
+    for (sid, cid) in cand_bleed_camps:
+        info = enabled_camps.get(f"{sid}|{cid}")
+        if not info:
+            continue
+        nm_l = (info.get("name") or "").lower()
+        if str(info.get("targetingType") or "").lower() == "manual" and not any(w in nm_l for w in ("asin", "定投", "商品", "类目", "pat")):
+            cand_kw_manual_camps.add((sid, cid))
+
+    kws_by_camp = meta_cache.setdefault("kws_all_by_camp", {})
     ag_neg_by_camp = meta_cache.setdefault("ag_neg_by_camp", {})
     cp_neg_by_camp = meta_cache.setdefault("cp_neg_by_camp", {})
 
-    need_kw_camps = [(sid, cid) for (sid, cid) in sorted(cand_opp_manual_camps) if f"{sid}|{cid}" not in kws_by_camp]
+    need_kw_camps = [(sid, cid) for (sid, cid) in sorted(cand_kw_manual_camps) if f"{sid}|{cid}" not in kws_by_camp]
     need_ag_neg = [(sid, cid) for (sid, cid) in sorted(cand_bleed_camps) if f"{sid}|{cid}" not in ag_neg_by_camp]
     need_cp_neg = [(sid, cid) for (sid, cid) in sorted(cand_bleed_camps) if f"{sid}|{cid}" not in cp_neg_by_camp]
 
     print(
-        f"[3/4] Fast parallel targeted Sellfox queries: opp_manual_camps={len(cand_opp_manual_camps)} (fetch {len(need_kw_camps)}) | "
+        f"[3/4] Fast parallel targeted Sellfox queries: kw_manual_camps={len(cand_kw_manual_camps)} (fetch {len(need_kw_camps)}) | "
         f"bleed_camps={len(cand_bleed_camps)} (fetch ag={len(need_ag_neg)}, cp={len(need_cp_neg)})...",
         flush=True
     )
@@ -883,22 +912,66 @@ def main():
 
         json.dump(meta_cache, open(SP_META_CACHE, "w", encoding="utf-8"), ensure_ascii=False)
 
-    # Index live Exact keywords from targeted manual campaigns (plus any cached shop-level fallback)
+    # v3.7 Index BOTH live enabled Exact AND historically paused/archived keywords (per parent & per campaign!)
     total_live_kws = 0
     us_live_kws = 0
-    for (sid, cid) in cand_opp_manual_camps:
+    paused_exact_by_parent = defaultdict(set)
+    enabled_targets_by_camp = defaultdict(set)
+    paused_only_targets_by_camp = defaultdict(set)
+    for (sid, cid) in cand_kw_manual_camps:
         rows_k = kws_by_camp.get(f"{sid}|{cid}") or []
         cname_k = (enabled_camps.get(f"{sid}|{cid}") or {}).get("name", "")
         pa = resolve_parent(sid, cid, cname_k, "")
+        c_en, c_pa = set(), set()
         for x in rows_k:
             mt = str(x.get("matchType") or "").lower()
+            st_k = str(x.get("state") or "enabled").lower()
             kw = norm_kw(x.get("keywordText"))
-            if kw and "exact" in mt:
-                total_live_kws += 1
-                if LINGXI_SHOPS[sid]["currency"] == "USD":
-                    us_live_kws += 1
-                if pa:
-                    exact_kw_by_parent[(sid, pa)].add(kw)
+            if not kw:
+                continue
+            if st_k == "enabled":
+                c_en.add(kw)
+                if "exact" in mt:
+                    total_live_kws += 1
+                    if LINGXI_SHOPS[sid]["currency"] == "USD":
+                        us_live_kws += 1
+                    if pa:
+                        exact_kw_by_parent[(sid, pa)].add(kw)
+            else:
+                c_pa.add(kw)
+                if pa and "exact" in mt:
+                    paused_exact_by_parent[(sid, pa)].add(kw)
+        enabled_targets_by_camp[(sid, cid)] = c_en
+        paused_only_targets_by_camp[(sid, cid)] = c_pa - c_en
+
+    # Keep only genuinely paused exact keywords (remove if currently re-enabled in another exact campaign!)
+    for k_sp in list(paused_exact_by_parent.keys()):
+        paused_exact_by_parent[k_sp] -= exact_kw_by_parent.get(k_sp, set())
+
+    # v3.7 Pre-scan 14d cross-campaign profitable converting terms so a term converting well in one campaign
+    # is NEVER flagged for blind 0-order negation due to a paused legacy target elsewhere!
+    term_14d_parent_agg = defaultdict(lambda: {"orders": 0, "cost": 0.0})
+    for r in st_rows:
+        sid_p = SFNAME_TO_SID.get(col(r, "店铺").strip().upper())
+        if not sid_p or sid_p not in ALLOWED_SHOP_IDS:
+            continue
+        tm_p = norm_kw(col(r, "用户搜索词"))
+        od_p = int(fnum(col(r, "广告订单量")))
+        co_p = fnum(col(r, "广告花费"))
+        if not tm_p or (od_p == 0 and co_p == 0):
+            continue
+        cid_p = col(r, "广告活动ID").strip()
+        pa_p = resolve_parent(sid_p, cid_p, col(r, "广告活动").strip(), col(r, "广告组合名称").strip())
+        if pa_p and (sid_p, pa_p) in snap_by_key:
+            ag_p = term_14d_parent_agg[(sid_p, pa_p, tm_p)]
+            ag_p["orders"] += od_p
+            ag_p["cost"] += co_p
+    converting_14d_terms = defaultdict(set)
+    for (sid_p, pa_p, tm_p), ag_p in term_14d_parent_agg.items():
+        if ag_p["orders"] >= 1:
+            gp_p = gp_by_key.get((sid_p, pa_p), 5.5) or 5.5
+            if (ag_p["cost"] / ag_p["orders"]) <= gp_p * 1.15:
+                converting_14d_terms[(sid_p, pa_p)].add(tm_p)
 
     neg_exact_by_camp = defaultdict(set)
     neg_phrase_by_camp = defaultdict(set)
@@ -948,10 +1021,14 @@ def main():
             return True
         return False
 
-    # 5. Full Evaluation Pass over 14d Search Terms with ALL v3.5 Guards Active!
-    print("[4/4] Evaluating Negation + Phrase-Root + Opportunity Harvest rules with v3.5 guards...", flush=True)
+    # 5. Full Evaluation Pass over 14d Search Terms with ALL v3.5/v3.6 Guards Active!
+    print("[4/4] Evaluating Negation + Phrase-Root + Track 2 Harvest + Track 4 Starved-Winner rules...", flush=True)
     bleed_by_parent_camp = defaultdict(list)
     opp_by_parent = defaultdict(list)
+    camp_spend_14d = defaultdict(float)
+    camp_term_spend_14d = defaultdict(lambda: defaultdict(float))
+    exact_perf = defaultdict(lambda: {"impr": 0, "clicks": 0, "orders": 0, "same_orders": 0, "cost": 0.0, "sales": 0.0})
+    ad_impr_by_parent_term = defaultdict(lambda: defaultdict(int))
     root_stats = defaultdict(lambda: {
         "clicks": 0, "orders": 0, "same_orders": 0, "cost": 0.0, "sales": 0.0, "terms": {}
     })
@@ -973,6 +1050,7 @@ def main():
         pf = col(r, "广告组合名称").strip()
         mtype = col(r, "匹配类型").strip()
         ttype = col(r, "定位类型").strip()
+        tgt = norm_kw(col(r, "投放"))
 
         cost = fnum(col(r, "广告花费"))
         clicks = int(fnum(col(r, "广告点击量")))
@@ -980,7 +1058,7 @@ def main():
         orders = int(fnum(col(r, "广告订单量")))
         same_orders = int(fnum(col(r, "本广告产品订单量")))
         sales = fnum(col(r, "广告销售额"))
-        if clicks == 0 and cost == 0:
+        if clicks == 0 and cost == 0 and impr == 0:
             continue
 
         pa = resolve_parent(sid, cid, cname, pf)
@@ -989,6 +1067,13 @@ def main():
                 unmatched_high_spend += 1
             continue
         if f"{sid}|{cid}" not in enabled_camps:
+            continue
+        if impr > 0 and not is_asin_term(term):
+            ad_impr_by_parent_term[(sid, pa)][term] += impr
+        if cost > 0:
+            camp_spend_14d[(sid, cid)] += cost
+            camp_term_spend_14d[(sid, cid)][tgt or term] += cost
+        if clicks == 0 and cost == 0:
             continue
         matched_rows += 1
         gp = gp_by_key.get((sid, pa), 5.5)
@@ -1001,6 +1086,15 @@ def main():
         cpa = round(cost / orders, 2) if orders > 0 else cost
         acos = round(cost / sales, 4) if sales > 0 else (9.99 if cost > 0 else 0.0)
         is_exact_row = any(k in mtype.lower() for k in ("精确", "精准", "exact"))
+
+        if is_exact_row and tgt and not is_asin_term(tgt):
+            ep = exact_perf[(sid, pa, cid, cname, tgt)]
+            ep["impr"] += impr
+            ep["clicks"] += clicks
+            ep["orders"] += orders
+            ep["same_orders"] += same_orders
+            ep["cost"] += cost
+            ep["sales"] += sales
 
         if not is_asin_term(term):
             camp_tot_stats[(sid, cid)]["clicks"] += clicks
@@ -1025,6 +1119,10 @@ def main():
         if orders == 0:
             if is_exact_row:
                 continue
+            # v3.7 Guard 0: Skip historical 14d bleed rows whose targeting keyword (`投放`) is ALREADY PAUSED!
+            if tgt and tgt in paused_only_targets_by_camp.get((sid, cid), set()):
+                stats_skip["paused_target_excluded"] += 1
+                continue
             if role == "SP低价捡漏自动":
                 hit_neg = (clicks >= 25) or (cost >= max(10.0, gp * 2.0) and clicks >= 12)
             else:
@@ -1035,9 +1133,9 @@ def main():
             if is_already_negated(sid, cid, agid, term):
                 stats_skip["already_negated"] += 1
                 continue
-            # v3.5 Guard 2: 30-day Converting-Term Protection!
-            if term in protected_30d_terms.get((sid, pa), set()):
-                stats_skip["protected_30d_converter"] += 1
+            # v3.5/v3.7 Guard 2: 30-day & 14-day Cross-Campaign Converting-Term Protection!
+            if term in protected_30d_terms.get((sid, pa), set()) or term in converting_14d_terms.get((sid, pa), set()):
+                stats_skip["protected_converting_term"] += 1
                 continue
             # v3.5 Guard 3: Product Profile Protected Core Keywords!
             if term in set(prof.get("protected_no_neg_kws") or []):
@@ -1058,6 +1156,10 @@ def main():
             # v3.5 Guard 4: Full Live US+EU Exact Keyword Dedup!
             if term in exact_kw_by_parent.get((sid, pa), set()):
                 stats_skip["already_exact_live"] += 1
+                continue
+            # v3.7 Guard 4b: Exclude keywords previously tested as Exact and PAUSED/KILLED by operator!
+            if term in paused_exact_by_parent.get((sid, pa), set()):
+                stats_skip["previously_paused_exact"] += 1
                 continue
             # v3.5 Guard 5: Product Profile Excluded Attribute Filter (e.g., blocks 'rose gold' on silver/gold-only B0DBR3248W!)
             if matches_any_phrase(term, prof.get("excluded_attrs") or []):
@@ -1187,6 +1289,95 @@ def main():
             "raw_terms": top_w,
         })
 
+    # ---- RULE B2-4 (v3.6 TRACK 4): STARVED HIGH-CVR EXACT WINNERS (BUDGET CANNIBALIZATION / LOW BID) ----
+    starved_by_parent = defaultdict(list)
+    for (sid, pa, cid, cname, tgt), ep in exact_perf.items():
+        snap = snap_by_key.get((sid, pa))
+        if not snap or snap.get("mission_stage") in ("清库存", "停推/清仓观察"):
+            continue
+        min_dos = 14.0 if snap.get("mission_stage") == "新品冷启动" else 15.0
+        rat_v, cvr_v, pr_v = snap.get("rating_curr"), snap.get("order_cvr_7d"), snap.get("profit_rate_7d")
+        if snap.get("dos", 0) < min_dos or (rat_v is not None and 0 < rat_v < 4.2) or (cvr_v is not None and 0 < cvr_v < 0.05) or (pr_v is not None and pr_v < 0.10):
+            continue
+        if ep["orders"] < 2 or ep["same_orders"] < 2 or ep["clicks"] < 3 or ep["impr"] >= 450:
+            continue
+        prof = profiles_by_key.get((sid, pa)) or {}
+        if matches_any_phrase(tgt, prof.get("excluded_attrs") or []):
+            continue
+        gp = gp_by_key.get((sid, pa), 5.5)
+        if gp <= 0:
+            gp = 5.5
+        cvr_e = ep["orders"] / ep["clicks"]
+        cpa_e = ep["cost"] / ep["orders"]
+        cpc_e = ep["cost"] / ep["clicks"]
+        if cvr_e < 0.12 or cpa_e > gp * 0.75:
+            continue
+
+        tot_c = camp_spend_14d.get((sid, cid), 0.0)
+        t_spends = camp_term_spend_14d.get((sid, cid), {})
+        top_t, top_cost = max(t_spends.items(), key=lambda kv: kv[1]) if t_spends else ("", 0.0)
+        top_share = (top_cost / tot_c) if tot_c > 0 else 0.0
+
+        if top_t and top_t != tgt and top_share >= 0.50 and tot_c >= 25.0:
+            starved_by_parent[(sid, pa)].append({
+                "mode": "4A_CANNIBALIZED", "term": tgt, "cid": cid, "cname": cname,
+                "impr": ep["impr"], "clicks": ep["clicks"], "orders": ep["orders"],
+                "sales": round(ep["sales"], 2), "cvr": round(cvr_e, 4),
+                "cpa": round(cpa_e, 2), "cpc": round(cpc_e, 2), "suggest_bid": round(cpc_e * 1.15, 2),
+                "hog_term": top_t, "hog_share": round(top_share, 3), "camp_spend": round(tot_c, 2),
+            })
+        elif ep["impr"] < 350 and cpa_e <= gp * 0.65:
+            starved_by_parent[(sid, pa)].append({
+                "mode": "4B_LOW_BID", "term": tgt, "cid": cid, "cname": cname,
+                "impr": ep["impr"], "clicks": ep["clicks"], "orders": ep["orders"],
+                "sales": round(ep["sales"], 2), "cvr": round(cvr_e, 4),
+                "cpa": round(cpa_e, 2), "cpc": round(cpc_e, 2), "suggest_bid": round(cpc_e * 1.18, 2),
+                "hog_term": "", "hog_share": 0.0, "camp_spend": round(tot_c, 2),
+            })
+
+    for (sid, pa), slist in starved_by_parent.items():
+        snap = snap_by_key[(sid, pa)]
+        sh = LINGXI_SHOPS[sid]["label"]
+        cur = LINGXI_SHOPS[sid]["currency"]
+        sym, fx = cur_sym(cur), FX_TO_USD[cur]
+        gp = gp_by_key.get((sid, pa), 5.5)
+        slist.sort(key=lambda x: (0 if x["mode"] == "4A_CANNIBALIZED" else 1, -x["orders"], x["impr"]))
+        top_s = slist[:3]
+        lead = top_s[0]
+        is_4a = (lead["mode"] == "4A_CANNIBALIZED")
+        if is_4a:
+            desc = "；".join(
+                f"「{x['term']}」(14d仅曝光{x['impr']}次/{x['clicks']}点/{x['orders']}单/CVR {x['cvr']*100:.0f}%/CPA {sym}{x['cpa']:.2f}，同活动大词「{x['hog_term']}」占{x['hog_share']*100:.0f}%预算)"
+                if x["mode"] == "4A_CANNIBALIZED" else
+                f"「{x['term']}」(14d仅曝光{x['impr']}次/{x['orders']}单/CVR {x['cvr']*100:.0f}%/CPA {sym}{x['cpa']:.2f})"
+                for x in top_s
+            )
+            ev_s = f"【轨④·大词侵占预算】已投精准活动存在{len(slist)}个高转化却曝光严重不足的好词（CVR≥12%且CPA≤0.75×毛利{sym}{gp:.1f}，但14d曝光<450次）：{desc}"
+            act_s = f"将「{lead['term']}」等 {len(top_s)} 个被大词吸干预算的高转化词从「{lead['cname'][:24]}」拆出，新建独立【小词/单关键词SP精准】活动（建议初始Bid {sym}{lead['suggest_bid']:.2f}），释放首页曝光"
+            kpi_s = f"14日内「{lead['term']}」曝光量提升≥3倍、周单量放大且CPA保持≤{sym}{gp*0.75:.2f}"
+        else:
+            desc = "；".join(
+                f"「{x['term']}」(14d仅曝光{x['impr']}次/{x['clicks']}点/{x['orders']}单/CVR {x['cvr']*100:.0f}%/CPA {sym}{x['cpa']:.2f}/CPC {sym}{x['cpc']:.2f}, 建议提Bid至{sym}{x['suggest_bid']:.2f})"
+                for x in top_s
+            )
+            ev_s = f"【轨④·出价偏低曝光不足】已投精准词中发现{len(slist)}个超高性价比好词（CVR≥12%、CPA≤0.65×毛利{sym}{gp:.1f}，但14d曝光仅{lead['impr']}次）：{desc}"
+            act_s = f"在精准活动「{lead['cname'][:24]}」内对「{lead['term']}」等 {len(top_s)} 个低曝光好词小步提Bid +15%–20%（至约{sym}{lead['suggest_bid']:.2f}）或补+15% TOS溢价抢首页流量（单变量观察7天）"
+            kpi_s = f"7–14日内「{lead['term']}」曝光翻倍、订单增量且CPA维持≤{sym}{gp*0.75:.2f}"
+        prio_s = "🟡 P1" if (lead["orders"] >= 4 or is_4a) else "🟢 P2"
+        tot_sales_s = sum(x["sales"] for x in top_s)
+        cards.append({
+            "shop_label": sh, "parent_asin": pa, "product_name": snap["short_name"],
+            "owner": snap["owner"], "priority": prio_s, "prio_rank": 2 if prio_s == "🟡 P1" else 3,
+            "card_type": "机会词加投·低曝光高转化放量", "source_batch": "v3.6-B2(轨4)",
+            "mission_stage": snap["mission_stage"], "gate_summary": snap["gate_summary"],
+            "est_impact_usd": max(35.0, (tot_sales_s / 2.0) * 0.40 * fx),
+            "trigger_evidence": ev_s,
+            "target_object": f"SP精准活动「{lead['cname'][:28]}」(ID:{lead['cid']})｜词「{lead['term']}」等{len(top_s)}词",
+            "single_action": act_s,
+            "verify_kpi": kpi_s,
+            "raw_terms": top_s,
+        })
+
     # ---- RULE B2-3: PHRASE-NEGATION WORD-ROOT CARDS ----
     phrase_by_parent_camp = defaultdict(list)
     for (sid, pa, cid, cname, role, rt), rs in root_stats.items():
@@ -1260,11 +1451,34 @@ def main():
     cards.sort(key=lambda c: (c["prio_rank"], -c["est_impact_usd"]))
     neg_exact_cnt = sum(1 for c in cards if c["card_type"] == "广告否词·高耗0单否词")
     neg_phrase_cnt = sum(1 for c in cards if c["card_type"] == "广告否词·词根词组否定")
-    opp_cnt = sum(1 for c in cards if c["card_type"].startswith("机会词加投"))
+    opp_t2_cnt = sum(1 for c in cards if c["card_type"] == "机会词加投·高转化词收割")
+    opp_t4_cnt = sum(1 for c in cards if c["card_type"] == "机会词加投·低曝光高转化放量")
+    opp_cnt = opp_t2_cnt + opp_t4_cnt
+
+    # Export lightweight live-Exact + paused-Exact + 14d-ad-impressions index for Batch 3 (Track 1 & Track 3 zero-duplicate dedup!)
+    exact_idx_export = {
+        "anchor_date": ANCHOR_DATE,
+        "exact_kws_by_parent": {
+            f"{LINGXI_SHOPS[sid]['label']}|{pa}": sorted(kws)
+            for (sid, pa), kws in exact_kw_by_parent.items()
+            if sid in LINGXI_SHOPS
+        },
+        "paused_exact_kws_by_parent": {
+            f"{LINGXI_SHOPS[sid]['label']}|{pa}": sorted(kws)
+            for (sid, pa), kws in paused_exact_by_parent.items()
+            if sid in LINGXI_SHOPS and kws
+        },
+        "ad_impr_by_parent": {
+            f"{LINGXI_SHOPS[sid]['label']}|{pa}": dict(tmap)
+            for (sid, pa), tmap in ad_impr_by_parent_term.items()
+            if sid in LINGXI_SHOPS
+        },
+    }
+    json.dump(exact_idx_export, open(LIVE_EXACT_INDEX_LATEST, "w", encoding="utf-8"), ensure_ascii=False)
 
     out = {
         "meta": {
-            "version": "v3.5-Batch2 (TargetedLiveDedup+30dProtection+ProfileFilter)",
+            "version": "v3.6-Batch2 (Track2Harvest+Track4StarvedExact+TargetedLiveDedup)",
             "search_term_window": f"{ST_START} ~ {ST_END} (14d mature)",
             "protection_window_30d": f"{ST30_START} ~ {ST_END} (30d mature)",
             "total_search_term_rows": len(st_rows),
@@ -1279,6 +1493,8 @@ def main():
             "skipped_by_guards": dict(stats_skip),
             "negation_exact_cards": neg_exact_cnt,
             "negation_phrase_root_cards": neg_phrase_cnt,
+            "opportunity_track2_cards": opp_t2_cnt,
+            "opportunity_track4_starved_cards": opp_t4_cnt,
             "opportunity_cards": opp_cnt,
             "total_batch2_cards": len(cards),
             "elapsed_sec": round(time.time() - t0, 1),
@@ -1287,7 +1503,7 @@ def main():
     }
     json.dump(out, open(OUTPUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(out, open(OUTPUT_JSON_LATEST, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"\n=== BATCH-2 DONE in {out['meta']['elapsed_sec']}s: {len(cards)} cards (精准否词={neg_exact_cnt}, 词根词组否定={neg_phrase_cnt}, 机会词={opp_cnt}) ===", flush=True)
+    print(f"\n=== BATCH-2 DONE in {out['meta']['elapsed_sec']}s: {len(cards)} cards (精准否词={neg_exact_cnt}, 词根词组否定={neg_phrase_cnt}, 轨2机会词={opp_t2_cnt}, 轨4低曝光放量={opp_t4_cnt}) ===", flush=True)
     for c in cards[:8]:
         print(f"  [{c['card_type']}|{c['priority']}|{c['owner']}] {c['shop_label']}｜{c['product_name']} -> {c['trigger_evidence'][:120]}", flush=True)
 

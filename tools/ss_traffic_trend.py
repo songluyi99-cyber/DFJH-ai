@@ -81,7 +81,7 @@ def map_product_to_trend_cat(text):
         return "hoop_earrings"
     if any(k in t for k in ("莫桑", "moissanite", "耳钉", "stud", "earring", "e0001", "e0003", "e0005", "e0019", "e0027")):
         return "moissanite_earrings"
-    return "moissanite_earrings"
+    return None
 
 
 def detect_calendar_event(anchor_dt):
@@ -238,9 +238,28 @@ def get_product_trend(product_text, anchor_date=None, cache=None):
         cache = json.load(open(CACHE_PATH, encoding="utf-8")) if os.path.exists(CACHE_PATH) else {"categories": {}}
 
     cid = map_product_to_trend_cat(product_text)
+    ev_code, ev_label = detect_calendar_event(anchor_dt)
+    if cid is None:
+        # v3.7: Never mis-tag unrelated non-jewelry products (e.g. Baby Shower Games) as `moissanite earrings`!
+        return {
+            "category_id": "unmatched",
+            "keyword": "",
+            "cn_label": "未匹配细分品类",
+            "regime": "STEADY",
+            "is_downturn": False,
+            "is_strong_seasonal": False,
+            "expected_delta_pct": 0.0,
+            "event_label": ev_label,
+            "badge": f"➡️ 通用日历({ev_label})" if ev_label else "➡️ 未匹配细分品类趋势",
+            "stats": {
+                "seasonal_amplitude": 1.0, "is_strong_seasonal": False, "curr_month_idx": 1.0,
+                "next_month_trans_pct": 0.0, "prev_month_trans_pct": 0.0,
+                "yoy_growth_pct": None, "google_recent_delta_pct": None,
+                "latest_amz_month": "", "latest_amz_vol": 0,
+            },
+        }
     rec = (cache.get("categories") or {}).get(cid) or {}
     stats = _analyze_series(rec.get("amz_series"), rec.get("google_series"), anchor_dt)
-    ev_code, ev_label = detect_calendar_event(anchor_dt)
 
     # Determine unified traffic regime
     cur_idx = stats["curr_month_idx"]

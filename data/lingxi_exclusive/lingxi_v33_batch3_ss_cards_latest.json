@@ -1,24 +1,32 @@
 {
   "meta": {
-    "version": "v3.5-Batch3 (ProfileFilter+SizeParity+HonestTop15)",
-    "ss_mcp_quota_start": null,
-    "ss_mcp_quota_end": null,
-    "ss_mcp_charged": 0,
+    "version": "v3.6-Batch3 (4TrackOppT1T3+RankRootCauseAttribution+ProfileFilter+SizeParity)",
+    "ss_mcp_quota_start": 469,
+    "ss_mcp_quota_end": 434,
+    "ss_mcp_charged": 57,
+    "rank_attr_charged": 17,
+    "comp_opp_charged": 5,
+    "rank_attr_keywords_analyzed": 20,
+    "comp_opp_asins_analyzed": 21,
     "ss_cache_date": "2026-12-28",
-    "active_targets_scanned": 49,
+    "active_targets_scanned": 88,
     "v35_filter_stats": {
-      "rank_exited_top15_filtered": 18,
-      "comp_rejected_unverified_carat": 6,
-      "comp_rejected_carat_mismatch": 7,
-      "rank_excl_by_profile": 5,
+      "rank_exited_top15_filtered": 25,
+      "rank_excl_no_topic_overlap": 41,
+      "comp_rejected_unverified_carat": 9,
+      "comp_rejected_carat_mismatch": 12,
+      "rank_excl_by_profile": 3,
       "comp_rejected_length_mismatch": 1,
-      "comp_rejected_mm_mismatch": 6
+      "comp_rejected_mm_mismatch": 14,
+      "rank_top20_stable_sales_filtered": 14
     },
-    "rank_drop_cards": 19,
-    "price_cut_coupon_cards": 10,
+    "rank_drop_cards": 20,
+    "opp_track1_comp_gap_cards": 5,
+    "opp_track3_own_organic_cards": 10,
+    "price_cut_coupon_cards": 11,
     "price_hike_cards": 1,
-    "total_batch3_cards": 30,
-    "elapsed_sec": 0.1
+    "total_batch3_cards": 47,
+    "elapsed_sec": 150.8
   },
   "cards": [
     {
@@ -29,45 +37,15 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "爆款主推",
-      "gate_summary": "利润🟡(净利16.3%/线10%,CPA $4.4/毛利$4.6)｜库存🟢(可售36d/现货含转运42d[转运1196],在途4982)｜口碑🟡(4.2★,30d退4.6%/红线6.7%)",
-      "est_impact_usd": 2907.2520000000004,
-      "trigger_evidence": "主推 B0FC2FP4TN 共6个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「flat back earrings」(月搜137,980, 自然位 #46→#50(-4位))；「nose piercings」(月搜90,811, 自然位 #43→#52(-9位))；「gold nose ring」(月搜60,874, 自然位 #44→#53(-9位))；「flatback earrings」(月搜48,497, 自然位 #33→#54(-21位))",
-      "target_object": "主推 B0FC2FP4TN｜核心词「flat back earrings」等4词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「flat back earrings」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「flat back earrings」自然排名回升至 ≤ #49（保住首页）",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟡(净利16.5%/线10%,CPA $4.4/毛利$4.6)｜库存🟢(可售36d/现货含转运42d[转运1016],在途9428)｜口碑🟡(4.2★,30d退4.7%/红线6.7%)",
+      "est_impact_usd": 2834.114,
+      "trigger_evidence": "【衰退主因】核心竞品低价/降价压制 + 大词流量/季节性回落｜【下滑词】「flatback earrings」(月搜48,497, 近30d月均自然位 #33→#54(-21位))；「titanium earrings」(月搜82,299, 近30d月均自然位 #16→#26(-10位))｜【大词流量】「flatback earrings」月搜48,497/环比+20%/同比+253%/Exact CPC $0.69/词购买率1.9%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方$12.99/件 vs Top3中位$9.99/件(比竞品高30%)；头部标杆 B0FR22ZJNX($8.99/月销5920)、B0FR1FT75F($9.99/月销5760)｜【强力新品监测】近6–9个月无强力新品搅局｜【自身诊断】库存/评分/转化无明显硬伤",
+      "target_object": "主推 B0FC2FP4TN｜核心词「flatback earrings」等2词",
+      "single_action": "【竞品低价压制】我方单件价高于该词Top竞品中位($9.99)→核对净利底线(≥10%)评估加5%–10%优惠券或强化主图差异化卖点，先稳住点击转化率再考虑精准词卡位",
+      "verify_kpi": "14日内「flatback earrings」自然排名止跌回升（目标 ≤ #36）且不盲烧高CPA",
       "raw_drops": [
-        {
-          "keyword": "flat back earrings",
-          "vol": 137980,
-          "prev_rank": 46,
-          "curr_rank": 50,
-          "delta": 4,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": 81
-        },
-        {
-          "keyword": "nose piercings",
-          "vol": 90811,
-          "prev_rank": 43,
-          "curr_rank": 52,
-          "delta": 9,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": null
-        },
-        {
-          "keyword": "gold nose ring",
-          "vol": 60874,
-          "prev_rank": 44,
-          "curr_rank": 53,
-          "delta": 9,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": null
-        },
         {
           "keyword": "flatback earrings",
           "vol": 48497,
@@ -77,57 +55,29 @@
           "out_of_p1": true,
           "exited_top15": false,
           "ad_rank": 13
-        }
-      ]
-    },
-    {
-      "shop_label": "28-US",
-      "parent_asin": "B0F1YC356J",
-      "product_name": "十字架项链主力(N001)",
-      "owner": "孙子琴",
-      "priority": "🔴 P0",
-      "prio_rank": 1,
-      "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "衰退老品",
-      "gate_summary": "利润🔴(净利8.0%/线10%,CPA $12.1/毛利$5.9)｜库存🟢(可售28d/现货含转运38d[转运557],在途6228)｜口碑🔴(4.5★,30d退4.6%/红线10.8%)",
-      "est_impact_usd": 1948.92,
-      "trigger_evidence": "主推 B0DYYPB8RN 共3个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「necklace for men」(月搜64,367, 自然位 #34→#90(-56位))；「mens cross necklaces」(月搜41,657, 自然位 #15→#22(-7位))；「mens cross necklace」(月搜23,811, 自然位 #15→#21(-6位))",
-      "target_object": "主推 B0DYYPB8RN｜核心词「necklace for men」等3词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「necklace for men」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「necklace for men」自然排名回升至 ≤ #37（保住首页）",
-      "raw_drops": [
-        {
-          "keyword": "necklace for men",
-          "vol": 64367,
-          "prev_rank": 34,
-          "curr_rank": 90,
-          "delta": 56,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": null
         },
         {
-          "keyword": "mens cross necklaces",
-          "vol": 41657,
-          "prev_rank": 15,
-          "curr_rank": 22,
-          "delta": 7,
+          "keyword": "titanium earrings",
+          "vol": 82299,
+          "prev_rank": 16,
+          "curr_rank": 26,
+          "delta": 10,
           "out_of_p1": false,
           "exited_top15": false,
-          "ad_rank": 7
-        },
-        {
-          "keyword": "mens cross necklace",
-          "vol": 23811,
-          "prev_rank": 15,
-          "curr_rank": 21,
-          "delta": 6,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": 1
+          "ad_rank": 78
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "flatback earrings",
+        "verdict": "核心竞品低价/降价压制 + 大词流量/季节性回落",
+        "kw_mom_pct": 0.198,
+        "kw_yoy_pct": 2.529,
+        "comp_unit_med": 9.99,
+        "our_unit_price": 12.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 0,
+        "strong_new_top": []
+      }
     },
     {
       "shop_label": "48-US",
@@ -137,25 +87,15 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "爆款主推",
-      "gate_summary": "利润🟢(净利12.6%/线10%,CPA $6.7/毛利$10.8)｜库存🟢(可售32d/现货含转运36d[转运212],在途152)｜口碑🟢(4.4★,30d退3.7%/红线6.3%)",
-      "est_impact_usd": 1919.5580000000002,
-      "trigger_evidence": "主推 B0FC2C8GNS 共5个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「belly rings」(月搜39,288, 自然位 #16→#23(-7位))；「belly piercing」(月搜32,604, 自然位 #5→#21(-16位))；「belly ring」(月搜30,127, 自然位 #8→#16(-8位))；「belly button rings」(月搜20,593, 自然位 #14→#20(-6位))",
-      "target_object": "主推 B0FC2C8GNS｜核心词「belly rings」等4词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「belly rings」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「belly rings」自然排名回升至 ≤ #19（保住首页）",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利11.6%/线10%,CPA $7.1/毛利$10.8)｜库存🟢(可售32d/现货含转运35d[转运185],在途1848)｜口碑🟢(4.4★,30d退3.5%/红线6.3%)",
+      "est_impact_usd": 1863.7540000000001,
+      "trigger_evidence": "【衰退主因】内因滑坡(转化偏弱(CVR 9.4%<类目P50 13.0%)) + 核心竞品低价/降价压制｜【下滑词】「belly piercing」(月搜32,604, 近30d月均自然位 #5→#21(-16位))；「belly rings for women」(月搜14,802, 近30d月均自然位 #10→#24(-14位))｜【大词流量】「belly piercing」月搜32,604/环比-7%/同比+31%/Exact CPC $0.50/词购买率2.5%｜📉 卖家精灵趋势[belly button rings]：🎄 圣诞节后流量回落期(历史换月搜量-1%)｜强季节品(1.7×)｜【核心竞品定价】我方$24.99/件 vs Top8中位$9.49/件(比竞品高163%)；头部标杆 B0CP9BLW3C($9.99/月销11841)、B0F6CFKDP6($8.99/月销9316)｜【强力新品监测】近6–9个月无强力新品搅局｜【自身诊断】转化偏弱(CVR 9.4%<类目P50 13.0%)",
+      "target_object": "主推 B0FC2C8GNS｜核心词「belly piercing」等2词",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(转化偏弱(CVR 9.4%<类目P50 13.0%))→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「belly piercing」加码精准卡位",
+      "verify_kpi": "14日内「belly piercing」自然排名止跌回升（目标 ≤ #8）且不盲烧高CPA",
       "raw_drops": [
-        {
-          "keyword": "belly rings",
-          "vol": 39288,
-          "prev_rank": 16,
-          "curr_rank": 23,
-          "delta": 7,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": 57
-        },
         {
           "keyword": "belly piercing",
           "vol": 32604,
@@ -167,75 +107,67 @@
           "ad_rank": 125
         },
         {
-          "keyword": "belly ring",
-          "vol": 30127,
-          "prev_rank": 8,
-          "curr_rank": 16,
-          "delta": 8,
+          "keyword": "belly rings for women",
+          "vol": 14802,
+          "prev_rank": 10,
+          "curr_rank": 24,
+          "delta": 14,
           "out_of_p1": false,
           "exited_top15": false,
-          "ad_rank": 59
-        },
-        {
-          "keyword": "belly button rings",
-          "vol": 20593,
-          "prev_rank": 14,
-          "curr_rank": 20,
-          "delta": 6,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": 7
+          "ad_rank": 178
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "belly piercing",
+        "verdict": "内因滑坡(转化偏弱(CVR 9.4%<类目P50 13.0%)) + 核心竞品低价/降价压制",
+        "kw_mom_pct": -0.069,
+        "kw_yoy_pct": 0.306,
+        "comp_unit_med": 9.49,
+        "our_unit_price": 24.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 0,
+        "strong_new_top": []
+      }
     },
     {
-      "shop_label": "48-US",
-      "parent_asin": "B0H11RGSLX",
-      "product_name": "莫桑石经典耳钉",
-      "owner": "林倩芬",
+      "shop_label": "28-US",
+      "parent_asin": "B0F1YC356J",
+      "product_name": "十字架项链主力(N001)",
+      "owner": "孙子琴",
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟡(净利9.4%/线10%,CPA $9.6/毛利$10.7)｜库存🟢(可售54d/现货含转运67d[转运634],在途2066)｜口碑🔴(4.6★,30d退11.9%/红线6.7%)",
-      "est_impact_usd": 1773.5140000000001,
-      "trigger_evidence": "主推 B0H11QWGLZ 共3个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「hailey bieber earrings」(月搜16,939, 自然位 #38→#51(-13位))；「earring」(月搜39,749, 自然位 #10→退出Top15流量词(请核对日级排名))；「women earrings」(月搜16,092, 自然位 #17→退出Top15流量词(请核对日级排名))",
-      "target_object": "主推 B0H11QWGLZ｜核心词「hailey bieber earrings」等3词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「hailey bieber earrings」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「hailey bieber earrings」自然排名回升至 ≤ #41（保住首页）",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🔴(净利1.4%/线10%,CPA $12.7/毛利$5.9)｜库存🟢(可售33d/现货含转运46d[转运654],在途5764)｜口碑🔴(4.5★,30d退4.6%/红线10.8%)",
+      "est_impact_usd": 1654.4580000000003,
+      "trigger_evidence": "【衰退主因】内因滑坡(转化偏弱(CVR 5.7%<类目P50 8.4%)) + 核心竞品低价/降价压制｜【下滑词】「necklace for men」(月搜64,367, 近30d月均自然位 #34→#90(-56位))｜【大词流量】「necklace for men」月搜64,367/环比+10%/同比-11%/Exact CPC $1.07/词购买率0.5%｜📉 卖家精灵趋势[cross necklace for men]：🎄 圣诞节后流量回落期(历史换月搜量-28%)｜【核心竞品定价】我方$32.99/件 vs Top8中位$15.98/件(比竞品高106%)；头部标杆 B0BQB953Z5($22.68/月销45062)、B07YWJWDSY($12.99/月销44890)｜【强力新品监测】无近半年强新品，但有2款老竞品急飙(B0CW98XXJP(Bellino, $14.99, 月销9,292/+167%)、B0BG6T53G9(DuoDiner, $15.98, 月销10,793/+58%))｜【自身诊断】转化偏弱(CVR 5.7%<类目P50 8.4%)",
+      "target_object": "主推 B0DYYPB8RN｜核心词「necklace for men」等1词",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(转化偏弱(CVR 5.7%<类目P50 8.4%))→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「necklace for men」加码精准卡位",
+      "verify_kpi": "14日内「necklace for men」自然排名止跌回升（目标 ≤ #37）且不盲烧高CPA",
       "raw_drops": [
         {
-          "keyword": "hailey bieber earrings",
-          "vol": 16939,
-          "prev_rank": 38,
-          "curr_rank": 51,
-          "delta": 13,
+          "keyword": "necklace for men",
+          "vol": 64367,
+          "prev_rank": 34,
+          "curr_rank": 90,
+          "delta": 56,
           "out_of_p1": true,
           "exited_top15": false,
-          "ad_rank": 79
-        },
-        {
-          "keyword": "earring",
-          "vol": 39749,
-          "prev_rank": 10,
-          "curr_rank": null,
-          "delta": 99,
-          "out_of_p1": false,
-          "exited_top15": true,
-          "ad_rank": null
-        },
-        {
-          "keyword": "women earrings",
-          "vol": 16092,
-          "prev_rank": 17,
-          "curr_rank": null,
-          "delta": 99,
-          "out_of_p1": false,
-          "exited_top15": true,
           "ad_rank": null
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "necklace for men",
+        "verdict": "内因滑坡(转化偏弱(CVR 5.7%<类目P50 8.4%)) + 核心竞品低价/降价压制",
+        "kw_mom_pct": 0.1,
+        "kw_yoy_pct": -0.112,
+        "comp_unit_med": 15.98,
+        "our_unit_price": 32.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 0,
+        "strong_new_top": []
+      }
     },
     {
       "shop_label": "48-US",
@@ -245,25 +177,15 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🔴(净利14.0%/线10%,CPA $7.5/毛利$5.4)｜库存🟢(可售63d/现货含转运67d[转运223],在途1144)｜口碑🟡(4.3★,30d退6.3%/红线6.7%)",
-      "est_impact_usd": 1266.134,
-      "trigger_evidence": "主推 B0G4CY572G 共5个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「flat back stud earrings」(月搜26,837, 自然位 #47→#59(-12位))；「flat back earrings」(月搜137,980, 自然位 #49→#84(-35位))；「flatback earrings」(月搜48,497, 自然位 #16→#40(-24位))；「implant grade titanium earrings」(月搜26,092, 自然位 #23→#45(-22位))",
-      "target_object": "主推 B0G4CY572G｜核心词「flat back stud earrings」等4词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「flat back stud earrings」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「flat back stud earrings」自然排名回升至 ≤ #50（保住首页）",
+      "gate_summary": "利润🔴(净利12.4%/线10%,CPA $7.0/毛利$5.4)｜库存🟢(可售62d/现货含转运65d[转运187],在途1204)｜口碑🟡(4.3★,30d退6.1%/红线6.7%)",
+      "est_impact_usd": 1253.6940000000002,
+      "trigger_evidence": "【衰退主因】大词流量/季节性回落｜【下滑词】「flat back earrings」(月搜137,980, 近30d月均自然位 #49→#84(-35位))；「flatback earrings」(月搜48,497, 近30d月均自然位 #16→#40(-24位))；「flat back stud earrings」(月搜26,837, 近30d月均自然位 #47→#59(-12位))；「implant grade titanium earrings」(月搜26,092, 近30d月均自然位 #23→#45(-22位))｜【大词流量】「flat back earrings」月搜137,980/环比-0%/同比+19%/Exact CPC $0.68/词购买率2.4%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方$13.99/件 vs Top8中位$15.49/件(比竞品低10%)；头部标杆 B0FN741WFT($16.99/月销40929)、B0FNCRB5YS($15.99/月销33598)｜【强力新品监测】无近半年强新品，但有4款老竞品急飙(B0FWBH2JSK(Yoosteel, $9.99, 月销15,060/+168%)、B0G4VJQFVH(LOLIAS, $16.99, 月销10,619/+114%))｜【自身诊断】库存/评分/转化无明显硬伤",
+      "target_object": "主推 B0G4CY572G｜核心词「flat back earrings」等4词",
+      "single_action": "【大词盘面收缩·稳价控广】「flat back earrings」处于搜索量回落/节后淡季期，且无低价/强新品抢坑→严禁盲目抬高TOS溢价抢缩量流量！保持现有精准活动控好ACOS与净利率，待流量回升再加码",
+      "verify_kpi": "14日内「flat back earrings」自然排名止跌回升（目标 ≤ #52）且不盲烧高CPA",
       "raw_drops": [
-        {
-          "keyword": "flat back stud earrings",
-          "vol": 26837,
-          "prev_rank": 47,
-          "curr_rank": 59,
-          "delta": 12,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": 23
-        },
         {
           "keyword": "flat back earrings",
           "vol": 137980,
@@ -285,6 +207,16 @@
           "ad_rank": 71
         },
         {
+          "keyword": "flat back stud earrings",
+          "vol": 26837,
+          "prev_rank": 47,
+          "curr_rank": 59,
+          "delta": 12,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": 23
+        },
+        {
           "keyword": "implant grade titanium earrings",
           "vol": 26092,
           "prev_rank": 23,
@@ -294,7 +226,18 @@
           "exited_top15": false,
           "ad_rank": 7
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "flat back earrings",
+        "verdict": "大词流量/季节性回落",
+        "kw_mom_pct": -0.005,
+        "kw_yoy_pct": 0.19,
+        "comp_unit_med": 15.49,
+        "our_unit_price": 13.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 0,
+        "strong_new_top": []
+      }
     },
     {
       "shop_label": "48-US",
@@ -304,14 +247,14 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟡(净利10.9%/线10%,CPA $4.9/毛利$4.9)｜库存🟢(可售27d/现货含转运41d[转运609],在途2010)｜口碑🟡(4.2★,30d退2.9%/红线6.4%)",
-      "est_impact_usd": 782.7180000000001,
-      "trigger_evidence": "主推 B0GGQVSCC7 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「earring stack」(月搜37,470, 自然位 #35→#77(-42位))；「gold earring stack」(月搜33,586, 自然位 #28→#68(-40位))",
+      "gate_summary": "利润🟡(净利11.2%/线10%,CPA $4.6/毛利$4.9)｜库存🟢(可售28d/现货含转运40d[转运511],在途1978)｜口碑🟡(4.2★,30d退2.9%/红线6.4%)",
+      "est_impact_usd": 806.254,
+      "trigger_evidence": "【衰退主因】内因滑坡(转化偏弱(CVR 8.5%<类目P50 11.7%)) + 强力新品抢坑(4款)｜【下滑词】「earring stack」(月搜37,470, 近30d月均自然位 #35→#77(-42位))；「gold earring stack」(月搜33,586, 近30d月均自然位 #28→#68(-40位))｜【大词流量】「earring stack」月搜37,470/环比+24%/同比+46%/Exact CPC $0.65/词购买率0.4%｜📉 卖家精灵趋势[huggie hoop earrings]：🎄 圣诞节后流量回落期(历史换月搜量+12%)｜【核心竞品定价】我方$3.00/件 vs Top8中位$11.41/件(比竞品低74%)；头部标杆 B0GV3ZWMVX($15.99/月销21789)、B0FMNDT5V4($9.49/月销12163)｜【强力新品监测】发现4款强力新品抢坑：B0GV3ZWMVX(M MOOHAM, 2026-04上架, $15.99, 月销21,789/+148%, 327评)；B0GWH2V6W7(Voduim, 2026-04上架, $13.99, 月销8,899/+38%, 207评)｜【自身诊断】转化偏弱(CVR 8.5%<类目P50 11.7%)",
       "target_object": "主推 B0GGQVSCC7｜核心词「earring stack」等2词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「earring stack」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「earring stack」自然排名回升至 ≤ #38（保住首页）",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(转化偏弱(CVR 8.5%<类目P50 11.7%))→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「earring stack」加码精准卡位",
+      "verify_kpi": "14日内「earring stack」自然排名止跌回升（目标 ≤ #38）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "earring stack",
@@ -333,46 +276,229 @@
           "exited_top15": false,
           "ad_rank": 11
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "earring stack",
+        "verdict": "内因滑坡(转化偏弱(CVR 8.5%<类目P50 11.7%)) + 强力新品抢坑(4款)",
+        "kw_mom_pct": 0.24,
+        "kw_yoy_pct": 0.456,
+        "comp_unit_med": 11.41,
+        "our_unit_price": 3.0,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 4,
+        "strong_new_top": [
+          "B0GV3ZWMVX",
+          "B0GWH2V6W7"
+        ]
+      }
     },
     {
       "shop_label": "48-US",
-      "parent_asin": "B0FSXQJ9C7",
-      "product_name": "穿刺钳工具套装",
+      "parent_asin": "B0FSDW1ZYB",
+      "product_name": "Moissanite Earrings Stud…",
       "owner": "林倩芬",
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利15.0%/线10%,CPA $3.4/毛利$6.3)｜库存🟢(可售38d/现货含转运57d[转运818],在途2548)｜口碑🟢(4.5★,30d退2.5%/红线8.5%)",
-      "est_impact_usd": 726.774,
-      "trigger_evidence": "主推 B0FSXTXRSS 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「piercing kit」(月搜183,111, 自然位 #44→#60(-16位))；「dermal jewelry」(月搜20,699, 自然位 #43→#81(-38位))（关联诱因：自然单占比偏低(14%)）",
-      "target_object": "主推 B0FSXTXRSS｜核心词「piercing kit」等2词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「piercing kit」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「piercing kit」自然排名回升至 ≤ #47（保住首页）",
+      "gate_summary": "利润🔴(净利17.9%/线10%,CPA $8.7/毛利$7.6)｜库存🟢(可售59d/现货含转运66d[转运179],在途510)｜口碑🔴(4.4★,30d退13.6%/红线6.7%)",
+      "est_impact_usd": 798.288,
+      "trigger_evidence": "【衰退主因】核心竞品低价/降价压制 + 强力新品抢坑(2款)｜【下滑词】「moissanite stud earrings for women」(月搜1,916, 近30d月均自然位 #31→#80(-49位))；「moissanite earrings for women」(月搜13,889, 近30d月均自然位 #16→退出Top15月均词(请核对日级前台位))｜【大词流量】「moissanite stud earrings for women」月搜1,916/环比-12%/同比-73%/词购买率1.4%｜📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%)｜【核心竞品定价】我方$18.99/件 vs Top8中位$30.61/件(比竞品低38%)；有2款头部竞品降价/大券(B0GXFK36LL(FANCH $0.00→$12.79/券20%)、B09H6N7QVM(IMOLOVE $37.52→$31.99))｜【强力新品监测】发现2款强力新品抢坑：B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1,898/+132%, 10评)；B0H28J18R6(XYJZXY, 2026-06上架, $13.43, 月销985/+64%, 93评)｜【自身诊断】30d退货高(13.6%)",
+      "target_object": "主推 B0FSDWK967｜核心词「moissanite stud earrings for women」等2词",
+      "single_action": "【竞品降价+新品双压】我方单件价高于该词中位且新品 B0GXFK36LL($12.79/月销1898) 强势抢坑→先拆解其主图/卖点与价格带；净利允许时用5%–10% Coupon测试守转化，勿盲目硬抬「moissanite stud earrings for women」TOS竞价烧高CPA",
+      "verify_kpi": "14日内「moissanite stud earrings for women」自然排名止跌回升（目标 ≤ #34）且不盲烧高CPA",
       "raw_drops": [
         {
-          "keyword": "piercing kit",
-          "vol": 183111,
-          "prev_rank": 44,
-          "curr_rank": 60,
-          "delta": 16,
+          "keyword": "moissanite stud earrings for women",
+          "vol": 1916,
+          "prev_rank": 31,
+          "curr_rank": 80,
+          "delta": 49,
           "out_of_p1": true,
           "exited_top15": false,
-          "ad_rank": 1
+          "ad_rank": 56
         },
         {
-          "keyword": "dermal jewelry",
-          "vol": 20699,
+          "keyword": "moissanite earrings for women",
+          "vol": 13889,
+          "prev_rank": 16,
+          "curr_rank": null,
+          "delta": 99,
+          "out_of_p1": false,
+          "exited_top15": true,
+          "ad_rank": 82
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "moissanite stud earrings for women",
+        "verdict": "核心竞品低价/降价压制 + 强力新品抢坑(2款)",
+        "kw_mom_pct": -0.119,
+        "kw_yoy_pct": -0.733,
+        "comp_unit_med": 30.61,
+        "our_unit_price": 18.99,
+        "price_cut_cnt": 2,
+        "strong_new_cnt": 2,
+        "strong_new_top": [
+          "B0GXFK36LL",
+          "B0H28J18R6"
+        ]
+      }
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DL44G9ZV",
+      "product_name": "3 Pairs Moissanite Earri…",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🔴(净利13.7%/线10%,CPA $8.7/毛利$7.1)｜库存🟡(可售19d/现货含转运25d[转运125],在途1678)｜口碑🟢(4.4★,30d退3.7%/红线6.7%)",
+      "est_impact_usd": 709.674,
+      "trigger_evidence": "【衰退主因】强力新品抢坑(2款) + 大词流量/季节性回落｜【下滑词】「moissanite earrings for women」(月搜13,889, 近30d月均自然位 #43→#77(-34位))｜【大词流量】「moissanite earrings for women」月搜13,889/环比+12%/同比-27%/Exact CPC $1.50/词购买率1.1%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方$7.12/件 vs Top8中位$23.14/件(比竞品低69%)；有1款头部竞品降价/大券(B0GXFK36LL(FANCH $0.00→$12.79/券20%))｜【强力新品监测】发现2款强力新品抢坑：B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1,898/+132%, 10评)；B0H4VNVWC5(Subiceto, 2026-07上架, $28.99, 月销1,208/+41%, 40评)｜【自身诊断】转化偏弱(CVR 5.6%<类目P50 7.4%)",
+      "target_object": "主推 B0DL43L29Q｜核心词「moissanite earrings for women」等1词",
+      "single_action": "【强力新品搅局】立即拆解黑马新品 B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1898) 的主图/款式/促销打法；短期在【SP精准】稳住「moissanite earrings for women」首页卡位防继续流失，并可考虑ASIN定投拦截",
+      "verify_kpi": "14日内「moissanite earrings for women」自然排名止跌回升（目标 ≤ #46）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "moissanite earrings for women",
+          "vol": 13889,
           "prev_rank": 43,
-          "curr_rank": 81,
-          "delta": 38,
+          "curr_rank": 77,
+          "delta": 34,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": null
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "moissanite earrings for women",
+        "verdict": "强力新品抢坑(2款) + 大词流量/季节性回落",
+        "kw_mom_pct": 0.115,
+        "kw_yoy_pct": -0.273,
+        "comp_unit_med": 23.14,
+        "our_unit_price": 7.12,
+        "price_cut_cnt": 1,
+        "strong_new_cnt": 2,
+        "strong_new_top": [
+          "B0GXFK36LL",
+          "B0H4VNVWC5"
+        ]
+      }
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0F9WJ5YW6",
+      "product_name": "Moissanite Earrings Flat…",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利36.3%/线10%,CPA $8.7/毛利$10.5)｜库存🟢(可售47d/现货含转运50d[转运40],在途196)｜口碑🔴(4.4★,30d退6.8%/红线6.7%)",
+      "est_impact_usd": 489.378,
+      "trigger_evidence": "【衰退主因】核心竞品低价/降价压制 + 大词流量/季节性回落｜【下滑词】「flat back stud earrings」(月搜26,837, 近30d月均自然位 #36→#54(-18位))｜【大词流量】「flat back stud earrings」月搜26,837/环比-1%/同比+22%/Exact CPC $0.77/词购买率2.3%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方$24.99/件 vs Top8中位$12.95/件(比竞品高93%)；头部标杆 B0FN741WFT($16.99/月销40929)、B0FNCRB5YS($15.99/月销33598)｜【强力新品监测】无近半年强新品，但有2款老竞品急飙(B0FWBH2JSK(Yoosteel, $9.99, 月销15,060/+168%)、B0D2N19DMC(Cocadant, $13.95, 月销9,490/+108%))｜【自身诊断】库存/评分/转化无明显硬伤",
+      "target_object": "主推 B0DX715G5Y｜核心词「flat back stud earrings」等1词",
+      "single_action": "【竞品低价压制】我方单件价高于该词Top竞品中位($12.95)→核对净利底线(≥10%)评估加5%–10%优惠券或强化主图差异化卖点，先稳住点击转化率再考虑精准词卡位",
+      "verify_kpi": "14日内「flat back stud earrings」自然排名止跌回升（目标 ≤ #39）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "flat back stud earrings",
+          "vol": 26837,
+          "prev_rank": 36,
+          "curr_rank": 54,
+          "delta": 18,
           "out_of_p1": true,
           "exited_top15": false,
           "ad_rank": null
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "flat back stud earrings",
+        "verdict": "核心竞品低价/降价压制 + 大词流量/季节性回落",
+        "kw_mom_pct": -0.006,
+        "kw_yoy_pct": 0.223,
+        "comp_unit_med": 12.95,
+        "our_unit_price": 24.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 0,
+        "strong_new_top": []
+      }
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G43SWYCN",
+      "product_name": "Moissanite Necklaces for…",
+      "owner": "林倩芬",
+      "priority": "🔴 P0",
+      "prio_rank": 1,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利26.0%/线10%,CPA $6.0/毛利$11.6)｜库存🟢(可售26d/现货含转运31d[转运59],在途556)｜口碑🟢(4.8★,30d退6.4%/红线10.8%)",
+      "est_impact_usd": 422.254,
+      "trigger_evidence": "【衰退主因】内因滑坡(转化偏弱(CVR 5.3%<类目P50 8.4%)) + 强力新品抢坑(1款)｜【下滑词】「moissanite tennis necklace」(月搜9,239, 近30d月均自然位 #36→#84(-48位))；「moissanite jewelry for women」(月搜2,891, 近30d月均自然位 #29→#52(-23位))；「925 sterling silver necklace」(月搜24,059, 近30d月均自然位 #37→#138(-101位))；「moissanite jewelry」(月搜4,033, 近30d月均自然位 #43→#55(-12位))｜【大词流量】「moissanite tennis necklace」月搜9,239/环比+33%/同比+50%/Exact CPC $1.44/词购买率0.5%｜📉 卖家精灵趋势[cross necklace for men]：🎄 圣诞节后流量回落期(历史换月搜量-28%)｜【核心竞品定价】我方$29.99/件 vs Top8中位$151.99/件(比竞品低80%)；头部标杆 B0HJC8346M($224.99/月销289)、B0GXZ2QZWR($103.99/月销101)｜【强力新品监测】发现1款强力新品抢坑：B0HJC8346M(DiamondPalace, 2026-09上架, $224.99, 月销289/+40%, 16评)｜【自身诊断】转化偏弱(CVR 5.3%<类目P50 8.4%)",
+      "target_object": "主推 B0G443FLCC｜核心词「moissanite tennis necklace」等4词",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(转化偏弱(CVR 5.3%<类目P50 8.4%))→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「moissanite tennis necklace」加码精准卡位",
+      "verify_kpi": "14日内「moissanite tennis necklace」自然排名止跌回升（目标 ≤ #39）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "moissanite tennis necklace",
+          "vol": 9239,
+          "prev_rank": 36,
+          "curr_rank": 84,
+          "delta": 48,
+          "out_of_p1": true,
+          "exited_top15": false,
+          "ad_rank": null
+        },
+        {
+          "keyword": "moissanite jewelry for women",
+          "vol": 2891,
+          "prev_rank": 29,
+          "curr_rank": 52,
+          "delta": 23,
+          "out_of_p1": true,
+          "exited_top15": false,
+          "ad_rank": null
+        },
+        {
+          "keyword": "925 sterling silver necklace",
+          "vol": 24059,
+          "prev_rank": 37,
+          "curr_rank": 138,
+          "delta": 101,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": null
+        },
+        {
+          "keyword": "moissanite jewelry",
+          "vol": 4033,
+          "prev_rank": 43,
+          "curr_rank": 55,
+          "delta": 12,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": null
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "moissanite tennis necklace",
+        "verdict": "内因滑坡(转化偏弱(CVR 5.3%<类目P50 8.4%)) + 强力新品抢坑(1款)",
+        "kw_mom_pct": 0.326,
+        "kw_yoy_pct": 0.5,
+        "comp_unit_med": 151.99,
+        "our_unit_price": 29.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0HJC8346M"
+        ]
+      }
     },
     {
       "shop_label": "29-US",
@@ -382,14 +508,14 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🔴(净利27.5%/线10%,CPA $7.1/毛利$6.6)｜库存🟢(可售45d/现货含转运53d[转运160],在途860)｜口碑🔴(3.1★,30d退3.7%/红线8.5%)",
-      "est_impact_usd": 333.67600000000004,
-      "trigger_evidence": "主推 B0GYNM5S8Q 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「gym straps weight lifting」(月搜7,995, 自然位 #45→#70(-25位))（关联诱因：评分跌至3.1★）",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🟡(净利25.4%/线10%,CPA $6.2/毛利$6.6)｜库存🟢(可售51d/现货含转运59d[转运131],在途788)｜口碑🔴(3.1★,30d退3.7%/红线8.5%)",
+      "est_impact_usd": 296.5,
+      "trigger_evidence": "【衰退主因】内因滑坡(评分跌至3.1★) + 核心竞品低价/降价压制｜【下滑词】「gym straps weight lifting」(月搜7,995, 近30d月均自然位 #45→#70(-25位))｜【大词流量】「gym straps weight lifting」月搜7,995/环比+16%/同比+51%/Exact CPC $1.07/词购买率5.3%｜📉 卖家精灵趋势[lifting grips]：🎄 圣诞节后流量回落期(历史换月搜量+39%)｜强季节品(1.8×)｜【核心竞品定价】我方$14.99/件 vs Top8中位$22.99/件(比竞品低35%)；有2款头部竞品降价/大券(B06XXZN5YH(DMoose Fitness $16.10→$12.62/券24%)、B01N6KGH1D(DMoose Fitness $0.00→$13.29/券20%))｜【强力新品监测】发现1款强力新品抢坑：B0H4GT3GL4(GRYMM, 2026-08上架, $29.99, 月销1,120/+3793%, 34评)｜【自身诊断】评分跌至3.1★",
       "target_object": "主推 B0GYNM5S8Q｜核心词「gym straps weight lifting」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「gym straps weight lifting」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「gym straps weight lifting」自然排名回升至 ≤ #48（保住首页）",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(评分跌至3.1★)→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「gym straps weight lifting」加码精准卡位",
+      "verify_kpi": "14日内「gym straps weight lifting」自然排名止跌回升（目标 ≤ #48）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "gym straps weight lifting",
@@ -397,11 +523,24 @@
           "prev_rank": 45,
           "curr_rank": 70,
           "delta": 25,
-          "out_of_p1": true,
+          "out_of_p1": false,
           "exited_top15": false,
           "ad_rank": null
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "gym straps weight lifting",
+        "verdict": "内因滑坡(评分跌至3.1★) + 核心竞品低价/降价压制",
+        "kw_mom_pct": 0.157,
+        "kw_yoy_pct": 0.513,
+        "comp_unit_med": 22.99,
+        "our_unit_price": 14.99,
+        "price_cut_cnt": 2,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0H4GT3GL4"
+        ]
+      }
     },
     {
       "shop_label": "29-US",
@@ -411,14 +550,14 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "增长款",
-      "gate_summary": "利润🟡(净利22.3%/线10%,CPA $3.8/毛利$4.4)｜库存🟢(可售27d/现货含转运46d[转运269],在途758)｜口碑🟡(4.9★,30d退7.4%/红线8.5%)",
-      "est_impact_usd": 246.04600000000002,
-      "trigger_evidence": "主推 B0H3ZQ3HGT 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「hand therapy balls」(月搜3,041, 自然位 #36→#51(-15位))（关联诱因：自然单占比偏低(36%)）",
+      "gate_summary": "利润🟢(净利21.5%/线10%,CPA $3.2/毛利$4.4)｜库存🟢(可售27d/现货含转运38d[转运183],在途758)｜口碑🟢(4.9★,30d退6.6%/红线8.5%)",
+      "est_impact_usd": 278.01,
+      "trigger_evidence": "【衰退主因】大词流量/季节性回落｜【下滑词】「hand therapy balls」(月搜3,041, 近30d月均自然位 #36→#51(-15位))｜【大词流量】「hand therapy balls」月搜3,041/环比-24%/同比-13%/Exact CPC $1.08/词购买率6.2%｜📉 卖家精灵趋势[baoding balls]：🎄 圣诞节后流量回落期(历史换月搜量+10%)｜强季节品(1.6×)｜【核心竞品定价】我方$5.00/件 vs Top6中位$7.73/件(比竞品低35%)；头部标杆 B01N1Q7X78($21.45/月销8513)、B0725SN7GB($14.99/月销6058)｜【强力新品监测】无近半年强新品，但有1款老竞品急飙(B08HCFKSYL(Healthy Senior, $18.99, 月销1,709/+58%))｜【自身诊断】自然单占比偏低(28%)",
       "target_object": "主推 B0H3ZQ3HGT｜核心词「hand therapy balls」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「hand therapy balls」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「hand therapy balls」自然排名回升至 ≤ #39（保住首页）",
+      "single_action": "【大词盘面收缩·稳价控广】「hand therapy balls」处于搜索量回落/节后淡季期，且无低价/强新品抢坑→严禁盲目抬高TOS溢价抢缩量流量！保持现有精准活动控好ACOS与净利率，待流量回升再加码",
+      "verify_kpi": "14日内「hand therapy balls」自然排名止跌回升（目标 ≤ #39）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "hand therapy balls",
@@ -430,7 +569,18 @@
           "exited_top15": false,
           "ad_rank": null
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "hand therapy balls",
+        "verdict": "大词流量/季节性回落",
+        "kw_mom_pct": -0.242,
+        "kw_yoy_pct": -0.134,
+        "comp_unit_med": 7.73,
+        "our_unit_price": 5.0,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 0,
+        "strong_new_top": []
+      }
     },
     {
       "shop_label": "21-EU-UK",
@@ -440,14 +590,14 @@
       "priority": "🔴 P0",
       "prio_rank": 1,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🔴(净利11.6%/线10%,CPA £6.4/毛利£4.3)｜库存🟢(可售73d/现货含转运74d[转运7],在途0)｜口碑🔴(3.9★,30d退2.9%/红线6.7%)",
-      "est_impact_usd": 190.88862000000003,
-      "trigger_evidence": "主推 B0G6YYZ9R7 共6个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「titanium flat back earrings」(月搜3,291, 自然位 #33→#51(-18位))；「flat back earrings gold」(月搜2,774, 自然位 #43→#59(-16位))；「titanium nose stud」(月搜2,196, 自然位 #48→#55(-7位))；「implant grade titanium earrings」(月搜1,870, 自然位 #32→#52(-20位))（关联诱因：评分跌至3.9★）",
+      "gate_summary": "利润🔴(净利9.8%/线10%,CPA £6.1/毛利£4.2)｜库存🟢(可售71d/现货含转运71d[转运1],在途0)｜口碑🔴(3.9★,30d退3.9%/红线6.7%)",
+      "est_impact_usd": 186.82716000000002,
+      "trigger_evidence": "【衰退主因】内因滑坡(评分跌至3.9★) + 强力新品抢坑(2款)｜【下滑词】「titanium flat back earrings」(月搜3,291, 近30d月均自然位 #33→#51(-18位))；「implant grade titanium earrings」(月搜1,870, 近30d月均自然位 #32→#52(-20位))；「conch piercing jewellery」(月搜7,318, 近30d月均自然位 #49→#62(-13位))；「flat back earrings gold」(月搜2,774, 近30d月均自然位 #43→#59(-16位))｜【大词流量】「titanium flat back earrings」月搜3,291/环比-19%/同比+54%/Exact CPC £0.52/词购买率0.9%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方£5.33/件 vs Top8中位£9.99/件(比竞品低47%)；头部标杆 B0F8MRQPDD(£9.99/月销837)、B0FYCKXVJ9(£9.99/月销600)｜【强力新品监测】发现2款强力新品抢坑：B0HB9FCX3Y(QSKISS, 2026-09上架, £14.99, 月销397/+213%, 4评)；B0H5J3CQZB(KALVICA, 2026-09上架, £14.99, 月销284/+15%, 18评)｜【自身诊断】评分跌至3.9★",
       "target_object": "主推 B0G6YYZ9R7｜核心词「titanium flat back earrings」等4词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「titanium flat back earrings」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「titanium flat back earrings」自然排名回升至 ≤ #36（保住首页）",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(评分跌至3.9★)→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「titanium flat back earrings」加码精准卡位",
+      "verify_kpi": "14日内「titanium flat back earrings」自然排名止跌回升（目标 ≤ #36）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "titanium flat back earrings",
@@ -460,26 +610,6 @@
           "ad_rank": 62
         },
         {
-          "keyword": "flat back earrings gold",
-          "vol": 2774,
-          "prev_rank": 43,
-          "curr_rank": 59,
-          "delta": 16,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": 13
-        },
-        {
-          "keyword": "titanium nose stud",
-          "vol": 2196,
-          "prev_rank": 48,
-          "curr_rank": 55,
-          "delta": 7,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": null
-        },
-        {
           "keyword": "implant grade titanium earrings",
           "vol": 1870,
           "prev_rank": 32,
@@ -488,8 +618,42 @@
           "out_of_p1": true,
           "exited_top15": false,
           "ad_rank": null
+        },
+        {
+          "keyword": "conch piercing jewellery",
+          "vol": 7318,
+          "prev_rank": 49,
+          "curr_rank": 62,
+          "delta": 13,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": null
+        },
+        {
+          "keyword": "flat back earrings gold",
+          "vol": 2774,
+          "prev_rank": 43,
+          "curr_rank": 59,
+          "delta": 16,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": 13
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "titanium flat back earrings",
+        "verdict": "内因滑坡(评分跌至3.9★) + 强力新品抢坑(2款)",
+        "kw_mom_pct": -0.19,
+        "kw_yoy_pct": 0.539,
+        "comp_unit_med": 9.99,
+        "our_unit_price": 5.33,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 2,
+        "strong_new_top": [
+          "B0HB9FCX3Y",
+          "B0H5J3CQZB"
+        ]
+      }
     },
     {
       "shop_label": "48-US",
@@ -499,14 +663,14 @@
       "priority": "🟡 P1",
       "prio_rank": 2,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利19.8%/线10%,CPA $7.2/毛利$9.9)｜库存🟢(可售56d/现货含转运60d[转运965],在途6684)｜口碑🔴(4.4★,30d退7.9%/红线6.7%)",
-      "est_impact_usd": 7379.326,
-      "trigger_evidence": "主推 B0CT5G4YRH 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「moissanite earrings」(月搜77,948, 自然位 #4→退出Top15流量词(请核对日级排名))",
+      "gate_summary": "利润🟢(净利16.2%/线10%,CPA $7.6/毛利$9.9)｜库存🟢(可售57d/现货含转运61d[转运845],在途13300)｜口碑🔴(4.4★,30d退8.0%/红线6.7%)",
+      "est_impact_usd": 6739.8060000000005,
+      "trigger_evidence": "【衰退主因】强力新品抢坑(1款) + 大词流量/季节性回落｜【下滑词】「moissanite earrings」(月搜77,948, 近30d月均自然位 #4→退出Top15月均词(请核对日级前台位))｜【大词流量】「moissanite earrings」月搜77,948/环比+7%/同比+12%/Exact CPC $1.48/词购买率1.1%｜📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%)｜【核心竞品定价】我方$19.99/件 vs Top8中位$26.99/件(比竞品低26%)；有1款头部竞品降价/大券(B0GXFK36LL(FANCH $0.00→$12.79/券20%))｜【强力新品监测】发现1款强力新品抢坑：B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1,898/+132%, 10评)｜【自身诊断】库存/评分/转化无明显硬伤",
       "target_object": "主推 B0CT5G4YRH｜核心词「moissanite earrings」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「moissanite earrings」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「moissanite earrings」自然排名回升至 ≤ #7（保住首页）",
+      "single_action": "【强力新品搅局】立即拆解黑马新品 B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1898) 的主图/款式/促销打法；短期在【SP精准】稳住「moissanite earrings」首页卡位防继续流失，并可考虑ASIN定投拦截",
+      "verify_kpi": "14日内「moissanite earrings」自然排名止跌回升（目标 ≤ #7）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "moissanite earrings",
@@ -518,7 +682,20 @@
           "exited_top15": true,
           "ad_rank": null
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "moissanite earrings",
+        "verdict": "强力新品抢坑(1款) + 大词流量/季节性回落",
+        "kw_mom_pct": 0.069,
+        "kw_yoy_pct": 0.122,
+        "comp_unit_med": 26.99,
+        "our_unit_price": 19.99,
+        "price_cut_cnt": 1,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0GXFK36LL"
+        ]
+      }
     },
     {
       "shop_label": "48-US",
@@ -530,9 +707,9 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利19.8%/线10%,CPA $7.2/毛利$9.9)｜库存🟢(可售56d/现货含转运60d[转运965],在途6684)｜口碑🔴(4.4★,30d退7.9%/红线6.7%)",
-      "est_impact_usd": 5534.4945,
-      "trigger_evidence": "我方$19.99(1件=$19.99/件, 达竞品94%) > 常规竞争(0.8×红线)$16.95（已按同规格1.0ctw/5.0mm对齐），且CVR 6.3%<类目P50(7.4%)｜对标竞品：B0GVNCD6DD($27.79/1件=$27.79/件,月销6273)、B09YM66PLL($21.19/1件=$21.19/件,月销6273)、B0GVC6RKFZ($13.71/1件=$13.71/件,月销1710)",
+      "gate_summary": "利润🟢(净利16.2%/线10%,CPA $7.6/毛利$9.9)｜库存🟢(可售57d/现货含转运61d[转运845],在途13300)｜口碑🔴(4.4★,30d退8.0%/红线6.7%)",
+      "est_impact_usd": 5054.8544999999995,
+      "trigger_evidence": "我方$19.99(1件=$19.99/件, 达竞品94%) > 常规竞争(0.8×红线)$16.95（已按同规格1.0ctw/5.0mm对齐），且CVR 5.9%<类目P50(7.4%)｜对标竞品：B0GVNCD6DD($27.79/1件=$27.79/件,月销6273)、B09YM66PLL($21.19/1件=$21.19/件,月销6273)、B0GVC6RKFZ($13.71/1件=$13.71/件,月销1710)",
       "target_object": "主推 B0CT5G4YRH（当前标价$19.99）",
       "single_action": "📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
@@ -547,39 +724,62 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利15.4%/线10%,CPA $8.2/毛利$10.0)｜库存🟢(可售40d/现货含转运45d[转运428],在途1890)｜口碑🟡(4.4★,30d退5.0%/红线6.7%)",
-      "est_impact_usd": 2773.017,
-      "trigger_evidence": "我方$25.99(1件=$25.99/件, 达竞品87%) > 强竞争(0.6×红线)$17.99（已按同规格1.0ctw/5.0mm对齐），且CVR 5.6%<类目P50(7.4%)｜对标竞品：B0DFM367LF($17.99/1件=$17.99/件,月销2650)、B0DFM488KM($29.99/1件=$29.99/件,月销2650)、B0FWZCL7XX($45.99/1件=$45.99/件,月销2027)",
+      "gate_summary": "利润🟡(净利12.1%/线10%,CPA $8.8/毛利$10.0)｜库存🟢(可售43d/现货含转运48d[转运371],在途4188)｜口碑🟡(4.4★,30d退5.3%/红线6.7%)",
+      "est_impact_usd": 2498.8439999999996,
+      "trigger_evidence": "我方$25.99(1件=$25.99/件, 达竞品87%) > 强竞争(0.6×红线)$17.99（已按同规格1.0ctw/5.0mm对齐），且CVR 5.2%<类目P50(7.4%)｜对标竞品：B0DFM367LF($17.99/1件=$17.99/件,月销2650)、B0DFM488KM($29.99/1件=$29.99/件,月销2650)、B0FWZCL7XX($45.99/1件=$45.99/件,月销2027)",
       "target_object": "主推 B0FJMCCJFS（当前标价$25.99）",
       "single_action": "📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
     },
     {
-      "shop_label": "29-US",
-      "parent_asin": "B0GL29JJQF",
-      "product_name": "3双装4D鞋垫(B0003)",
-      "owner": "孙子琴",
+      "shop_label": "48-US",
+      "parent_asin": "B0H8CW9QTC",
+      "product_name": "莫桑石肚脐环",
+      "owner": "林倩芬",
       "priority": "🟡 P1",
       "prio_rank": 2,
-      "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "card_type": "价格策略·竞品锚定降价/加券",
+      "source_batch": "v3.3-B3(新)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利11.8%/线10%,CPA $5.8/毛利$7.3)｜库存🟢(可售50d/现货含转运64d[转运964],在途2230)｜口碑🟡(4.2★,30d退3.9%/红线8.5%)",
-      "est_impact_usd": 1746.1660000000002,
-      "trigger_evidence": "主推 B0GL2SF1WV 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「height increase insoles」(月搜57,771, 自然位 #10→#17(-7位))（关联诱因：自然单占比偏低(39%)）",
-      "target_object": "主推 B0GL2SF1WV｜核心词「height increase insoles」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「height increase insoles」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「height increase insoles」自然排名回升至 ≤ #13（保住首页）",
-      "raw_drops": [
+      "gate_summary": "利润🟢(净利11.6%/线10%,CPA $7.1/毛利$10.8)｜库存🟢(可售32d/现货含转运35d[转运185],在途1848)｜口碑🟢(4.4★,30d退3.5%/红线6.3%)",
+      "est_impact_usd": 1397.8155,
+      "trigger_evidence": "我方$24.99(1件=$24.99/件, 达竞品100%) > 常规竞争(0.8×红线)$19.99（已按同规格10.0mm对齐），且CVR 9.4%<类目P50(13.0%)｜对标竞品：B0HH8FHGTV($28.99/1件=$28.99/件,月销322)、B0HH8MSSB2($24.99/1件=$24.99/件,月销322)、B0HFVNPL7P($19.99/1件=$19.99/件,月销149)",
+      "target_object": "主推 B0FC2C8GNS（当前标价$24.99）",
+      "single_action": "📉 卖家精灵趋势[belly button rings]：🎄 圣诞节后流量回落期(历史换月搜量-1%)｜强季节品(1.7×) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
+      "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GFDCW7H9",
+      "product_name": "20PCS Clear Glass Ear St…",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利28.8%/线10%,CPA $4.2/毛利$9.2)｜库存🟡(可售29d/现货含转运31d[转运81],在途216)｜口碑🟢(4.5★,30d退1.1%/红线8.5%)",
+      "est_impact_usd": 1330.3694999999998,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0GFD7SM9N 发现2个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售29d/净利28.8%达标）：「1g gauges for ears」(自然位#8, 月搜3,083, 广告位无/14d曝光11)；「guages」(自然位#22, 月搜2,363, 广告位无/14d曝光0)",
+      "target_object": "主推 B0GFD7SM9N｜新建/加入SP精准活动（词「1g gauges for ears」等2词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 2 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「1g gauges for ears」获得稳定精准曝光且自然位较当前#8进一步前移，CPA≤毛利",
+      "raw_terms": [
         {
-          "keyword": "height increase insoles",
-          "vol": 57771,
-          "prev_rank": 10,
-          "curr_rank": 17,
-          "delta": 7,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": 61
+          "keyword": "1g gauges for ears",
+          "rank": 8,
+          "vol": 3083,
+          "share": 0.02,
+          "bid": 0.0,
+          "ad_impr_14d": 11
+        },
+        {
+          "keyword": "guages",
+          "rank": 22,
+          "vol": 2363,
+          "share": 0.019,
+          "bid": 0.0,
+          "ad_impr_14d": 0
         }
       ]
     },
@@ -593,28 +793,28 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "衰退老品",
-      "gate_summary": "利润🔴(净利8.0%/线10%,CPA $12.1/毛利$5.9)｜库存🟢(可售28d/现货含转运38d[转运557],在途6228)｜口碑🔴(4.5★,30d退4.6%/红线10.8%)",
-      "est_impact_usd": 1461.69,
-      "trigger_evidence": "我方$32.99(1件=$32.99/件, 达竞品100%) > 强竞争(0.6×红线)$19.79（已按同规格20.0in对齐），且CVR 6.0%<类目P50(8.4%)｜对标竞品：B0GYRG585M($19.99/1件=$19.99/件,月销2792)、B0H6HVX1QK($32.99/1件=$32.99/件,月销762)、B093LCJ49K($36.99/1件=$36.99/件,月销358)",
+      "gate_summary": "利润🔴(净利1.4%/线10%,CPA $12.7/毛利$5.9)｜库存🟢(可售33d/现货含转运46d[转运654],在途5764)｜口碑🔴(4.5★,30d退4.6%/红线10.8%)",
+      "est_impact_usd": 1240.8435000000002,
+      "trigger_evidence": "我方$32.99(1件=$32.99/件, 达竞品100%) > 强竞争(0.6×红线)$19.79（已按同规格20.0in对齐），且CVR 5.7%<类目P50(8.4%)｜对标竞品：B0GYRG585M($19.99/1件=$19.99/件,月销2792)、B0H6HVX1QK($32.99/1件=$32.99/件,月销762)、B093LCJ49K($36.99/1件=$36.99/件,月销358)",
       "target_object": "主推 B0DYYPB8RN（当前标价$32.99）",
       "single_action": "📉 卖家精灵趋势[cross necklace for men]：🎄 圣诞节后流量回落期(历史换月搜量-28%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
     },
     {
       "shop_label": "48-US",
-      "parent_asin": "B0H8CW9QTC",
-      "product_name": "莫桑石肚脐环",
+      "parent_asin": "B0H11RGSLX",
+      "product_name": "莫桑石经典耳钉",
       "owner": "林倩芬",
       "priority": "🟡 P1",
       "prio_rank": 2,
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
-      "mission_stage": "爆款主推",
-      "gate_summary": "利润🟢(净利12.6%/线10%,CPA $6.7/毛利$10.8)｜库存🟢(可售32d/现货含转运36d[转运212],在途152)｜口碑🟢(4.4★,30d退3.7%/红线6.3%)",
-      "est_impact_usd": 1439.6685,
-      "trigger_evidence": "我方$24.99(1件=$24.99/件, 达竞品100%) > 常规竞争(0.8×红线)$19.99（已按同规格10.0mm对齐），且CVR 9.9%<类目P50(13.0%)｜对标竞品：B0HH8FHGTV($28.99/1件=$28.99/件,月销322)、B0HH8MSSB2($24.99/1件=$24.99/件,月销322)、B0HFVNPL7P($19.99/1件=$19.99/件,月销149)",
-      "target_object": "主推 B0FC2C8GNS（当前标价$24.99）",
-      "single_action": "📉 卖家精灵趋势[belly button rings]：🎄 圣诞节后流量回落期(历史换月搜量-1%)｜强季节品(1.7×) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🟡(净利8.2%/线10%,CPA $9.4/毛利$10.7)｜库存🟢(可售58d/现货含转运69d[转运533],在途2086)｜口碑🔴(4.6★,30d退12.2%/红线6.7%)",
+      "est_impact_usd": 1238.8619999999999,
+      "trigger_evidence": "我方$27.06(1件=$27.06/件, 达竞品135%) > 常规竞争(0.8×红线)$15.99（已按同规格1.2ctw/5.5mm对齐），且CVR 6.3%<类目P50(7.4%)｜对标竞品：B0CXWNWR8G($39.99/1件=$39.99/件,月销8005)、B0H2GRRW95($19.99/1件=$19.99/件,月销187)、B0H8NV4G4V($19.99/1件=$19.99/件,月销86)",
+      "target_object": "主推 B0H11QWGLZ（当前标价$27.06）",
+      "single_action": "📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
     },
     {
@@ -625,25 +825,15 @@
       "priority": "🟡 P1",
       "prio_rank": 2,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "爆款主推",
-      "gate_summary": "利润🟢(净利26.4%/线10%,CPA $2.9/毛利$5.4)｜库存🟢(可售32d/现货含转运33d[转运83],在途818)｜口碑🟢(4.4★,30d退1.9%/红线6.7%)",
-      "est_impact_usd": 1215.164,
-      "trigger_evidence": "主推 B0GS587SL6 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「gold earrings for men」(月搜9,585, 自然位 #32→#40(-8位))；「gold earrings men」(月搜5,117, 自然位 #19→#29(-10位))（关联诱因：自然单占比偏低(43%)）",
-      "target_object": "主推 B0GS587SL6｜核心词「gold earrings for men」等2词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「gold earrings for men」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「gold earrings for men」自然排名回升至 ≤ #35（保住首页）",
+      "gate_summary": "利润🟢(净利25.5%/线10%,CPA $2.8/毛利$5.4)｜库存🟢(可售33d/现货含转运35d[转运146],在途694)｜口碑🟢(4.4★,30d退1.9%/红线6.7%)",
+      "est_impact_usd": 1169.006,
+      "trigger_evidence": "【衰退主因】强力新品抢坑(1款) + 大词流量/季节性回落｜【下滑词】「gold earrings men」(月搜5,117, 近30d月均自然位 #19→#29(-10位))｜【大词流量】「gold earrings men」月搜5,117/环比-9%/同比+56%/Exact CPC $0.84/词购买率3.6%｜📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%)｜【核心竞品定价】我方$9.99/件 vs Top2中位$42.19/件(比竞品低76%)；头部标杆 B0GVN84861($15.99/月销5402)、B0CM6F3WZT($68.39/月销2681)｜【强力新品监测】发现1款强力新品抢坑：B0GVN84861(FIBO STEEL, 2026-04上架, $15.99, 月销5,402/+13%, 187评)｜【自身诊断】库存/评分/转化无明显硬伤",
+      "target_object": "主推 B0GS587SL6｜核心词「gold earrings men」等1词",
+      "single_action": "【强力新品搅局】立即拆解黑马新品 B0GVN84861(FIBO STEEL, 2026-04上架, $15.99, 月销5402) 的主图/款式/促销打法；短期在【SP精准】稳住「gold earrings men」首页卡位防继续流失，并可考虑ASIN定投拦截",
+      "verify_kpi": "14日内「gold earrings men」自然排名止跌回升（目标 ≤ #22）且不盲烧高CPA",
       "raw_drops": [
-        {
-          "keyword": "gold earrings for men",
-          "vol": 9585,
-          "prev_rank": 32,
-          "curr_rank": 40,
-          "delta": 8,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": null
-        },
         {
           "keyword": "gold earrings men",
           "vol": 5117,
@@ -654,7 +844,115 @@
           "exited_top15": false,
           "ad_rank": 13
         }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "gold earrings men",
+        "verdict": "强力新品抢坑(1款) + 大词流量/季节性回落",
+        "kw_mom_pct": -0.091,
+        "kw_yoy_pct": 0.557,
+        "comp_unit_med": 42.19,
+        "our_unit_price": 9.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0GVN84861"
+        ]
+      }
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G912B9YP",
+      "product_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🔴(净利0.6%/线10%,CPA $8.5/毛利$3.9)｜库存🟢(可售44d/现货含转运52d[转运236],在途944)｜口碑🔴(4.4★,30d退7.1%/红线6.7%)",
+      "est_impact_usd": 865.558,
+      "trigger_evidence": "【衰退主因】强力新品抢坑(2款) + 大词流量/季节性回落｜【下滑词】「moissanite earrings for men」(月搜17,771, 近30d月均自然位 #12→退出Top15月均词(请核对日级前台位))；「men's earrings」(月搜11,429, 近30d月均自然位 #15→退出Top15月均词(请核对日级前台位))｜【大词流量】「moissanite earrings for men」月搜17,771/环比-11%/同比-14%/Exact CPC $1.44/词购买率1.4%｜📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%)｜【核心竞品定价】我方$21.84/件 vs Top8中位$28.64/件(比竞品低24%)；有1款头部竞品降价/大券(B0GXFK36LL(FANCH $0.00→$12.79/券20%))｜【强力新品监测】发现2款强力新品抢坑：B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1,898/+132%, 10评)；B0H4VNVWC5(Subiceto, 2026-07上架, $28.99, 月销1,208/+41%, 40评)｜【自身诊断】库存/评分/转化无明显硬伤",
+      "target_object": "主推 B0FSDY4WT2｜核心词「moissanite earrings for men」等2词",
+      "single_action": "【强力新品搅局】立即拆解黑马新品 B0GXFK36LL(FANCH, 2026-06上架, $12.79, 月销1898) 的主图/款式/促销打法；短期在【SP精准】稳住「moissanite earrings for men」首页卡位防继续流失，并可考虑ASIN定投拦截",
+      "verify_kpi": "14日内「moissanite earrings for men」自然排名止跌回升（目标 ≤ #15）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "moissanite earrings for men",
+          "vol": 17771,
+          "prev_rank": 12,
+          "curr_rank": null,
+          "delta": 99,
+          "out_of_p1": false,
+          "exited_top15": true,
+          "ad_rank": null
+        },
+        {
+          "keyword": "men's earrings",
+          "vol": 11429,
+          "prev_rank": 15,
+          "curr_rank": null,
+          "delta": 99,
+          "out_of_p1": false,
+          "exited_top15": true,
+          "ad_rank": null
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "moissanite earrings for men",
+        "verdict": "强力新品抢坑(2款) + 大词流量/季节性回落",
+        "kw_mom_pct": -0.114,
+        "kw_yoy_pct": -0.144,
+        "comp_unit_med": 28.64,
+        "our_unit_price": 21.84,
+        "price_cut_cnt": 1,
+        "strong_new_cnt": 2,
+        "strong_new_top": [
+          "B0GXFK36LL",
+          "B0H4VNVWC5"
+        ]
+      }
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8DP1L2Y",
+      "product_name": "2 Pcs Moissanite Ring Se…",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利21.9%/线10%,CPA $10.8/毛利$13.1)｜库存🟢(可售59d/现货含转运62d[转运45],在途76)｜口碑🔴(4.2★,30d退13.9%/红线11.7%)",
+      "est_impact_usd": 822.8760000000001,
+      "trigger_evidence": "【衰退主因】内因滑坡(30d退货高(13.9%)/转化偏弱(CVR 4.7%<类目P50 8.9%)) + 强力新品抢坑(1款)｜【下滑词】「moissanite wedding band」(月搜12,032, 近30d月均自然位 #7→#19(-12位))｜【大词流量】「moissanite wedding band」月搜12,032/环比+1%/同比+146%/Exact CPC $2.04/词购买率0.1%｜📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%)｜【核心竞品定价】我方$20.00/件 vs Top8中位$56.70/件(比竞品低65%)；有1款头部竞品降价/大券(B0BRPMJLJ8(AimiIee $63.17→$56.09))｜【强力新品监测】发现1款强力新品抢坑：B0HCTRR182(FUTURESHAN, 2026-08上架, $23.99, 月销1,929/-3%, 112评)｜【自身诊断】30d退货高(13.9%)、转化偏弱(CVR 4.7%<类目P50 8.9%)",
+      "target_object": "主推 B0GHFBW5CV｜核心词「moissanite wedding band」等1词",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(30d退货高(13.9%)/转化偏弱(CVR 4.7%<类目P50 8.9%))→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「moissanite wedding band」加码精准卡位",
+      "verify_kpi": "14日内「moissanite wedding band」自然排名止跌回升（目标 ≤ #10）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "moissanite wedding band",
+          "vol": 12032,
+          "prev_rank": 7,
+          "curr_rank": 19,
+          "delta": 12,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": 8
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "moissanite wedding band",
+        "verdict": "内因滑坡(30d退货高(13.9%)/转化偏弱(CVR 4.7%<类目P50 8.9%)) + 强力新品抢坑(1款)",
+        "kw_mom_pct": 0.006,
+        "kw_yoy_pct": 1.463,
+        "comp_unit_med": 56.7,
+        "our_unit_price": 20.0,
+        "price_cut_cnt": 1,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0HCTRR182"
+        ]
+      }
     },
     {
       "shop_label": "48-US",
@@ -666,10 +964,69 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟡(净利11.0%/线10%,CPA $4.8/毛利$5.4)｜库存🟢(可售44d/现货含转运48d[转运250],在途2250)｜口碑🟢(4.4★,30d退4.0%/红线6.7%)",
-      "est_impact_usd": 656.301,
-      "trigger_evidence": "我方$14.99(1件=$14.99/件, 达竞品107%) > 强竞争(0.6×红线)$8.37，且CVR 4.8%<类目P50(7.4%)｜对标竞品：B0F1W7LL1C($13.95/1件=$13.95/件,月销9591)、B0FGCXD96T($13.99/1件=$13.99/件,月销4676)、B0G7HP9KFK($12.99/1件=$12.99/件,月销1274)",
+      "gate_summary": "利润🟡(净利11.7%/线10%,CPA $4.7/毛利$5.4)｜库存🟢(可售42d/现货含转运47d[转运246],在途2860)｜口碑🟢(4.4★,30d退3.9%/红线6.7%)",
+      "est_impact_usd": 697.2885,
+      "trigger_evidence": "我方$14.99(1件=$14.99/件, 达竞品107%) > 强竞争(0.6×红线)$8.37，且CVR 5.0%<类目P50(7.4%)｜对标竞品：B0F1W7LL1C($13.95/1件=$13.95/件,月销9591)、B0FGCXD96T($13.99/1件=$13.99/件,月销4676)、B0G7HP9KFK($12.99/1件=$12.99/件,月销1274)",
       "target_object": "主推 B0FC2L5X8R（当前标价$14.99）",
+      "single_action": "❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
+      "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GL1H423F",
+      "product_name": "8 Pcs Moissanite G23 Imp…",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟡(净利16.2%/线10%,CPA $5.5/毛利$6.1)｜库存🟢(可售62d/现货含转运65d[转运85],在途230)｜口碑🟡(4.4★,30d退4.5%/红线6.2%)",
+      "est_impact_usd": 628.8800000000001,
+      "trigger_evidence": "【衰退主因】强力新品抢坑(1款) + 大词流量/季节性回落｜【下滑词】「nose studs」(月搜68,323, 近30d月均自然位 #1→退出Top15月均词(请核对日级前台位))｜【大词流量】「nose studs」月搜68,323/环比-5%/同比+6%/Exact CPC $0.67/词购买率3.3%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方$2.37/件 vs Top8中位$7.13/件(比竞品低67%)；头部标杆 B0CL73V4K6($8.99/月销14777)、B0D46FDV25($7.99/月销12200)｜【强力新品监测】发现1款强力新品抢坑：B0GXXR4DRT(BUTADR, 2026-06上架, $14.99, 月销12,073/+47%, 253评)｜【自身诊断】库存/评分/转化无明显硬伤",
+      "target_object": "主推 B0GL11PSSH｜核心词「nose studs」等1词",
+      "single_action": "【强力新品搅局】立即拆解黑马新品 B0GXXR4DRT(BUTADR, 2026-06上架, $14.99, 月销12073) 的主图/款式/促销打法；短期在【SP精准】稳住「nose studs」首页卡位防继续流失，并可考虑ASIN定投拦截",
+      "verify_kpi": "14日内「nose studs」自然排名止跌回升（目标 ≤ #4）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "nose studs",
+          "vol": 68323,
+          "prev_rank": 1,
+          "curr_rank": null,
+          "delta": 99,
+          "out_of_p1": false,
+          "exited_top15": true,
+          "ad_rank": null
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "nose studs",
+        "verdict": "强力新品抢坑(1款) + 大词流量/季节性回落",
+        "kw_mom_pct": -0.051,
+        "kw_yoy_pct": 0.057,
+        "comp_unit_med": 7.13,
+        "our_unit_price": 2.37,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0GXXR4DRT"
+        ]
+      }
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSDW1ZYB",
+      "product_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "价格策略·竞品锚定降价/加券",
+      "source_batch": "v3.3-B3(新)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🔴(净利17.9%/线10%,CPA $8.7/毛利$7.6)｜库存🟢(可售59d/现货含转运66d[转运179],在途510)｜口碑🔴(4.4★,30d退13.6%/红线6.7%)",
+      "est_impact_usd": 598.716,
+      "trigger_evidence": "我方$18.99(1件=$18.99/件, 达竞品100%) > 常规竞争(0.8×红线)$15.19（已按同规格1.0ctw/5.0mm对齐），且CVR 6.2%<类目P50(7.4%)｜对标竞品：B0FY7BNRB6($10.49/1件=$10.49/件,月销833)、B0HBQCKSJR($19.99/1件=$19.99/件,月销611)、B0HBQKTD2D($28.99/1件=$28.99/件,月销611)",
+      "target_object": "主推 B0FSDWK967（当前标价$18.99）",
       "single_action": "📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
     },
@@ -683,104 +1040,12 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "衰退老品",
-      "gate_summary": "利润🔴(净利-15.0%/线10%,CPA $11.0/毛利$3.0)｜库存🔴(可售9d/现货含转运21d[转运210],在途320)｜口碑🔴(4.0★,30d退2.0%/红线8.5%)",
-      "est_impact_usd": 154.21649999999997,
-      "trigger_evidence": "我方$15.99(9件=$1.78/件, 达竞品85%) > 常规竞争(0.8×红线)$1.68，且CVR 5.8%<类目P50(11.7%)｜对标竞品：B0HL7C9RC5($12.55/3件=$4.18/件,月销192)、B0HL88WGKD($11.99/7件=$1.71/件,月销154)、B0HL88V6G1($9.99/7件=$1.43/件,月销154)",
+      "gate_summary": "利润🔴(净利-20.8%/线10%,CPA $10.1/毛利$3.0)｜库存🔴(可售12d/现货含转运22d[转运175],在途272)｜口碑🔴(4.0★,30d退2.1%/红线6.4%)",
+      "est_impact_usd": 144.3825,
+      "trigger_evidence": "我方$15.99(9件=$1.78/件, 达竞品85%) > 常规竞争(0.8×红线)$1.68，且CVR 5.2%<类目P50(11.7%)｜对标竞品：B0HL7C9RC5($12.55/3件=$4.18/件,月销192)、B0HL88WGKD($11.99/7件=$1.71/件,月销154)、B0HL88V6G1($9.99/7件=$1.43/件,月销154)",
       "target_object": "主推 B0H8857Q1N（当前标价$15.99）",
       "single_action": "📉 卖家精灵趋势[huggie hoop earrings]：🎄 圣诞节后流量回落期(历史换月搜量+12%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
-    },
-    {
-      "shop_label": "21-EU-UK",
-      "parent_asin": "B0GGGZ8K1T",
-      "product_name": "穿刺工具套装UK(E0018)",
-      "owner": "肖雨(21EU)",
-      "priority": "🟡 P1",
-      "prio_rank": 2,
-      "card_type": "价格策略·竞品锚定降价/加券",
-      "source_batch": "v3.3-B3(新)",
-      "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利11.5%/线10%,CPA £3.5/毛利£4.2)｜库存🔴(可售8d/现货含转运8d[转运2],在途448)｜口碑🟢(4.6★,30d退2.3%/红线5.1%)",
-      "est_impact_usd": 124.86894000000001,
-      "trigger_evidence": "我方£9.99(1件=£9.99/件, 达竞品143%) > 常规竞争(0.8×红线)£5.59，且CVR 12.8%<类目P50(15.1%)｜对标竞品：B0F87NRRQZ(£5.49/1件=£5.49/件,月销284)、B0G1MVHGVK(£7.99/1件=£7.99/件,月销284)、B0G19FT71M(£4.79/1件=£4.79/件,月销255)",
-      "target_object": "主推 B0GGHFHWSM（当前标价£9.99）",
-      "single_action": "❄️ 卖家精灵趋势[piercing taper]：历史12月淡季(指数0.64×, 峰谷1.8×)｜强季节品(1.8×) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
-      "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
-    },
-    {
-      "shop_label": "21-EU-DE",
-      "parent_asin": "B0HC25HK66",
-      "product_name": "穿刺耳钉DE(E0003)",
-      "owner": "肖雨(21EU)",
-      "priority": "🟡 P1",
-      "prio_rank": 2,
-      "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "衰退老品",
-      "gate_summary": "利润🟢(净利37.5%/线10%,CPA €0.0/毛利€2.9)｜库存🟢(可售23d/现货含转运24d[转运8],在途410)｜口碑🔴(4.2★,30d退9.8%/红线6.7%)",
-      "est_impact_usd": 113.35032000000001,
-      "trigger_evidence": "主推 B0FSXQQ6WC 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「flatback ohrstecker」(月搜2,832, 自然位 #28→#35(-7位))",
-      "target_object": "主推 B0FSXQQ6WC｜核心词「flatback ohrstecker」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「flatback ohrstecker」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「flatback ohrstecker」自然排名回升至 ≤ #31（保住首页）",
-      "raw_drops": [
-        {
-          "keyword": "flatback ohrstecker",
-          "vol": 2832,
-          "prev_rank": 28,
-          "curr_rank": 35,
-          "delta": 7,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": null
-        }
-      ]
-    },
-    {
-      "shop_label": "29-US",
-      "parent_asin": "B0G65DBWMR",
-      "product_name": "婚礼流沙画框(D0001)",
-      "owner": "林倩芬",
-      "priority": "🟡 P1",
-      "prio_rank": 2,
-      "card_type": "价格策略·竞品锚定降价/加券",
-      "source_batch": "v3.3-B3(新)",
-      "mission_stage": "长尾利润款",
-      "gate_summary": "利润🟢(净利28.8%/线10%,CPA $9.4/毛利$16.6)｜库存🟡(可售258d/现货含转运263d[转运13],在途2)｜口碑🔴(4.3★,30d退16.4%/红线8.5%)",
-      "est_impact_usd": 94.19250000000001,
-      "trigger_evidence": "我方$37.99(1件=$37.99/件, 达竞品152%) > 常规竞争(0.8×红线)$19.99，且CVR 4.1%<类目P50(8.0%)｜对标竞品：B0C3Z1JW18($24.99/1件=$24.99/件,月销63)、B0F1MBZMFG($30.99/1件=$30.99/件,月销61)、B0GC58Y15V($29.99/1件=$29.99/件,月销61)",
-      "target_object": "主推 B0G64QPBHR（当前标价$39.99/券5%）",
-      "single_action": "❄️ 卖家精灵趋势[unity sand]：历史12月淡季(指数0.41×, 峰谷3.6×)｜强季节品(3.6×) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
-      "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
-    },
-    {
-      "shop_label": "28-US",
-      "parent_asin": "B0FR27RQHQ",
-      "product_name": "嘻哈牙套(G001)",
-      "owner": "孙子琴",
-      "priority": "🟡 P1",
-      "prio_rank": 2,
-      "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "节日脉冲款",
-      "gate_summary": "利润🟡(净利35.8%/线10%,CPA $4.1/毛利$4.4)｜库存🟢(可售85d/现货含转运87d[转运9],在途30)｜口碑🔴(2.5★,30d退19.9%/红线8.5%)",
-      "est_impact_usd": 84.95,
-      "trigger_evidence": "主推 B0FR2725RL 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「teeth grillz」(月搜3,311, 自然位 #30→#44(-14位))（关联诱因：评分跌至2.5★）",
-      "target_object": "主推 B0FR2725RL｜核心词「teeth grillz」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「teeth grillz」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「teeth grillz」自然排名回升至 ≤ #33（保住首页）",
-      "raw_drops": [
-        {
-          "keyword": "teeth grillz",
-          "vol": 3311,
-          "prev_rank": 30,
-          "curr_rank": 44,
-          "delta": 14,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": null
-        }
-      ]
     },
     {
       "shop_label": "21-EU-UK",
@@ -790,14 +1055,14 @@
       "priority": "🟡 P1",
       "prio_rank": 2,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "增长款",
-      "gate_summary": "利润🟢(净利21.6%/线10%,CPA £2.6/毛利£4.7)｜库存🟡(可售20d/现货含转运21d[转运3],在途50)｜口碑🔴(3.9★,30d退6.2%/红线8.5%)",
-      "est_impact_usd": 81.72958,
-      "trigger_evidence": "主推 B0GZVGVYCX 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「titanium earrings flat back」(月搜1,252, 自然位 #12→#25(-13位))；「flat back earrings titanium」(月搜983, 自然位 #27→#38(-11位))（关联诱因：评分跌至3.9★/自然单占比偏低(35%)）",
+      "gate_summary": "利润🟢(净利25.4%/线10%,CPA £2.2/毛利£4.7)｜库存🟡(可售15d/现货含转运16d[转运4],在途50)｜口碑🔴(3.9★,30d退5.8%/红线6.7%)",
+      "est_impact_usd": 103.05033999999999,
+      "trigger_evidence": "【衰退主因】内因滑坡(库存偏紧(15d)/评分跌至3.9★) + 核心竞品低价/降价压制｜【下滑词】「titanium earrings flat back」(月搜1,252, 近30d月均自然位 #12→#25(-13位))；「flat back earrings titanium」(月搜983, 近30d月均自然位 #27→#38(-11位))｜【大词流量】「titanium earrings flat back」月搜1,252/环比-11%/同比+43%/Exact CPC £0.55/词购买率1.5%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方£13.99/件 vs Top8中位£10.49/件(比竞品高33%)；头部标杆 B0F8MRQPDD(£9.99/月销837)、B0FYCKXVJ9(£9.99/月销600)｜【强力新品监测】发现2款强力新品抢坑：B0HB9FCX3Y(QSKISS, 2026-09上架, £14.99, 月销397/+213%, 4评)；B0H5J3CQZB(KALVICA, 2026-09上架, £14.99, 月销284/+15%, 18评)｜【自身诊断】库存偏紧(15d)、评分跌至3.9★",
       "target_object": "主推 B0GZVGVYCX｜核心词「titanium earrings flat back」等2词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「titanium earrings flat back」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「titanium earrings flat back」自然排名回升至 ≤ #15（保住首页）",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(库存偏紧(15d)/评分跌至3.9★)→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「titanium earrings flat back」加码精准卡位",
+      "verify_kpi": "14日内「titanium earrings flat back」自然排名止跌回升（目标 ≤ #15）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "titanium earrings flat back",
@@ -819,7 +1084,90 @@
           "exited_top15": false,
           "ad_rank": null
         }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "titanium earrings flat back",
+        "verdict": "内因滑坡(库存偏紧(15d)/评分跌至3.9★) + 核心竞品低价/降价压制",
+        "kw_mom_pct": -0.108,
+        "kw_yoy_pct": 0.432,
+        "comp_unit_med": 10.49,
+        "our_unit_price": 13.99,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 2,
+        "strong_new_top": [
+          "B0HB9FCX3Y",
+          "B0H5J3CQZB"
+        ]
+      }
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0HTBGXML4",
+      "product_name": "Moissanite Earrings Flat…",
+      "owner": "林倩芬",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "新品冷启动",
+      "gate_summary": "利润🟡(净利27.7%/线10%,CPA $14.6/毛利$8.7)｜库存🟡(可售176d/现货含转运195d[转运60],在途6)｜口碑🟢(0.0★,30d退0.0%/红线6.7%)",
+      "est_impact_usd": 91.494,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0HTBNR8JN 发现1个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售176d/净利27.7%达标）：「moissanite earrings」(自然位#9, 月搜77,948, 广告位无/14d曝光0)",
+      "target_object": "主推 B0HTBNR8JN｜新建/加入SP精准活动（词「moissanite earrings」等1词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 1 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「moissanite earrings」获得稳定精准曝光且自然位较当前#9进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "moissanite earrings",
+          "rank": 9,
+          "vol": 77948,
+          "share": 0.971,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        }
       ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0FR27RQHQ",
+      "product_name": "嘻哈牙套(G001)",
+      "owner": "孙子琴",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "核心词自然位·排名下降预警",
+      "source_batch": "v3.5.2-B3(归因)",
+      "mission_stage": "节日脉冲款",
+      "gate_summary": "利润🟡(净利36.4%/线10%,CPA $4.3/毛利$4.4)｜库存🟢(可售89d/现货含转运92d[转运12],在途30)｜口碑🔴(2.5★,30d退18.8%/红线8.5%)",
+      "est_impact_usd": 78.154,
+      "trigger_evidence": "【衰退主因】内因滑坡(评分跌至2.5★/30d退货高(18.8%)) + 强力新品抢坑(1款)｜【下滑词】「teeth grillz」(月搜3,311, 近30d月均自然位 #30→#44(-14位))｜【大词流量】「teeth grillz」月搜3,311/环比-60%/同比+18%/Exact CPC $0.51/词购买率1.2%｜【核心竞品定价】我方$1.89/件 vs Top8中位$14.99/件(比竞品低87%)；头部标杆 B071H2DTCG($16.99/月销2593)、B072KGKQRL($12.99/月销1579)｜【强力新品监测】发现1款强力新品抢坑：B0HHQML784(TOPGRILLZ, 2026-09上架, $23.99, 月销860/-51%, 34评)｜【自身诊断】评分跌至2.5★、30d退货高(18.8%)、转化偏弱(CVR 4.6%<类目P50 8.0%)",
+      "target_object": "主推 B0FR2725RL｜核心词「teeth grillz」等1词",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(评分跌至2.5★/30d退货高(18.8%))→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「teeth grillz」加码精准卡位",
+      "verify_kpi": "14日内「teeth grillz」自然排名止跌回升（目标 ≤ #33）且不盲烧高CPA",
+      "raw_drops": [
+        {
+          "keyword": "teeth grillz",
+          "vol": 3311,
+          "prev_rank": 30,
+          "curr_rank": 44,
+          "delta": 14,
+          "out_of_p1": false,
+          "exited_top15": false,
+          "ad_rank": null
+        }
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "teeth grillz",
+        "verdict": "内因滑坡(评分跌至2.5★/30d退货高(18.8%)) + 强力新品抢坑(1款)",
+        "kw_mom_pct": -0.597,
+        "kw_yoy_pct": 0.185,
+        "comp_unit_med": 14.99,
+        "our_unit_price": 1.89,
+        "price_cut_cnt": 0,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0HHQML784"
+        ]
+      }
     },
     {
       "shop_label": "28-US",
@@ -831,41 +1179,12 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "节日脉冲款",
-      "gate_summary": "利润🟡(净利35.8%/线10%,CPA $4.1/毛利$4.4)｜库存🟢(可售85d/现货含转运87d[转运9],在途30)｜口碑🔴(2.5★,30d退19.9%/红线8.5%)",
-      "est_impact_usd": 63.7125,
-      "trigger_evidence": "我方$16.99(9件=$1.89/件, 达竞品94%) > 常规竞争(0.8×红线)$1.60，且CVR 5.1%<类目P50(8.0%)｜对标竞品：B0FM47LGXD($3.99/6件=$0.67/件,月销235)、B0H2DCT1P1($17.99/9件=$2.00/件,月销151)、B0HM6HRNQK($14.99/8件=$1.87/件,月销130)",
+      "gate_summary": "利润🟡(净利36.4%/线10%,CPA $4.3/毛利$4.4)｜库存🟢(可售89d/现货含转运92d[转运12],在途30)｜口碑🔴(2.5★,30d退18.8%/红线8.5%)",
+      "est_impact_usd": 58.6155,
+      "trigger_evidence": "我方$16.99(9件=$1.89/件, 达竞品94%) > 常规竞争(0.8×红线)$1.60，且CVR 4.6%<类目P50(8.0%)｜对标竞品：B0FM47LGXD($3.99/6件=$0.67/件,月销235)、B0H2DCT1P1($17.99/9件=$2.00/件,月销151)、B0HM6HRNQK($14.99/8件=$1.87/件,月销130)",
       "target_object": "主推 B0FR2725RL（当前标价$16.99）",
-      "single_action": "📉 卖家精灵趋势[moissanite earrings]：🎄 圣诞节后流量回落期(历史换月搜量-4%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
-      "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
-    },
-    {
-      "shop_label": "21-EU-UK",
-      "parent_asin": "B0HBVH6BQK",
-      "product_name": "抓球器UK(P0001)",
-      "owner": "肖雨(21EU)",
-      "priority": "🟡 P1",
-      "prio_rank": 2,
-      "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "衰退老品",
-      "gate_summary": "利润🔴(净利-11.2%/线10%,CPA £3.9/毛利£2.0)｜库存🔴(可售40d/现货含转运41d[转运1],在途106)｜口碑🔴(3.3★,30d退1.0%/红线5.1%)",
-      "est_impact_usd": 50.0,
-      "trigger_evidence": "主推 B0FV37D2HP 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「piercing taper」(月搜1,397, 自然位 #49→#54(-5位))（关联诱因：评分跌至3.3★/自然单占比偏低(27%)）",
-      "target_object": "主推 B0FV37D2HP｜核心词「piercing taper」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「piercing taper」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「piercing taper」自然排名回升至 ≤ #52（保住首页）",
-      "raw_drops": [
-        {
-          "keyword": "piercing taper",
-          "vol": 1397,
-          "prev_rank": 49,
-          "curr_rank": 54,
-          "delta": 5,
-          "out_of_p1": false,
-          "exited_top15": false,
-          "ad_rank": 47
-        }
-      ]
+      "single_action": "我方到手单件价$1.89高于常规竞争(0.8×红线)$1.60且CVR仅4.6%<类目P50(8.0%)，在不击穿10%净利底线内有安全折扣空间→建议叠加 15% 优惠券/会员折扣（到手约$14.44，折后净利约23.7%≥10%，优先用券保划线价）测试14天转化",
+      "verify_kpi": "14日内转化率从4.6%提至≥8.0%，且折后净利率≥10%"
     },
     {
       "shop_label": "21-EU-FR",
@@ -875,14 +1194,14 @@
       "priority": "🟡 P1",
       "prio_rank": 2,
       "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
+      "source_batch": "v3.5.2-B3(归因)",
       "mission_stage": "长尾利润款",
-      "gate_summary": "利润🟢(净利23.5%/线10%,CPA €0.0/毛利€4.0)｜库存🟢(可售106d/现货含转运110d[转运8],在途178)｜口碑🔴(3.8★,30d退0.0%/红线6.7%)",
+      "gate_summary": "利润🟢(净利20.9%/线10%,CPA €0.0/毛利€4.0)｜库存🟢(可售88d/现货含转运91d[转运5],已剔UK-EFN假镜像103,在途178)｜口碑🔴(3.8★,30d退0.0%/红线6.7%)",
       "est_impact_usd": 50.0,
-      "trigger_evidence": "主推 B0G6YYZ9R7 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「piercing conch」(月搜3,336, 自然位 #38→#55(-17位))；「piercing titane astm-f136」(月搜964, 自然位 #18→#28(-10位))（关联诱因：评分跌至3.8★）",
+      "trigger_evidence": "【衰退主因】内因滑坡(欧盟局部断货(含UK-EFN假镜像103件)/评分跌至3.8★) + 强力新品抢坑(1款)｜【下滑词】「piercing conch」(月搜3,336, 近30d月均自然位 #38→#55(-17位))；「piercing titane astm-f136」(月搜964, 近30d月均自然位 #18→#28(-10位))｜【大词流量】「piercing conch」月搜3,336/环比-20%/同比+20%/Exact CPC €0.40/词购买率0.7%｜❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×)｜【核心竞品定价】我方€5.33/件 vs Top8中位€6.50/件(比竞品低18%)；有1款头部竞品降价/大券(B0GS5ZF1FS(Kakonia €23.80→€19.99))｜【强力新品监测】发现1款强力新品抢坑：B0GS5ZF1FS(Kakonia, 2026-05上架, €19.99, 月销154/-44%, 116评)｜【自身诊断】欧盟局部断货(含UK-EFN假镜像103件)、评分跌至3.8★",
       "target_object": "主推 B0G6YYZ9R7｜核心词「piercing conch」等2词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「piercing conch」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「piercing conch」自然排名回升至 ≤ #41（保住首页）",
+      "single_action": "【先止内因·禁盲加TOS】衰退主因在自身(欧盟局部断货(含UK-EFN假镜像103件)/评分跌至3.8★)→优先修复差评/补齐断码或优化主图拉回CVR，内因企稳后再对「piercing conch」加码精准卡位",
+      "verify_kpi": "14日内「piercing conch」自然排名止跌回升（目标 ≤ #41）且不盲烧高CPA",
       "raw_drops": [
         {
           "keyword": "piercing conch",
@@ -890,7 +1209,7 @@
           "prev_rank": 38,
           "curr_rank": 55,
           "delta": 17,
-          "out_of_p1": true,
+          "out_of_p1": false,
           "exited_top15": false,
           "ad_rank": null
         },
@@ -904,36 +1223,20 @@
           "exited_top15": false,
           "ad_rank": null
         }
-      ]
-    },
-    {
-      "shop_label": "21-EU-DE",
-      "parent_asin": "B0HC182DS1",
-      "product_name": "磁吸莫桑耳钉DE(M0002)",
-      "owner": "肖雨(21EU)",
-      "priority": "🟡 P1",
-      "prio_rank": 2,
-      "card_type": "核心词自然位·排名下降预警",
-      "source_batch": "v3.5-B3",
-      "mission_stage": "长尾利润款",
-      "gate_summary": "利润🟡(净利19.5%/线10%,CPA €14.6/毛利€8.7)｜库存🟢(可售101d/现货含转运103d[转运2],在途0)｜口碑🔴(3.6★,30d退6.7%/红线6.7%)",
-      "est_impact_usd": 50.0,
-      "trigger_evidence": "主推 B0FVWRNPJG 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「magnet ohrringe damen」(月搜1,473, 自然位 #28→#56(-28位))（关联诱因：评分跌至3.6★）",
-      "target_object": "主推 B0FVWRNPJG｜核心词「magnet ohrringe damen」等1词",
-      "single_action": "先核查实时日级自然位及是否因断码/丢购物车/竞品降价导致下滑；若确系排名掉位，对「magnet ohrringe damen」等核心词在【SP精准】活动加码TOS溢价稳住首页卡位",
-      "verify_kpi": "14日内「magnet ohrringe damen」自然排名回升至 ≤ #31（保住首页）",
-      "raw_drops": [
-        {
-          "keyword": "magnet ohrringe damen",
-          "vol": 1473,
-          "prev_rank": 28,
-          "curr_rank": 56,
-          "delta": 28,
-          "out_of_p1": true,
-          "exited_top15": false,
-          "ad_rank": 2
-        }
-      ]
+      ],
+      "root_cause_attribution": {
+        "primary_kw": "piercing conch",
+        "verdict": "内因滑坡(欧盟局部断货(含UK-EFN假镜像103件)/评分跌至3.8★) + 强力新品抢坑(1款)",
+        "kw_mom_pct": -0.199,
+        "kw_yoy_pct": 0.203,
+        "comp_unit_med": 6.5,
+        "our_unit_price": 5.33,
+        "price_cut_cnt": 1,
+        "strong_new_cnt": 1,
+        "strong_new_top": [
+          "B0GS5ZF1FS"
+        ]
+      }
     },
     {
       "shop_label": "28-US",
@@ -945,12 +1248,403 @@
       "card_type": "价格策略·竞品锚定降价/加券",
       "source_batch": "v3.3-B3(新)",
       "mission_stage": "新品冷启动",
-      "gate_summary": "利润🟢(净利25.8%/线10%,CPA $0.0/毛利$2.1)｜库存🔴(可售0d/绿线21d,在途404)｜口碑🟢(4.3★,30d退0.0%/红线8.5%)",
+      "gate_summary": "利润🟢(净利32.1%/线10%,CPA $0.0/毛利$2.1)｜库存🔴(可售0d/现货含转运23d[转运75],在途242)｜口碑🟢(4.4★,30d退0.0%/红线6.7%)",
       "est_impact_usd": 45.0,
-      "trigger_evidence": "我方$24.99(1件=$24.99/件, 达竞品217%) > 常规竞争(0.8×红线)$9.19，且CVR 3.0%<类目P50(7.4%)｜对标竞品：B0C9CRKLMV($9.99/1件=$9.99/件,月销1279)、B0CJCKJTYP($12.99/1件=$12.99/件,月销1279)",
+      "trigger_evidence": "我方$24.99(1件=$24.99/件, 达竞品217%) > 常规竞争(0.8×红线)$9.19，且CVR 4.4%<类目P50(7.4%)｜对标竞品：B0C9CRKLMV($9.99/1件=$9.99/件,月销1279)、B0CJCKJTYP($12.99/1件=$12.99/件,月销1279)",
       "target_object": "主推 B0HN25VH7Y（当前标价$24.99）",
       "single_action": "❄️ 卖家精灵趋势[flat back earrings]：历史12月淡季(指数0.76×, 峰谷1.6×)｜强季节品(1.6×) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
       "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
+    },
+    {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0G1Y2JJHC",
+      "product_name": "St Christopher项链UK",
+      "owner": "肖雨(21EU)",
+      "priority": "🟡 P1",
+      "prio_rank": 2,
+      "card_type": "价格策略·竞品锚定降价/加券",
+      "source_batch": "v3.3-B3(新)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🔴(净利-87.4%/线10%,CPA £9.8/毛利£8.3)｜库存🔴(可售0d/现货含转运1d[转运2],在途48)｜口碑🔴(3.6★,30d退11.7%/红线10.8%)",
+      "est_impact_usd": 45.0,
+      "trigger_evidence": "我方£27.99(1件=£27.99/件, 达竞品112%) > 常规竞争(0.8×红线)£19.99，且CVR 5.1%<类目P50(8.4%)｜对标竞品：B07HQMPS3R(£17.99/1件=£17.99/件,月销633)、B09BYPH931(£12.74/1件=£12.74/件,月销633)、B0DJ17QKGY(£25.00/1件=£25.00/件,月销368)",
+      "target_object": "主推 B0G1XY39TT（当前标价£27.99）",
+      "single_action": "📉 卖家精灵趋势[cross necklace for men]：🎄 圣诞节后流量回落期(历史换月搜量-28%) → 当前处于淡季/节后回落期，降价或叠加大额Coupon需求弹性弱、极易白损净利！暂缓降价/加券，优先稳价控广告并优化主图卖点，待旺季搜索回升再测试折扣",
+      "verify_kpi": "淡季/节后守住净利率≥10%不盲目打折，待类目搜量回升后再测CVR"
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DY1RN3CW",
+      "product_name": "抓球器/穿刺辅助器",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利13.7%/线10%,CPA $2.1/毛利$5.4)｜库存🟢(可售36d/现货含转运40d[转运3111],在途25134)｜口碑🟢(4.5★,30d退1.4%/红线5.1%)",
+      "est_impact_usd": 6620.16,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0DY1P8PB2 发现3个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售36d/净利13.7%达标）：「jewelry pliers」(自然位#40, 月搜63,864, 广告位无/14d曝光0)；「tongue rings」(自然位#46, 月搜56,125, 广告位无/14d曝光0)；「nose piercing jewelry」(自然位#38, 月搜40,801, 广告位无/14d曝光13)",
+      "target_object": "主推 B0DY1P8PB2｜新建/加入SP精准活动（词「jewelry pliers」等3词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 3 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「jewelry pliers」获得稳定精准曝光且自然位较当前#40进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "jewelry pliers",
+          "rank": 40,
+          "vol": 63864,
+          "share": 0.027,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        },
+        {
+          "keyword": "tongue rings",
+          "rank": 46,
+          "vol": 56125,
+          "share": 0.022,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        },
+        {
+          "keyword": "nose piercing jewelry",
+          "rank": 38,
+          "vol": 40801,
+          "share": 0.015,
+          "bid": 0.0,
+          "ad_impr_14d": 13
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0CT52MPGD",
+      "product_name": "莫桑石蝴蝶扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·竞品高自然位反查",
+      "source_batch": "v3.6-B3(轨1)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利16.2%/线10%,CPA $7.6/毛利$9.9)｜库存🟢(可售57d/现货含转运61d[转运845],在途13300)｜口碑🔴(4.4★,30d退8.0%/红线6.7%)",
+      "est_impact_usd": 6065.8254,
+      "trigger_evidence": "【轨①·竞品高自然位抢流】反查我方具备显著优势的同规格竞品（B0HBQCKSJR 月销608｜我方评分高+0.2★），挖出1个竞品稳居首页前排而我方未投精准的高潜词：「martini setting diamond studs」(月搜8,752, 竞品B0HBQCKSJR自然位#14/我方无位, 我方优势:评分高+0.2★)",
+      "target_object": "主推 B0CT5G4YRH｜对标竞品 B0HBQCKSJR｜新建SP精准词「martini setting diamond studs」等1词",
+      "single_action": "借我方【评分高+0.2★】差异化优势，将上述 Top 1 个竞品高自然位词加入【SP精准】活动抢占首页流量（优先配图突出性价比/口碑优势，单变量测试14天）",
+      "verify_kpi": "14日内「martini setting diamond studs」等竞品词出单跑通且CPA≤毛利，逐步切入自然首页",
+      "raw_terms": [
+        {
+          "keyword": "martini setting diamond studs",
+          "vol": 8752,
+          "comp_asin": "B0HBQCKSJR",
+          "comp_brand": "Delzzad",
+          "comp_rank": 14,
+          "comp_price": 19.99,
+          "comp_sales": 608,
+          "adv_label": "评分高+0.2★",
+          "our_rank": null,
+          "bid": 0.0
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FC2977KX",
+      "product_name": "G23钛平扣耳钉",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟡(净利16.5%/线10%,CPA $4.4/毛利$4.6)｜库存🟢(可售36d/现货含转运42d[转运1016],在途9428)｜口碑🟡(4.2★,30d退4.7%/红线6.7%)",
+      "est_impact_usd": 2125.5854999999997,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0FC2FP4TN 发现1个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售36d/净利16.5%达标）：「nose rings gold」(自然位#42, 月搜23,765, 广告位无/14d曝光0)",
+      "target_object": "主推 B0FC2FP4TN｜新建/加入SP精准活动（词「nose rings gold」等1词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 1 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「nose rings gold」获得稳定精准曝光且自然位较当前#42进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "nose rings gold",
+          "rank": 42,
+          "vol": 23765,
+          "share": 0.011,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0GFDCW7H9",
+      "product_name": "20PCS Clear Glass Ear St…",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·竞品高自然位反查",
+      "source_batch": "v3.6-B3(轨1)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利28.8%/线10%,CPA $4.2/毛利$9.2)｜库存🟡(可售29d/现货含转运31d[转运81],在途216)｜口碑🟢(4.5★,30d退1.1%/红线8.5%)",
+      "est_impact_usd": 1596.4433999999999,
+      "trigger_evidence": "【轨①·竞品高自然位抢流】反查我方具备显著优势的同规格竞品（B0C38Y84CC 月销648｜我方多件装优势(24vs18)），挖出2个竞品稳居首页前排而我方未投精准的高潜词：「ear weights」(月搜9,243, 竞品B0C38Y84CC自然位#20/我方无位, 我方优势:多件装优势(24vs18))；「stretching kit」(月搜2,404, 竞品B0C38Y84CC自然位#20/我方#14, 我方优势:多件装优势(24vs18))",
+      "target_object": "主推 B0GFD7SM9N｜对标竞品 B0C38Y84CC｜新建SP精准词「ear weights」等2词",
+      "single_action": "借我方【多件装优势(24vs18)】差异化优势，将上述 Top 2 个竞品高自然位词加入【SP精准】活动抢占首页流量（优先配图突出性价比/口碑优势，单变量测试14天）",
+      "verify_kpi": "14日内「ear weights」等竞品词出单跑通且CPA≤毛利，逐步切入自然首页",
+      "raw_terms": [
+        {
+          "keyword": "ear weights",
+          "vol": 9243,
+          "comp_asin": "B0C38Y84CC",
+          "comp_brand": "TBOSEN",
+          "comp_rank": 20,
+          "comp_price": 19.55,
+          "comp_sales": 648,
+          "adv_label": "多件装优势(24vs18)",
+          "our_rank": null,
+          "bid": 0.0
+        },
+        {
+          "keyword": "stretching kit",
+          "vol": 2404,
+          "comp_asin": "B0C38Y84CC",
+          "comp_brand": "TBOSEN",
+          "comp_rank": 20,
+          "comp_price": 19.55,
+          "comp_sales": 648,
+          "adv_label": "多件装优势(24vs18)",
+          "our_rank": 14,
+          "bid": 0.0
+        }
+      ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0GS5C2BL6",
+      "product_name": "曲奇耳钉(E0001)",
+      "owner": "孙子琴",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·竞品高自然位反查",
+      "source_batch": "v3.6-B3(轨1)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利25.5%/线10%,CPA $2.8/毛利$5.4)｜库存🟢(可售33d/现货含转运35d[转运146],在途694)｜口碑🟢(4.4★,30d退1.9%/红线6.7%)",
+      "est_impact_usd": 1052.1054,
+      "trigger_evidence": "【轨①·竞品高自然位抢流】反查我方具备显著优势的同规格竞品（B0D4VV1FV3 月销1,598｜我方单件价低29%），挖出2个竞品稳居首页前排而我方未投精准的高潜词：「gold earrings for men」(月搜9,585, 竞品B0D4VV1FV3自然位#14/我方#40, 我方优势:单件价低29%)；「gold earrings men」(月搜5,117, 竞品B0D4VV1FV3自然位#21/我方#29, 我方优势:单件价低29%)",
+      "target_object": "主推 B0GS587SL6｜对标竞品 B0D4VV1FV3｜新建SP精准词「gold earrings for men」等2词",
+      "single_action": "借我方【单件价低29%】差异化优势，将上述 Top 2 个竞品高自然位词加入【SP精准】活动抢占首页流量（优先配图突出性价比/口碑优势，单变量测试14天）",
+      "verify_kpi": "14日内「gold earrings for men」等竞品词出单跑通且CPA≤毛利，逐步切入自然首页",
+      "raw_terms": [
+        {
+          "keyword": "gold earrings for men",
+          "vol": 9585,
+          "comp_asin": "B0D4VV1FV3",
+          "comp_brand": "BSMCXB",
+          "comp_rank": 14,
+          "comp_price": 13.99,
+          "comp_sales": 1598,
+          "adv_label": "单件价低29%",
+          "our_rank": 40,
+          "bid": 0.0
+        },
+        {
+          "keyword": "gold earrings men",
+          "vol": 5117,
+          "comp_asin": "B0D4VV1FV3",
+          "comp_brand": "BSMCXB",
+          "comp_rank": 21,
+          "comp_price": 13.99,
+          "comp_sales": 1598,
+          "adv_label": "单件价低29%",
+          "our_rank": 29,
+          "bid": 0.0
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G4D1L7GN",
+      "product_name": "平背穿刺耳钉套装",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🔴(净利12.4%/线10%,CPA $7.0/毛利$5.4)｜库存🟢(可售62d/现货含转运65d[转运187],在途1204)｜口碑🟡(4.3★,30d退6.1%/红线6.7%)",
+      "est_impact_usd": 940.2705,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0G4CY572G 发现2个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售62d/净利12.4%达标）：「bezel earrings」(自然位#30, 月搜8,230, 广告位无/14d曝光0)；「astm f136 titanium earrings」(自然位#33, 月搜3,745, 广告位无/14d曝光0)",
+      "target_object": "主推 B0G4CY572G｜新建/加入SP精准活动（词「bezel earrings」等2词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 2 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「bezel earrings」获得稳定精准曝光且自然位较当前#30进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "bezel earrings",
+          "rank": 30,
+          "vol": 8230,
+          "share": 0.019,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        },
+        {
+          "keyword": "astm f136 titanium earrings",
+          "rank": 33,
+          "vol": 3745,
+          "share": 0.01,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        }
+      ]
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0GS5C2BL6",
+      "product_name": "曲奇耳钉(E0001)",
+      "owner": "孙子琴",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利25.5%/线10%,CPA $2.8/毛利$5.4)｜库存🟢(可售33d/现货含转运35d[转运146],在途694)｜口碑🟢(4.4★,30d退1.9%/红线6.7%)",
+      "est_impact_usd": 876.7544999999999,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0GS587SL6 发现3个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售33d/净利25.5%达标）：「mens gold earrings」(自然位#43, 月搜3,465, 广告位无/14d曝光3)；「men earrings gold」(自然位#45, 月搜2,058, 广告位无/14d曝光6)；「men gold earrings」(自然位#42, 月搜1,895, 广告位无/14d曝光3)",
+      "target_object": "主推 B0GS587SL6｜新建/加入SP精准活动（词「mens gold earrings」等3词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 3 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「mens gold earrings」获得稳定精准曝光且自然位较当前#43进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "mens gold earrings",
+          "rank": 43,
+          "vol": 3465,
+          "share": 0.071,
+          "bid": 0.0,
+          "ad_impr_14d": 3
+        },
+        {
+          "keyword": "men earrings gold",
+          "rank": 45,
+          "vol": 2058,
+          "share": 0.042,
+          "bid": 0.0,
+          "ad_impr_14d": 6
+        },
+        {
+          "keyword": "men gold earrings",
+          "rank": 42,
+          "vol": 1895,
+          "share": 0.032,
+          "bid": 0.0,
+          "ad_impr_14d": 3
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSDW1ZYB",
+      "product_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·竞品高自然位反查",
+      "source_batch": "v3.6-B3(轨1)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🔴(净利17.9%/线10%,CPA $8.7/毛利$7.6)｜库存🟢(可售59d/现货含转运66d[转运179],在途510)｜口碑🔴(4.4★,30d退13.6%/红线6.7%)",
+      "est_impact_usd": 718.4592,
+      "trigger_evidence": "【轨①·竞品高自然位抢流】反查我方具备显著优势的同规格竞品（B0HBQCKSJR 月销611｜我方评分高+0.3★），挖出1个竞品稳居首页前排而我方未投精准的高潜词：「martini setting diamond studs」(月搜8,752, 竞品B0HBQCKSJR自然位#14/我方无位, 我方优势:评分高+0.3★)",
+      "target_object": "主推 B0FSDWK967｜对标竞品 B0HBQCKSJR｜新建SP精准词「martini setting diamond studs」等1词",
+      "single_action": "借我方【评分高+0.3★】差异化优势，将上述 Top 1 个竞品高自然位词加入【SP精准】活动抢占首页流量（优先配图突出性价比/口碑优势，单变量测试14天）",
+      "verify_kpi": "14日内「martini setting diamond studs」等竞品词出单跑通且CPA≤毛利，逐步切入自然首页",
+      "raw_terms": [
+        {
+          "keyword": "martini setting diamond studs",
+          "vol": 8752,
+          "comp_asin": "B0HBQCKSJR",
+          "comp_brand": "Delzzad",
+          "comp_rank": 14,
+          "comp_price": 19.99,
+          "comp_sales": 611,
+          "adv_label": "评分高+0.3★",
+          "our_rank": null,
+          "bid": 0.0
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSXQJ9C7",
+      "product_name": "穿刺钳工具套装",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利17.2%/线10%,CPA $3.4/毛利$6.3)｜库存🟢(可售38d/现货含转运54d[转运705],在途3074)｜口碑🟡(4.5★,30d退2.5%/红线8.5%)",
+      "est_impact_usd": 603.8385,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0FSXTXRSS 发现1个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售38d/净利17.2%达标）：「tapers for ears」(自然位#39, 月搜4,218, 广告位无/14d曝光0)",
+      "target_object": "主推 B0FSXTXRSS｜新建/加入SP精准活动（词「tapers for ears」等1词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 1 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「tapers for ears」获得稳定精准曝光且自然位较当前#39进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "tapers for ears",
+          "rank": 39,
+          "vol": 4218,
+          "share": 0.019,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0DL44G9ZV",
+      "product_name": "3 Pairs Moissanite Earri…",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "衰退老品",
+      "gate_summary": "利润🔴(净利13.7%/线10%,CPA $8.7/毛利$7.1)｜库存🟡(可售19d/现货含转运25d[转运125],在途1678)｜口碑🟢(4.4★,30d退3.7%/红线6.7%)",
+      "est_impact_usd": 532.2555,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0DL43L29Q 发现5个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售19d/净利13.7%达标）：「925 earrings」(自然位#38, 月搜2,751, 广告位无/14d曝光0)；「white gold stud earrings」(自然位#25, 月搜2,467, 广告位无/14d曝光5)；「14k white gold earrings」(自然位#46, 月搜1,970, 广告位无/14d曝光0)；「moissanite earrings studs」(自然位#33, 月搜1,901, 广告位无/14d曝光0)",
+      "target_object": "主推 B0DL43L29Q｜新建/加入SP精准活动（词「925 earrings」等4词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 4 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「925 earrings」获得稳定精准曝光且自然位较当前#38进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "925 earrings",
+          "rank": 38,
+          "vol": 2751,
+          "share": 0.013,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        },
+        {
+          "keyword": "white gold stud earrings",
+          "rank": 25,
+          "vol": 2467,
+          "share": 0.012,
+          "bid": 0.0,
+          "ad_impr_14d": 5
+        },
+        {
+          "keyword": "14k white gold earrings",
+          "rank": 46,
+          "vol": 1970,
+          "share": 0.003,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        },
+        {
+          "keyword": "moissanite earrings studs",
+          "rank": 33,
+          "vol": 1901,
+          "share": 0.008,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        }
+      ]
     },
     {
       "shop_label": "29-US",
@@ -961,13 +1655,122 @@
       "prio_rank": 3,
       "card_type": "价格策略·竞品锚定提价空间",
       "source_batch": "v3.3-B3(新)",
-      "mission_stage": "稳定现金牛",
-      "gate_summary": "利润🟢(净利11.8%/线10%,CPA $5.8/毛利$7.3)｜库存🟢(可售50d/现货含转运64d[转运964],在途2230)｜口碑🟡(4.2★,30d退3.9%/红线8.5%)",
-      "est_impact_usd": 376.55,
-      "trigger_evidence": "我方到手单件价$6.66仅占竞品中位数($12.78/件)的52%，显著低于常规竞争(0.8×红线)$10.22；且CVR 14.8%≥类目P50(8.0%)、可售50天≥30天｜对标竞品：B0F228LMN5($9.88/1件=$9.88/件,月销69343)、B0GZB1V3TD($15.98/1件=$15.98/件,月销3232)、B0FHVS3L6D($14.99/1件=$14.99/件,月销1694)",
+      "mission_stage": "爆款主推",
+      "gate_summary": "利润🟢(净利12.2%/线10%,CPA $5.5/毛利$7.3)｜库存🟢(可售47d/现货含转运57d[转运721],在途2242)｜口碑🟢(4.3★,30d退3.9%/红线8.5%)",
+      "est_impact_usd": 423.3,
+      "trigger_evidence": "我方到手单件价$6.66仅占竞品中位数($12.78/件)的52%，显著低于常规竞争(0.8×红线)$10.22；且CVR 14.8%≥类目P50(8.0%)、可售47天≥30天｜对标竞品：B0F228LMN5($9.88/1件=$9.88/件,月销69343)、B0GZB1V3TD($15.98/1件=$15.98/件,月销3232)、B0FHVS3L6D($14.99/1件=$14.99/件,月销1694)",
       "target_object": "主推 B0GL2SF1WV（当前标价$19.99）",
       "single_action": "存在安全提价空间→小步测试提价+5.0%至 $20.99（提价后单件价$7.00仍≤常规竞争(0.8×红线)$10.22），冻结广告单变量观察7天",
-      "verify_kpi": "7日内日均销量跌幅≤5%且净利率抬升约+4.3pp（预计月增利≈$1506）"
+      "verify_kpi": "7日内日均销量跌幅≤5%且净利率抬升约+4.3pp（预计月增利≈$1693）"
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0F9WJ5YW6",
+      "product_name": "Moissanite Earrings Flat…",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利36.3%/线10%,CPA $8.7/毛利$10.5)｜库存🟢(可售47d/现货含转运50d[转运40],在途196)｜口碑🔴(4.4★,30d退6.8%/红线6.7%)",
+      "est_impact_usd": 367.03349999999995,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0DX715G5Y 发现5个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售47d/净利36.3%达标）：「oval earrings studs」(自然位#24, 月搜2,621, 广告位无/14d曝光49)；「oval moissanite earrings」(自然位#42, 月搜2,620, 广告位无/14d曝光15)；「flat back diamond stud earrings」(自然位#29, 月搜1,817, 广告位无/14d曝光5)；「moissanite studs」(自然位#34, 月搜1,802, 广告位无/14d曝光0)",
+      "target_object": "主推 B0DX715G5Y｜新建/加入SP精准活动（词「oval earrings studs」等4词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 4 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「oval earrings studs」获得稳定精准曝光且自然位较当前#24进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "oval earrings studs",
+          "rank": 24,
+          "vol": 2621,
+          "share": 0.044,
+          "bid": 0.0,
+          "ad_impr_14d": 49
+        },
+        {
+          "keyword": "oval moissanite earrings",
+          "rank": 42,
+          "vol": 2620,
+          "share": 0.045,
+          "bid": 0.0,
+          "ad_impr_14d": 15
+        },
+        {
+          "keyword": "flat back diamond stud earrings",
+          "rank": 29,
+          "vol": 1817,
+          "share": 0.039,
+          "bid": 0.0,
+          "ad_impr_14d": 5
+        },
+        {
+          "keyword": "moissanite studs",
+          "rank": 34,
+          "vol": 1802,
+          "share": 0.034,
+          "bid": 0.0,
+          "ad_impr_14d": 0
+        }
+      ]
+    },
+    {
+      "shop_label": "48-US",
+      "parent_asin": "B0G43SWYCN",
+      "product_name": "Moissanite Necklaces for…",
+      "owner": "林倩芬",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·自身自然词补投",
+      "source_batch": "v3.6-B3(轨3)",
+      "mission_stage": "稳定现金牛",
+      "gate_summary": "利润🟢(净利26.0%/线10%,CPA $6.0/毛利$11.6)｜库存🟢(可售26d/现货含转运31d[转运59],在途556)｜口碑🟢(4.8★,30d退6.4%/红线10.8%)",
+      "est_impact_usd": 316.6905,
+      "trigger_evidence": "【轨③·自身自然词曝光不足】反查主推 B0G443FLCC 发现1个已有首页自然位但未建SP精准且几乎无广告曝光的词（已核对实时精准词库与产品属性，可售26d/净利26.0%达标）：「solitaire necklace women」(自然位#15, 月搜2,212, 广告位无/14d曝光20)",
+      "target_object": "主推 B0G443FLCC｜新建/加入SP精准活动（词「solitaire necklace women」等1词）",
+      "single_action": "自然相关性已获平台认可但缺乏广告推力→将上述 Top 1 个已有自然位词加入【SP精准】活动补足首页付费曝光，助推自然位冲刺Top 10（单变量观察14天）",
+      "verify_kpi": "14日内「solitaire necklace women」获得稳定精准曝光且自然位较当前#15进一步前移，CPA≤毛利",
+      "raw_terms": [
+        {
+          "keyword": "solitaire necklace women",
+          "rank": 15,
+          "vol": 2212,
+          "share": 0.032,
+          "bid": 0.0,
+          "ad_impr_14d": 20
+        }
+      ]
+    },
+    {
+      "shop_label": "29-US",
+      "parent_asin": "B0H3ZY61FH",
+      "product_name": "保定球健身球(H0001)",
+      "owner": "孙子琴",
+      "priority": "🟢 P2",
+      "prio_rank": 3,
+      "card_type": "机会词加投·竞品高自然位反查",
+      "source_batch": "v3.6-B3(轨1)",
+      "mission_stage": "增长款",
+      "gate_summary": "利润🟢(净利21.5%/线10%,CPA $3.2/毛利$4.4)｜库存🟢(可售27d/现货含转运38d[转运183],在途758)｜口碑🟢(4.9★,30d退6.6%/红线8.5%)",
+      "est_impact_usd": 250.20899999999997,
+      "trigger_evidence": "【轨①·竞品高自然位抢流】反查我方具备显著优势的同规格竞品（B0FQ4RB5T3 月销703｜我方单件价低38% + 评分高+0.6★），挖出1个竞品稳居首页前排而我方未投精准的高潜词：「ben wa balls for women」(月搜2,787, 竞品B0FQ4RB5T3自然位#18/我方无位, 我方优势:单件价低38% + 评分高+0.6★)",
+      "target_object": "主推 B0H3ZQ3HGT｜对标竞品 B0FQ4RB5T3｜新建SP精准词「ben wa balls for women」等1词",
+      "single_action": "借我方【单件价低38% + 评分高+0.6★】差异化优势，将上述 Top 1 个竞品高自然位词加入【SP精准】活动抢占首页流量（优先配图突出性价比/口碑优势，单变量测试14天）",
+      "verify_kpi": "14日内「ben wa balls for women」等竞品词出单跑通且CPA≤毛利，逐步切入自然首页",
+      "raw_terms": [
+        {
+          "keyword": "ben wa balls for women",
+          "vol": 2787,
+          "comp_asin": "B0FQ4RB5T3",
+          "comp_brand": "Mustools",
+          "comp_rank": 18,
+          "comp_price": 15.99,
+          "comp_sales": 703,
+          "adv_label": "单件价低38% + 评分高+0.6★",
+          "our_rank": null,
+          "bid": 0.0
+        }
+      ]
     }
   ]
 }

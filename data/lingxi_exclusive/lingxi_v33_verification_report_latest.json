@@ -1,29 +1,39 @@
 {
-  "anchor_date": "2026-12-29",
-  "actioned_total": 354,
-  "silenced_3d_keys": 70,
+  "anchor_date": "2026-12-30",
+  "actioned_total": 416,
+  "completed_today_by_owner": {
+    "肖雨(21EU)": 21,
+    "林倩芬": 21,
+    "孙子琴": 21
+  },
+  "completed_yesterday_by_owner": {
+    "肖雨(21EU)": 31,
+    "林倩芬": 3
+  },
+  "review_bounce_count": 7,
+  "silenced_3d_keys": 163,
   "grade_counts": {
-    "🟢 T+7显著有效(已沉淀)": 94,
-    "🚫 已驳回/免验真": 75,
-    "🔴 无效/恶化(需复盘)": 22,
-    "🟡 初步改善(待T+7复核)": 55,
-    "⏳ 待T+3验真": 64,
-    "⏳ 长周期质量观察(T+14/T+30)": 12,
-    "⚪ 效果中性/持平": 16,
-    "⚪ 策略观望(非失效)": 6,
+    "🟢 T+7显著有效(已沉淀)": 87,
+    "🚫 已驳回/免验真": 85,
+    "🔴 无效/恶化(需复盘)": 13,
+    "🟡 初步改善(待T+7复核)": 50,
+    "⏳ 待T+3验真": 109,
+    "⏳ 长周期质量观察(T+14/T+30)": 7,
+    "⚪ 策略观望(非失效)": 29,
+    "⚪ 效果中性/持平": 26,
     "🟢 T+3显著有效": 10
   },
   "manager_focus_counts": {
-    "✅ 无需介入": 377,
-    "🔴 T+7恶化需复盘": 22,
-    "⚠️ 敷衍待补动作": 43,
-    "🔴 未处理P0": 34
+    "✅ 无需介入": 627,
+    "🔴 T+7恶化需复盘": 13,
+    "⚠️ 敷衍待补动作": 46,
+    "🔴 未处理P0": 77
   },
-  "playbook_count": 94,
-  "playbook_pure_count": 13,
-  "playbook_multi_action_count": 81,
-  "pitfall_count": 22,
-  "s_tier_count": 48,
-  "a_tier_count": 46,
+  "playbook_count": 87,
+  "playbook_pure_count": 11,
+  "playbook_multi_action_count": 76,
+  "pitfall_count": 13,
+  "s_tier_count": 43,
+  "a_tier_count": 44,
   "ss_cache_date": "2026-12-28"
 }

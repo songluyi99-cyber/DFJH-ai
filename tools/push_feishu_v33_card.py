@@ -78,7 +78,7 @@ def main():
     f_all = meta.get("all_by_family") or {}
     neg_exact = t_all.get("广告否词·高耗0单否词", 0)
     neg_phrase = t_all.get("广告否词·词根词组否定", 0)
-    opp_cnt = t_all.get("机会词加投·高转化词收割", 0)
+    opp_cnt = f_all.get("🔎 机会词加投", 0)
     rank_cnt = t_all.get("核心词自然位·排名下降预警", 0)
     fee_cnt = t_all.get("配送费变动·申请重测", 0)
     price_cnt = f_all.get("🏷️ 价格/促销", 0)
@@ -113,13 +113,42 @@ def main():
     pb_tid = cfg.get("v33_playbook_table_id", "")
     pb_url = f"{BASE_URL}?table={pb_tid}" if pb_tid else f"{BASE_URL}?table={tid}"
     prof_tid = cfg.get("v33_profile_table_id", "")
+    prof_vmap = cfg.get("v33_profile_views") or {}
     prof_url = f"{BASE_URL}?table={prof_tid}" if prof_tid else f"{BASE_URL}?table={tid}"
+    claim_vid = prof_vmap.get("❓ 待确认责任运营(请填写)")
+    claim_url = f"{BASE_URL}?table={prof_tid}&view={claim_vid}" if (prof_tid and claim_vid) else prof_url
+    uncertain_list = meta.get("uncertain_owner_asins") or []
+    uncertain_block = ""
+    if uncertain_list:
+        u_items = "、".join(f"`{u['shop_label']}` **{u['parent_asin']}**(7d销{u['units_7d']}件)" for u in uncertain_list[:6])
+        if len(uncertain_list) > 6:
+            u_items += f" 等共{len(uncertain_list)}款"
+        uncertain_block = f"\n❓ **归属待认领新品（{len(uncertain_list)} 款，请点下方按钮填写责任运营）**：{u_items}"
+    rb_cnt = int(meta.get("review_bounce_cards_count") or 0)
     verify_line = (
-        f"\n🔇 3天静默跳过 **{silenced_cnt}** 张｜🔬 T+3/T+7 复盘：🟢 有效沉淀 **{eff_cnt}**"
+        f"\n🔇 分级静默跳过 **{silenced_cnt}** 张｜🔬 T+3/T+7 复盘：🟢 有效沉淀 **{eff_cnt}**"
         + (f"（T+3有效 **{t3_eff}**）" if t3_eff else "")
-        + f" · 🟡 改善 **{imp_cnt}** · ⛔ 避坑复盘 **{pit_cnt}**"
+        + f" · 🟡 改善 **{imp_cnt}** · 🔁 T+7恶化已回流运营复盘 **{rb_cnt}** 项"
         + (f" · ⚠️ 敷衍待补 **{perf_cnt}**" if perf_cnt else "")
+        + uncertain_block
     )
+    card_actions = [
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 林倩芬今日待办"}, "type": "primary", "url": vurl(["📌 林倩芬今日待办(Top20)", "📌 林倩芬全部待办"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 孙子琴今日待办"}, "type": "primary", "url": vurl(["📌 孙子琴今日待办(Top20)", "📌 孙子琴全部待办"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 肖雨今日待办(21EU)"}, "type": "primary", "url": vurl(["📌 肖雨今日待办(21EU·Top20)", "📌 肖雨全部待办(21EU)"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "✅ 今日已完成反馈"}, "type": "default", "url": vurl(["✅ 今日已完成反馈", "✅ 已处理与反馈留存"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "✂️ 否词与词根专项"}, "type": "default", "url": vurl(["✂️ 广告否词与词根否词专项"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "🧬 单品规格档案(含清仓打标)"}, "type": "default", "url": prof_url},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "🏆 有效动作沉淀库"}, "type": "default", "url": pb_url},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📦 全部待办池"}, "type": "default", "url": vurl(["📦 待办池(备选)", "📋 全部行动卡(按紧急度)"])},
+    ]
+    if uncertain_list:
+        card_actions.insert(3, {
+            "tag": "button",
+            "text": {"tag": "plain_text", "content": f"❓ 认领待分配新品({len(uncertain_list)})"},
+            "type": "danger",
+            "url": claim_url,
+        })
     card = {
         "msg_type": "interactive",
         "card": {
@@ -128,7 +157,7 @@ def main():
                 "template": "indigo",
                 "title": {
                     "tag": "plain_text",
-                    "content": f"📊 灵犀运营中台 v3.5 每日行动早报（{anchor} · 主推 {len(push_cards)} 张 / 池内共 {len(all_cards)} 张）",
+                    "content": f"📊 灵犀运营中台 v3.7 每日行动早报（{anchor} · 主推 {len(push_cards)} 张 / 池内共 {len(all_cards)} 张）",
                 },
             },
             "elements": [
@@ -166,17 +195,7 @@ def main():
                 },
                 {
                     "tag": "action",
-                    "actions": [
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 林倩芬今日待办"}, "type": "primary", "url": vurl(["📌 林倩芬今日待办(Top20)", "📌 林倩芬全部待办"])},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 孙子琴今日待办"}, "type": "primary", "url": vurl(["📌 孙子琴今日待办(Top20)", "📌 孙子琴全部待办"])},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 肖雨今日待办(21EU)"}, "type": "primary", "url": vurl(["📌 肖雨今日待办(21EU·Top20)", "📌 肖雨全部待办(21EU)"])},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "✂️ 否词与词根专项"}, "type": "default", "url": vurl(["✂️ 广告否词与词根否词专项"])},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "🔬 T+3/T+7复盘"}, "type": "default", "url": vurl(["🔬 T+3/T+7 效果复盘", "✅ 已处理与反馈留存"])},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "🏆 有效动作沉淀库"}, "type": "default", "url": pb_url},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "🧬 单品规格档案"}, "type": "default", "url": prof_url},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "📦 全部待办池"}, "type": "default", "url": vurl(["📦 待办池(备选)", "📋 全部行动卡(按紧急度)"])},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "🚨 主管红榜(宋萧帆)"}, "type": "danger", "url": vurl(["🚨 主管验收红榜（宋萧帆）"])},
-                    ],
+                    "actions": card_actions,
                 },
                 {
                     "tag": "note",

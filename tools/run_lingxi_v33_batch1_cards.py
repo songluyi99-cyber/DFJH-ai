@@ -54,6 +54,7 @@ BASELINE_CSV = os.path.join(LINGXI_DATA_DIR, "全四店56款运营分析_v2.0_20
 BENCHMARK_CSV = os.path.join(REPO_ROOT, "data", "benchmarks", "退货率与经营约束基准表_v1.0", "01_二级品类经营约束基准总表.csv")
 FEISHU_JSON = os.path.join(LINGXI_DATA_DIR, "feishu_feedback_latest.json")
 ONLINE_PRODUCTS_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_online_products_latest.json")
+PROFILE_JSON = os.path.join(LINGXI_DATA_DIR, "lingxi_product_profiles_latest.json")
 OUTPUT_JSON_LATEST = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json")
 
 LINGXI_SHOPS = {
@@ -297,32 +298,118 @@ OWNER_OVERRIDES = {
     "B0HN23HMQM": "林倩芬",
     "B0HQH9X9N3": "林倩芬",
     "B0HQH6FT1G": "林倩芬",
+    "B0HTBGXML4": "林倩芬",
+    "B0HQHYP1Y3": "林倩芬",
     "B0FR27RQHQ": "孙子琴",
+    "B0HQJ12MDT": "孙子琴",
+    "B0HQHVDGRX": "孙子琴",
     "B0G1Y2JJHC": "肖雨(21EU)",
 }
+UNCERTAIN_OWNER_LABEL = "待认领(归属待确认)"
+EXCLUDED_OWNER_LABEL = "非灵犀/不纳管"
 
 
-def map_owner_group(raw_owner, shop_label, parent_asin="", live_dev_name=""):
+def load_confirmed_overrides_from_profile():
+    """v3.7: Read operator/manager-confirmed `人工确认·责任运营` AND `人工标注·产品阶段(清库存打标)` live from Feishu profile table (with local cache fallback)."""
+    owners_out = {}
+    stages_out = {}
+    if os.path.exists(PROFILE_JSON):
+        try:
+            data = json.load(open(PROFILE_JSON, encoding="utf-8"))
+            for _k, p in (data.get("profiles") or {}).items():
+                sh = str(p.get("shop_label") or "").strip()
+                pa = str(p.get("parent_asin") or "").strip()
+                co = str(p.get("confirmed_owner") or "").strip()
+                ls = str(p.get("lifecycle_stage") or "").strip()
+                if co and sh and pa:
+                    owners_out[(sh, pa)] = co
+                if ls and sh and pa:
+                    stages_out[(sh, pa)] = ls
+        except Exception:
+            pass
+    # Live read-only pull from Feishu profile table so any same-day manual claim or clearance tag takes effect IMMEDIATELY!
+    try:
+        fs_cfg_p = os.path.join(os.path.expanduser("~"), ".gemini", "config", "feishu_lingxi.json")
+        if os.path.exists(fs_cfg_p):
+            fcfg = json.load(open(fs_cfg_p, encoding="utf-8-sig"))
+            prof_tid = fcfg.get("v33_profile_table_id")
+            app_tok = fcfg.get("bitable_app_token")
+            if prof_tid and app_tok and fcfg.get("app_id") and fcfg.get("app_secret"):
+                treq = urllib.request.Request(
+                    "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal",
+                    data=json.dumps({"app_id": fcfg["app_id"], "app_secret": fcfg["app_secret"]}).encode("utf-8"),
+                    headers={"Content-Type": "application/json; charset=utf-8"}, method="POST",
+                )
+                with urllib.request.urlopen(treq, timeout=12) as resp:
+                    tok = json.loads(resp.read().decode("utf-8")).get("tenant_access_token")
+                if tok:
+                    pt = ""
+                    while True:
+                        q = f"https://open.feishu.cn/open-apis/bitable/v1/apps/{app_tok}/tables/{prof_tid}/records?page_size=200"
+                        if pt:
+                            q += f"&page_token={pt}"
+                        rreq = urllib.request.Request(q, headers={"Authorization": f"Bearer {tok}"})
+                        with urllib.request.urlopen(rreq, timeout=15) as rresp:
+                            rd = json.loads(rresp.read().decode("utf-8"))
+                        if rd.get("code") != 0:
+                            break
+                        for rec in (rd.get("data") or {}).get("items") or []:
+                            fd = rec.get("fields") or {}
+                            prod_col = str(fd.get("产品与店铺") or "").strip()
+                            sh = prod_col.split("｜")[0].strip() if "｜" in prod_col else ""
+                            pa = str(fd.get("父ASIN") or "").strip() or (prod_col.split("｜")[-1].strip() if "｜" in prod_col else "")
+                            if not (sh and pa):
+                                continue
+                            co = str(fd.get("人工确认·责任运营") or "").strip()
+                            ls = str(fd.get("人工标注·产品阶段(清库存打标)") or "").strip()
+                            if co:
+                                owners_out[(sh, pa)] = co
+                            if ls:
+                                stages_out[(sh, pa)] = ls
+                        if not (rd.get("data") or {}).get("has_more"):
+                            break
+                        pt = rd["data"].get("page_token") or ""
+    except Exception:
+        pass
+    return owners_out, stages_out
+
+
+def make_short_name_from_title(title, parent_asin):
+    """Build a crisp <=26 char display short_name for dynamically auto-enrolled new launches."""
+    t = re.sub(r"\s+", " ", str(title or "").strip())
+    if not t:
+        return f"新品 {parent_asin}"
+    t = re.sub(r"^(?:GEMQUEEN|MUSECLOUD|BOOTMOON|SLLAISS|LINGXI|FOR)\s+", "", t, flags=re.I)
+    t = re.split(r"[,|–—\-]{1,2}\s*", t)[0].strip() or t
+    return (t[:24] + "…") if len(t) > 25 else t
+
+
+def map_owner_group(raw_owner, shop_label, parent_asin="", live_dev_name="", confirmed_owner="", allow_uncertain=False):
+    co = str(confirmed_owner or "").strip()
+    if co in ("林倩芬", "孙子琴", "肖雨(21EU)"):
+        return co, False
     pa = str(parent_asin or "").strip()
     if pa in OWNER_OVERRIDES:
-        return OWNER_OVERRIDES[pa]
+        return OWNER_OVERRIDES[pa], False
     if "21-EU" in str(shop_label or ""):
-        return "肖雨(21EU)"
+        return "肖雨(21EU)", False
     ld = str(live_dev_name or "")
     if "林倩芬" in ld:
-        return "林倩芬"
+        return "林倩芬", False
     if "孙子琴" in ld:
-        return "孙子琴"
+        return "孙子琴", False
     if "肖雨" in ld:
-        return "肖雨(21EU)"
+        return "肖雨(21EU)", False
     s = str(raw_owner or "")
     if "林倩芬" in s:
-        return "林倩芬"
+        return "林倩芬", False
     if "孙子琴" in s:
-        return "孙子琴"
+        return "孙子琴", False
     if "肖雨" in s or "公共" in s:
-        return "肖雨(21EU)"
-    return "林倩芬"
+        return "肖雨(21EU)", False
+    if allow_uncertain:
+        return UNCERTAIN_OWNER_LABEL, True
+    return "林倩芬", False
 
 
 def parse_dt_safe(s):
@@ -396,19 +483,35 @@ def map_subcategory(text, benches):
 
 
 def load_feishu_notes():
-    if not os.path.exists(FEISHU_JSON):
-        return {}
-    fj = json.load(open(FEISHU_JSON, encoding="utf-8"))
     out = {}
-    for tbl_name in ("灵犀每日行动卡台账", "历史行动卡归档"):
-        for rec in ((fj.get("tables") or {}).get(tbl_name) or {}).get("records") or []:
-            fd = rec.get("fields") or {}
-            pa = str(fd.get("父ASIN") or "").strip()
-            sh = str(fd.get("店铺") or "").strip()
-            fb = str(fd.get("运营执行明细或驳回理由") or "").strip()
-            if pa and fb:
-                out.setdefault((sh, pa), fb)
-                out.setdefault(("*", pa), fb)
+    if os.path.exists(FEISHU_JSON):
+        fj = json.load(open(FEISHU_JSON, encoding="utf-8"))
+        for tbl_name in ("灵犀每日行动卡台账", "历史行动卡归档"):
+            for rec in ((fj.get("tables") or {}).get(tbl_name) or {}).get("records") or []:
+                fd = rec.get("fields") or {}
+                pa = str(fd.get("父ASIN") or "").strip()
+                sh = str(fd.get("店铺") or "").strip()
+                fb = str(fd.get("运营执行明细或驳回理由") or "").strip()
+                if pa and fb:
+                    out.setdefault((sh, pa), fb)
+                    out.setdefault(("*", pa), fb)
+    # v3.7: Also aggregate live operator feedback from v3.3 action ledger (catches `清库存`/`弃置`/`停推` written in v3.3 Bitable!)
+    ledger_p = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_action_ledger.json")
+    if os.path.exists(ledger_p):
+        try:
+            ld = json.load(open(ledger_p, encoding="utf-8"))
+            for rec in (ld.get("records") or {}).values():
+                if not isinstance(rec, dict):
+                    continue
+                sh = str(rec.get("shop_label") or "").strip()
+                pa = str(rec.get("parent_asin") or "").strip()
+                fb = str(rec.get("feedback") or "").strip()
+                if sh and pa and fb:
+                    prev = out.get((sh, pa), "")
+                    if fb not in prev:
+                        out[(sh, pa)] = (prev + "；" + fb).strip("；")
+        except Exception:
+            pass
     return out
 
 
@@ -430,10 +533,17 @@ def classify_campaign_role(name, targeting_type=""):
     return "SP手动其他"
 
 
-def classify_mission_stage(open_date_str, units_7d, units_30d, ad_cost_7d, profit_7d, fb, title):
+def classify_mission_stage(open_date_str, units_7d, units_30d, ad_cost_7d, profit_7d, fb, title, rcnt_curr=0, is_auto_enrolled=False, manual_stage=""):
     fb = fb or ""
     t = (title or "").lower()
-    if any(k in fb for k in ["清库存", "清仓", "清货", "停推", "尾货", "淘汰"]):
+    ms_ov = str(manual_stage or "").strip()
+    if ms_ov in ("清库存/停推", "清库存", "停推"):
+        return "清库存", True
+    if ms_ov == "新品冷启动":
+        return "新品冷启动", False
+    if ms_ov == "季节脉冲款":
+        return "节日脉冲款", False
+    if any(k in fb for k in ["清库存", "清仓", "清货", "停推", "尾货", "淘汰", "弃置"]):
         return "清库存", True
     if any(k in fb for k in ["节日", "圣诞", "万圣", "情人节"]) or any(k in t for k in ["christmas", "halloween", "valentine", "holiday", "xmas"]):
         return "节日脉冲款", False
@@ -443,7 +553,7 @@ def classify_mission_stage(open_date_str, units_7d, units_30d, ad_cost_7d, profi
         age_days = (ANCHOR_DT - od).days
     d7 = units_7d / 7.0
     d30 = units_30d / 30.0
-    if age_days <= 45 or "新品" in fb:
+    if age_days <= 45 or "新品" in fb or (is_auto_enrolled and rcnt_curr <= 10 and units_7d >= 1 and units_30d <= max(25, int(units_7d * 5.0))):
         return "新品冷启动", False
     if units_7d == 0 and ad_cost_7d == 0:
         return "停推/清仓观察", True
@@ -464,9 +574,10 @@ def classify_mission_stage(open_date_str, units_7d, units_30d, ad_cost_7d, profi
 # 4. DATA PULLERS (ALL READ-ONLY, LINGXI 8 SHOPS ONLY)
 # ============================================================
 def pull_product_analyze(shop_ids, dim_type, start_date, end_date, metrics, page_size=80, max_pages=10, label=""):
-    all_rows = []
     opts = {"pagination": "normalized", "product_analysis": {"metrics": metrics}}
-    for sid in shop_ids:
+
+    def _pull_sid(sid):
+        out = []
         for page_no in range(1, max_pages + 1):
             res = sf_exec("get_product_analyze_list", {
                 "shop_id_list": [sid], "dim_type": dim_type, "sub_type": 0, "merge_asin": False,
@@ -480,9 +591,16 @@ def pull_product_analyze(shop_ids, dim_type, start_date, end_date, metrics, page
             rows = data.get("rows") or []
             for r in rows:
                 r["_queried_shop_id"] = sid
-                all_rows.append(r)
+                out.append(r)
             if len(rows) < page_size or page_no >= int(data.get("total_pages") or 1):
                 break
+        return out
+
+    all_rows = []
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(_pull_sid, sid) for sid in shop_ids]
+        for ft in as_completed(futs):
+            all_rows.extend(ft.result())
     if label:
         print(f"  [W1] {label}: {len(all_rows)} rows", flush=True)
     return all_rows
@@ -507,8 +625,8 @@ def pull_paged(tool_id, params_base, page_size=50, max_pages=12, options=None):
 
 
 def pull_token_list(tool_id, shop_ids, page_size=200, max_pages=20):
-    out = []
-    for sid in shop_ids:
+    def _pull_one(sid):
+        rows_sid = []
         nt = None
         for _ in range(max_pages):
             pr = {"shop_id": sid, "state": "enabled", "page_size": page_size}
@@ -519,11 +637,70 @@ def pull_token_list(tool_id, shop_ids, page_size=200, max_pages=20):
             rows = data.get("rows") or []
             for r in rows:
                 r["_shop_id"] = sid
-                out.append(r)
+                rows_sid.append(r)
             nt = data.get("next_token") or data.get("nextToken")
             if not nt or len(rows) < page_size:
                 break
+        return rows_sid
+
+    out = []
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(_pull_one, sid) for sid in shop_ids]
+        for ft in as_completed(futs):
+            out.extend(ft.result())
     return out
+
+
+def pull_all_online_products_fast(shop_ids):
+    """v3.6.1 Fast shop-level parallel pull of ALL active+inActive online products across Lingxi 8 shops (~1-2 min total, covers 56 baseline + ALL dynamic new launches in ONE pass!)."""
+    fields = [
+        "shopId", "asin", "parentAsin", "sku", "title", "variationChildStr",
+        "standardPrice", "listingPrice", "salePrices", "currency",
+        "buyBoxWinner", "onlineStatus", "switchFulfillmentTo",
+        "fbaFees", "referralFee", "totalFee", "feeCurrency", "itemDimensions",
+        "rating", "ratingCount", "commoditySku", "inventoryManage", "bsrRank", "devList"
+    ]
+
+    def _pull_shop(sid):
+        out = []
+        seen_ca = set()
+        ps = 50
+        p = 1
+        while p <= 40:
+            res = sf_exec("get_online_product_page_list", {
+                "shop_id_list": [sid], "online_status_list": ["active", "inActive"],
+                "page_no": p, "page_size": ps,
+            }, options={"fields": fields})
+            if res.get("error_code") == "RESULT_BUDGET_EXCEEDED" and ps > 25:
+                ps = 25
+                p = 1
+                out, seen_ca = [], set()
+                continue
+            if res.get("status") != "complete":
+                print(f"    WARN online_products sid={sid} p={p}: {res.get('error_code') or res.get('message')}", flush=True)
+                break
+            data = res.get("data") or {}
+            rows = data.get("rows") or []
+            for r in rows:
+                ca = str(r.get("asin") or "").strip()
+                if ca and ca not in seen_ca:
+                    seen_ca.add(ca)
+                    r["_shop_id"] = sid
+                    out.append(r)
+            tot_p = int(data.get("total_pages") or 1)
+            if len(rows) < ps or p >= tot_p:
+                break
+            p += 1
+        return sid, out
+
+    rows_all = []
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(_pull_shop, sid) for sid in sorted(shop_ids)]
+        for ft in as_completed(futs):
+            sid, srows = ft.result()
+            rows_all.extend(srows)
+    print(f"  [W3] online_products fast all-8-shops rows={len(rows_all)}", flush=True)
+    return rows_all
 
 
 def pull_online_products_for_core(core_parents_by_shop):
@@ -570,6 +747,99 @@ def pull_online_products_for_core(core_parents_by_shop):
                         rows_core.append(r)
     print(f"  [W3] online_products targeted 56-core rows={len(rows_core)}", flush=True)
     return rows_core
+
+
+EU_CONTINENTAL_SHOPS = {"57143", "57141", "57139", "57142"}
+UK_SHOP_ID = "57140"
+
+
+def detect_eu_uk_efn_mirrors(online_rows):
+    """
+    v3.5.1 EU/UK Physical Inventory & EFN Cross-Border Mirror Detector:
+    Amazon's FBA Inventory Age (`invAge0to90Days..365PlusDays`) strictly reflects PHYSICAL FC country
+    and NEVER mirrors EFN cross-border stock.
+    For any EU-continental (DE/FR/ES/IT) child ASIN with `available > 0` and `age_sum <= unfulfillable`:
+      - Cross-check UK (`57140`) live `available` via 1 fast `query_fba_inventory_list` call
+      - Confirm EFN mirror if `(uk_avail > 0 and abs(eu_avail - uk_avail) <= 3)` OR `fbaFees >= 4.20` (EFN €4.96 tier)
+    Returns dict keyed by `(shop_id, child_asin)` -> mirror metadata.
+    """
+    def _age_sum(im):
+        return sum(
+            int(fnum(im.get(k)))
+            for k in ("invAge0to90Days", "invAge91To180Days", "invAge181To270Days", "invAge271To365Days", "invAge365PlusDays")
+        )
+
+    eu_cands = []
+    uk_avail_local = {}
+    for r in online_rows:
+        sid = r["_shop_id"]
+        ca = str(r.get("asin") or "").strip()
+        im = r.get("inventoryManage") or {}
+        av = int(fnum(im.get("available")))
+        if sid == UK_SHOP_ID and ca:
+            uk_avail_local[ca] = av
+        elif sid in EU_CONTINENTAL_SHOPS and ca and av > 0:
+            unful = int(fnum(im.get("unfulfillable")))
+            age_s = _age_sum(im)
+            if age_s <= unful:
+                eu_cands.append((sid, ca, av, age_s, unful, fnum(r.get("fbaFees"), 0.0), r))
+
+    # Cross-verify UK (57140) stock for EU candidate ASINs not already in our UK core online_rows (1 fast call!)
+    need_uk_asins = sorted({ca for _, ca, *_ in eu_cands if ca not in uk_avail_local})
+    if need_uk_asins:
+        for i in range(0, len(need_uk_asins), 50):
+            chunk = need_uk_asins[i:i + 50]
+            res = sf_exec("query_fba_inventory_list", {
+                "shop_id_list": [UK_SHOP_ID], "asins": chunk,
+                "hide_zero": "false", "page_no": 1, "page_size": 100,
+            })
+            for row in (res.get("data") or {}).get("rows") or []:
+                ca_u = str(row.get("asin") or "").strip()
+                if ca_u:
+                    uk_avail_local[ca_u] = int(fnum(row.get("available")))
+
+    efn_map = {}
+    for sid, ca, av, age_s, unful, fee, r in eu_cands:
+        uk_av = uk_avail_local.get(ca, -1)
+        is_uk_match = (uk_av > 0 and abs(av - uk_av) <= 3)
+        is_efn_fee = (fee >= 4.20)
+        if is_uk_match or is_efn_fee:
+            efn_map[(sid, ca)] = {
+                "direction": "UK→EU",
+                "mirrored_qty": av,
+                "uk_avail": uk_av if uk_av >= 0 else av,
+                "eu_age": age_s,
+                "unful": unful,
+                "cat_fee": round(fee, 2),
+                "sku": str(r.get("sku") or ""),
+                "variation": str(r.get("variationChildStr") or ""),
+                "buybox": r.get("buyBoxWinner"),
+            }
+
+    # Symmetrical guard for reverse EU→UK EFN if ever triggered
+    for r in online_rows:
+        if r["_shop_id"] == UK_SHOP_ID:
+            ca = str(r.get("asin") or "").strip()
+            im = r.get("inventoryManage") or {}
+            av = int(fnum(im.get("available")))
+            unful = int(fnum(im.get("unfulfillable")))
+            age_s = _age_sum(im)
+            fee = fnum(r.get("fbaFees"), 0.0)
+            if ca and av > 0 and age_s <= unful and fee >= 3.80:
+                efn_map[(UK_SHOP_ID, ca)] = {
+                    "direction": "EU→UK",
+                    "mirrored_qty": av,
+                    "uk_avail": 0,
+                    "eu_age": age_s,
+                    "unful": unful,
+                    "cat_fee": round(fee, 2),
+                    "sku": str(r.get("sku") or ""),
+                    "variation": str(r.get("variationChildStr") or ""),
+                    "buybox": r.get("buyBoxWinner"),
+                }
+
+    print(f"  [W3-EFN] EU/UK EFN mirror check: candidates={len(eu_cands)} | confirmed_efn_mirrors={len(efn_map)}", flush=True)
+    return efn_map
 
 
 def pull_fba_ship_fee_compare(active_asins_by_shop):
@@ -851,10 +1121,12 @@ def main():
     baseline = load_baseline()
     benches = load_benchmarks()
     feishu_notes = load_feishu_notes()
+    confirmed_owners, confirmed_stages = load_confirmed_overrides_from_profile()
 
     core_parents_by_shop = defaultdict(set)
     core_lookup = {}
     for b in baseline:
+        b["_auto_enrolled"] = False
         sid = b["shop_id"]
         pa = b["父ASIN"].strip()
         core_parents_by_shop[sid].add(pa)
@@ -875,24 +1147,28 @@ def main():
 
     def w2_sp_ads():
         sc = pull_token_list("get_sp_campaign_list", shop_ids, page_size=50, max_pages=25)
-        sa = pull_token_list("get_sp_ad_product_list", shop_ids, page_size=500, max_pages=15)
-        print(f"  [W2] SP campaigns={len(sc)} | SP ad products={len(sa)}", flush=True)
+        b2_meta_p = os.path.join(LINGXI_DATA_DIR, f"lingxi_v35_b2_sp_meta_cache_{ANCHOR_DT.strftime('%Y%m%d')}.json")
+        sa = None
+        if os.path.exists(b2_meta_p):
+            try:
+                mc = json.load(open(b2_meta_p, encoding="utf-8"))
+                if mc.get("sp_ads"):
+                    sa = mc["sp_ads"]
+                    for a in sa:
+                        if not a.get("adGroupId") and a.get("groupId"):
+                            a["adGroupId"] = a["groupId"]
+                    print(f"  [W2] SP campaigns={len(sc)} | SP ad products={len(sa)} (reused same-day cache!)", flush=True)
+            except Exception:
+                sa = None
+        if sa is None:
+            sa = pull_token_list("get_sp_ad_product_list", shop_ids, page_size=500, max_pages=15)
+            print(f"  [W2] SP campaigns={len(sc)} | SP ad products={len(sa)}", flush=True)
         return sc, sa
 
     def w3_online_then_fees():
-        on_rows = pull_online_products_for_core(core_parents_by_shop)
-        # Collect active child ASINs (available > 0 or Active) per shop for targeted FBA fee compare
-        active_by_shop = defaultdict(list)
-        for r in on_rows:
-            sid = r["_shop_id"]
-            ca = str(r.get("asin") or "").strip()
-            im = r.get("inventoryManage") or {}
-            av = int(fnum(im.get("available")))
-            st = str(r.get("onlineStatus") or "").lower()
-            if ca and (av > 0 or st == "active"):
-                active_by_shop[sid].append(ca)
-        bm, cm = pull_fba_ship_fee_compare(active_by_shop)
-        return on_rows, bm, cm
+        on_rows = pull_all_online_products_fast(shop_ids)
+        efn_map = detect_eu_uk_efn_mirrors(on_rows)
+        return on_rows, efn_map
 
     def w5_reviews_logs():
         ra = pull_paged("get_review_detail_page_list", {
@@ -975,10 +1251,91 @@ def main():
         f7 = ex.submit(w7_live_placements)
         p7_rows, p_prev7_rows, p14_rows, p30_rows, c7_rows, c2_rows = f1.result()
         sp_camps, sp_ads = f2.result()
-        online_rows, fee_base_map, fee_curr_map = f34.result()
+        online_rows, efn_mirror_map = f34.result()
         rev_all, rev_del, change_logs = f5.result()
         coupons, seckills, vips, ltsf_rows, stuck_details = f6.result()
         live_placements_by_camp = f7.result()
+
+    def idx_p(rows):
+        return {(r["_queried_shop_id"], extract_parent_asin(r)): r for r in rows if extract_parent_asin(r)}
+
+    p7_idx, pprev7_idx, p14_idx, p30_idx = idx_p(p7_rows), idx_p(p_prev7_rows), idx_p(p14_rows), idx_p(p30_rows)
+    c2_idx = {(r["_queried_shop_id"], extract_child_asin(r)): r for r in c2_rows if extract_child_asin(r)}
+
+    # v3.6.1 Dynamic Active New-Launch Auto-Enrollment across ALL 8 Lingxi shops!
+    # All active+inActive online_rows across all 8 shops are ALREADY pulled in W3 — zero extra catalog queries needed!
+    extra_parents_by_shop = defaultdict(set)
+    extra_meta = {}
+    for k in sorted(set(p7_idx.keys()) | set(p30_idx.keys())):
+        sid_e, pa_e = k
+        if not pa_e or sid_e not in ALLOWED_SHOP_IDS or (sid_e, pa_e) in core_lookup:
+            continue
+        sh_e = LINGXI_SHOPS[sid_e]["label"]
+        if confirmed_owners.get((sh_e, pa_e)) == EXCLUDED_OWNER_LABEL:
+            continue
+        r7_e = p7_idx.get(k)
+        r30_e = p30_idx.get(k)
+        u7_e = int(get_fm(r7_e, "saleNum")) if r7_e else 0
+        ad7_e = abs(get_fm(r7_e, "adTotalCost")) if r7_e else 0.0
+        u30_e = int(get_fm(r30_e, "saleNum")) if r30_e else 0
+        if u7_e >= 3 or ad7_e >= 10.0 or u30_e >= 10 or pa_e in OWNER_OVERRIDES:
+            extra_parents_by_shop[sid_e].add(pa_e)
+            extra_meta[k] = (r7_e or r30_e or {})
+
+    auto_enrolled_count = sum(len(v) for v in extra_parents_by_shop.values())
+    if auto_enrolled_count > 0:
+        print(f"  [v3.6.1 AUTO-ENROLL] Enrolled {auto_enrolled_count} active non-baseline parents across Lingxi 8 shops (using pre-pulled W3 catalog!)", flush=True)
+        pre_on_by_parent = defaultdict(list)
+        for r in online_rows:
+            sid_r = r["_shop_id"]
+            pa_r = str(r.get("parentAsin") or "").strip()
+            ca_r = str(r.get("asin") or "").strip()
+            if pa_r:
+                pre_on_by_parent[(sid_r, pa_r)].append(r)
+            if ca_r:
+                pre_on_by_parent[(sid_r, ca_r)].append(r)
+        for sid_e, pas_e in sorted(extra_parents_by_shop.items()):
+            sh_e = LINGXI_SHOPS[sid_e]["label"]
+            for pa_e in sorted(pas_e):
+                on_for_pa = pre_on_by_parent.get((sid_e, pa_e), [])
+                t_cand = (extra_meta.get((sid_e, pa_e), {}).get("title") or (on_for_pa[0].get("title") if on_for_pa else "") or "")
+                b_new = {
+                    "店铺/站点": sh_e,
+                    "shop_id": sid_e,
+                    "父ASIN": pa_e,
+                    "责任运营": "",
+                    "short_name": make_short_name_from_title(t_cand, pa_e),
+                    "legacy_hero_child": str(on_for_pa[0].get("asin") or pa_e).strip() if on_for_pa else pa_e,
+                    "模拟广告前毛利": "0",
+                    "星级": "0",
+                    "_auto_enrolled": True,
+                }
+                baseline.append(b_new)
+                core_lookup[(sid_e, pa_e)] = b_new
+
+    # Filter online_rows to enrolled parents & run ONE fast FBA fee compare pass ONLY for children with 7d units >= 5!
+    # (Family E requires fb_c["qty"] >= 5 anyway -> reduces amz_profit_fields from ~2,500 SKUs to ~250 SKUs, 10x faster!)
+    c7_selling_keys = set()
+    for r in c7_rows:
+        sid_c = r["_queried_shop_id"]
+        ca_c = extract_child_asin(r)
+        if ca_c and (get_fm(r, "sevenSaleNum") or get_fm(r, "saleNum")) >= 5:
+            c7_selling_keys.add((sid_c, ca_c))
+
+    enrolled_online = []
+    active_by_shop = defaultdict(list)
+    for r in online_rows:
+        sid_r = r["_shop_id"]
+        pa_r = str(r.get("parentAsin") or "").strip()
+        ca_r = str(r.get("asin") or "").strip()
+        if (sid_r, pa_r) in core_lookup or (sid_r, ca_r) in core_lookup:
+            enrolled_online.append(r)
+            if ca_r and (sid_r, ca_r) in c7_selling_keys and (sid_r, ca_r) not in efn_mirror_map:
+                active_by_shop[sid_r].append(ca_r)
+    online_rows = enrolled_online
+    tot_fee_skus = sum(len(set(v)) for v in active_by_shop.values())
+    print(f"  [W4] Querying FBA ship fee compare for {tot_fee_skus} selling child SKUs (u7>=5, excl EFN)...", flush=True)
+    fee_base_map, fee_curr_map = pull_fba_ship_fee_compare(active_by_shop)
 
     # Build online catalog maps FIRST so FC-transfer/processing inventory & parent mappings are available everywhere!
     online_by_parent = defaultdict(list)
@@ -992,12 +1349,6 @@ def main():
         online_by_parent[(sid, pa)].append(r)
         online_by_child[(sid, ca)] = r
 
-    def idx_p(rows):
-        return {(r["_queried_shop_id"], extract_parent_asin(r)): r for r in rows if extract_parent_asin(r)}
-
-    p7_idx, pprev7_idx, p14_idx, p30_idx = idx_p(p7_rows), idx_p(p_prev7_rows), idx_p(p14_rows), idx_p(p30_rows)
-    c2_idx = {(r["_queried_shop_id"], extract_child_asin(r)): r for r in c2_rows if extract_child_asin(r)}
-
     children_by_parent = defaultdict(list)
     child_by_key = {}
     for r in c7_rows:
@@ -1010,10 +1361,13 @@ def main():
         u7 = get_fm(r, "sevenSaleNum") or get_fm(r, "saleNum")
         u14 = get_fm(r, "fourteenSaleNum")
         u30 = get_fm(r, "thirtySaleNum")
-        avail = int(get_fm(r, "available"))
+        avail_raw = int(get_fm(r, "available"))
+        efn_c = efn_mirror_map.get((sid, ca))
+        # v3.5.1: Strip EFN cross-border mirrored stock so local physical available = 0!
+        avail = 0 if efn_c else avail_raw
         in_transit = int(get_fm(r, "inTransit") + get_fm(r, "inboundShipped") + get_fm(r, "inboundReceiving"))
         im_c = (online_by_child.get((sid, ca)) or {}).get("inventoryManage") or {}
-        fc_transfer_c = int(fnum(im_c.get("reservedTransfer"))) + int(fnum(im_c.get("reservedProcessing")))
+        fc_transfer_c = 0 if efn_c else (int(fnum(im_c.get("reservedTransfer"))) + int(fnum(im_c.get("reservedProcessing"))))
         fba_onhand_c = avail + fc_transfer_c
         w_daily = 0.15 * (u3 / 3.0) + 0.35 * (u7 / 7.0) + 0.30 * (u14 / 14.0) + 0.20 * (u30 / 30.0)
         pre_oos = max(u14 / 14.0, u30 / 30.0)
@@ -1027,7 +1381,9 @@ def main():
             "child_asin": ca, "parent_asin": pa,
             "sku": get_fm_raw(r, "sku"),
             "units_7d": int(u7), "units_30d": int(u30),
-            "eff_daily": round(eff_daily, 2), "available": avail, "fc_transfer": fc_transfer_c,
+            "eff_daily": round(eff_daily, 2), "available": avail, "available_raw": avail_raw,
+            "is_efn_mirror": bool(efn_c), "efn_mirrored_qty": efn_c["mirrored_qty"] if efn_c else 0,
+            "fc_transfer": fc_transfer_c,
             "fba_onhand": fba_onhand_c, "in_transit": in_transit,
             "dos": dos, "dos_with_transit": dos_tot,
             "ad_cost_7d": round(get_fm(r, "adTotalCost"), 2),
@@ -1147,13 +1503,22 @@ def main():
         sid = b["shop_id"]
         sh = b["店铺/站点"]
         pa = b["父ASIN"].strip()
+        is_auto_enrolled = bool(b.get("_auto_enrolled"))
+        co_owner = confirmed_owners.get((sh, pa), "")
+        if co_owner == EXCLUDED_OWNER_LABEL:
+            continue
         live_devs = [
             d.get("devName", "")
             for r in online_by_parent.get((sid, pa), [])
             for d in (r.get("devList") or [])
             if isinstance(d, dict) and d.get("devName")
         ]
-        owner = map_owner_group(b["责任运营"], sh, parent_asin=pa, live_dev_name=(live_devs[0] if live_devs else ""))
+        owner, owner_uncertain = map_owner_group(
+            b["责任运营"], sh, parent_asin=pa,
+            live_dev_name=(live_devs[0] if live_devs else ""),
+            confirmed_owner=co_owner,
+            allow_uncertain=is_auto_enrolled,
+        )
         currency = LINGXI_SHOPS[sid]["currency"]
         fx = FX_TO_USD[currency]
         sym = cur_sym(currency)
@@ -1164,7 +1529,10 @@ def main():
         rp7 = pprev7_idx.get((sid, pa))
         r14 = p14_idx.get((sid, pa))
         r30 = p30_idx.get((sid, pa))
-        live_title = (r7.get("title") if r7 else (r30.get("title") if r30 else "")) or short_name
+        on_title_fb = next((str(r.get("title") or "").strip() for r in online_by_parent.get((sid, pa), []) if r.get("title")), "")
+        live_title = (r7.get("title") if r7 else (r30.get("title") if r30 else "")) or on_title_fb or short_name
+        if is_auto_enrolled and short_name.startswith("新品 ") and live_title and live_title != short_name:
+            short_name = make_short_name_from_title(live_title, pa)
         open_date = (get_fm_raw(r7, "openDate") if r7 else "") or (get_fm_raw(r30, "openDate") if r30 else "")
 
         u3 = int(get_fm(r7, "threeSaleNum")) if r7 else 0
@@ -1190,12 +1558,27 @@ def main():
 
         live_gp = round((profit_7d + ad_cost_7d) / u7, 2) if u7 > 0 else v2_pre_ad_gp
         pre_ad_gp = v2_pre_ad_gp if (v2_pre_ad_gp > 0 and currency != "GBP") else (live_gp if live_gp > 0 else v2_pre_ad_gp)
+        if pre_ad_gp <= 0 and sales_7d > 0 and u7 > 0:
+            # Conservative 35% pre-ad GP floor for heavy-coupon/loss new launches so CPA/GP never divides by 0
+            pre_ad_gp = round((sales_7d / u7) * 0.35, 2)
 
-        avail = int(get_fm(r7, "available")) if r7 else 0
+        avail_raw = int(get_fm(r7, "available")) if r7 else 0
+        efn_children = []
+        efn_mirrored_qty = 0
+        for r_on in online_by_parent.get((sid, pa), []):
+            ca_on = str(r_on.get("asin") or "").strip()
+            if (sid, ca_on) in efn_mirror_map:
+                em = efn_mirror_map[(sid, ca_on)]
+                efn_mirrored_qty += em["mirrored_qty"]
+                efn_children.append((ca_on, em))
+        # v3.5.1: Deduct UK/EU EFN cross-border mirrored qty so local EU stock reflects physical reality!
+        avail = max(0, avail_raw - efn_mirrored_qty)
         in_transit = int(get_fm(r7, "inTransit") + get_fm(r7, "inboundShipped") + get_fm(r7, "inboundReceiving")) if r7 else 0
         fc_transfer = sum(
-            int(fnum((r_on.get("inventoryManage") or {}).get("reservedTransfer")))
-            + int(fnum((r_on.get("inventoryManage") or {}).get("reservedProcessing")))
+            0 if (sid, str(r_on.get("asin") or "").strip()) in efn_mirror_map else (
+                int(fnum((r_on.get("inventoryManage") or {}).get("reservedTransfer")))
+                + int(fnum((r_on.get("inventoryManage") or {}).get("reservedProcessing")))
+            )
             for r_on in online_by_parent.get((sid, pa), [])
         )
         fba_onhand = avail + fc_transfer
@@ -1220,18 +1603,25 @@ def main():
         rcnt_prev = int(get_fm(rp7, "ratingCount")) if rp7 else 0
 
         fb = feishu_notes.get((sh, pa)) or feishu_notes.get(("*", pa)) or ""
-        mission_stage, is_clearance = classify_mission_stage(open_date, u7, u30, ad_cost_7d, profit_7d, fb, live_title)
+        manual_st = confirmed_stages.get((sh, pa), "")
+        mission_stage, is_clearance = classify_mission_stage(
+            open_date, u7, u30, ad_cost_7d, profit_7d, fb, live_title,
+            rcnt_curr=rcnt_curr, is_auto_enrolled=is_auto_enrolled, manual_stage=manual_st,
+        )
         bench = map_subcategory(f"{short_name} {live_title}", benches)
         ret_red = max(bench["p80"], bench["p50"] + 0.03)
         ret_yellow = bench["p50"] * 1.3
 
-        # Dynamic Hero #1
+        # Dynamic Hero #1 (v3.7: prefer IN-STOCK children with active sales/spend over OOS children whose ads were ALREADY paused!)
         ch_list = children_by_parent.get((sid, pa), [])
         tot_cad = sum(c["ad_cost_7d"] for c in ch_list)
         tot_cu = sum(c["units_7d"] for c in ch_list)
         for c in ch_list:
-            c["hero_score"] = (0.6 * (c["ad_cost_7d"] / tot_cad if tot_cad > 0 else 0) +
-                               0.4 * (c["units_7d"] / tot_cu if tot_cu > 0 else 0)) if (tot_cad > 0 or tot_cu > 0) else c["units_30d"]
+            base_sc = (0.6 * (c["ad_cost_7d"] / tot_cad if tot_cad > 0 else 0) +
+                       0.4 * (c["units_7d"] / tot_cu if tot_cu > 0 else 0)) if (tot_cad > 0 or tot_cu > 0) else c["units_30d"]
+            # If a child is OOS AND has no active 2d spend/enabled ad, demote so switched in-stock hero takes over!
+            is_dead_oos = (c["available"] == 0 and c["ad_cost_2d"] < 0.5 and not child_adgroups.get((sid, c["child_asin"])))
+            c["hero_score"] = base_sc * (0.05 if is_dead_oos else 1.0)
         ch_list.sort(key=lambda x: (-x["hero_score"], -x["ad_cost_7d"], -x["units_7d"]))
         hero = ch_list[0] if ch_list else None
         hero_asin = hero["child_asin"] if hero else b["legacy_hero_child"]
@@ -1283,10 +1673,11 @@ def main():
         else:
             g3_icon = "🟢"
 
+        efn_note = f",已剔UK-EFN假镜像{efn_mirrored_qty}" if efn_mirrored_qty > 0 else ""
         inv_gate_txt = (
-            f"库存{g2_icon}(可售{dos:.0f}d/现货含转运{dos_onhand:.0f}d[转运{fc_transfer}],在途{in_transit})"
+            f"库存{g2_icon}(可售{dos:.0f}d/现货含转运{dos_onhand:.0f}d[转运{fc_transfer}]{efn_note},在途{in_transit})"
             if fc_transfer > 0 else
-            f"库存{g2_icon}(可售{dos:.0f}d/绿线{scale_dos_green:.0f}d,在途{in_transit})"
+            f"库存{g2_icon}(可售{dos:.0f}d/绿线{scale_dos_green:.0f}d{efn_note},在途{in_transit})"
         )
         gate_summary = (
             f"利润{g1_icon}(净利{profit_rate_7d*100:.1f}%/线10%,CPA {sym}{cpa_7d:.1f}/毛利{sym}{pre_ad_gp:.1f})｜"
@@ -1297,8 +1688,10 @@ def main():
         ctx = {
             "shop_id": sid, "shop_label": sh, "currency": currency, "fx": fx, "sym": sym,
             "parent_asin": pa, "short_name": short_name, "live_title": live_title, "owner": owner,
+            "auto_enrolled": is_auto_enrolled, "owner_uncertain": owner_uncertain,
             "mission_stage": mission_stage, "is_clearance": is_clearance, "is_new": is_new,
             "hero_asin": hero_asin, "hero": hero, "children": ch_list,
+            "efn_children": efn_children, "efn_mirrored_qty": efn_mirrored_qty,
             "child_asins": {c["child_asin"] for c in ch_list} | {str(r.get("asin") or "") for r in online_by_parent.get((sid, pa), [])},
             "units_7d": u7, "units_14d": u14, "units_30d": u30, "eff_daily": round(eff_daily, 2),
             "sales_7d": sales_7d, "profit_7d": profit_7d, "profit_rate_7d": profit_rate_7d,
@@ -1320,6 +1713,7 @@ def main():
 
     all_cards = []
     active_seckill_parents = set()
+    active_coupons_by_parent = defaultdict(list)
     trend_cache = ensure_trend_cache(anchor_date=ANCHOR_DATE)
 
     # Merge identical Pan-EU multi-site storewide expiring coupons into 1 crisp card (avoid 5x spam for EU ops)
@@ -1339,6 +1733,10 @@ def main():
             matched = match_promo_to_parent(sid, f"{pr.get('name') or ''} {pr.get('title') or ''}", ctx_by_shop[sid])
             if ptype == "秒杀BD/LD" and st in ("ACTIVE", "RUNNING", "APPROVED", "UPCOMING") and matched:
                 active_seckill_parents.add((sid, matched["parent_asin"]))
+            if ptype == "优惠券Coupon" and st in ("ACTIVE", "RUNNING", "SCHEDULED", "EXPIRING_SOON") and days_left >= 0 and matched:
+                dv = pr.get("discountValue")
+                dt_c = "%" if pr.get("discountType") == "percentOff" else ""
+                active_coupons_by_parent[(sid, matched["parent_asin"])].append(f"{dv}{dt_c}" if dv else pname[:18])
 
             is_suppressed = st in ("NEEDS_ATTENTION", "SUPPRESSED")
             is_expiring = (st in ("RUNNING", "ACTIVE", "EXPIRING_SOON", "SCHEDULED") and 0 <= days_left <= 7)
@@ -1404,25 +1802,27 @@ def main():
         gs, ms = ctx["gate_summary"], ctx["mission_stage"]
         tr_info = get_product_trend(f"{prod} {ctx['live_title']}", anchor_date=ANCHOR_DATE, cache=trend_cache)
 
-        # Collect live enabled SP campaign names for this parent so low-margin cards ALWAYS cite real campaigns
+        # Collect live SP campaigns that ACTUALLY SPENT in 7d (v3.7: prevents citing campaigns whose keywords are ALL paused!)
         parent_live_camps = []
         seen_cids = set()
-        for ch in ctx["children"]:
-            for cid, _ag, cname in child_adgroups.get((sid, ch["child_asin"]), []):
-                if cid not in seen_cids:
-                    seen_cids.add(cid)
-                    parent_live_camps.append((cname, fnum(enabled_camps.get((sid, cid), {}).get("budget"), 0.0)))
+        for lc in live_camps_by_parent.get((sh, pa), []):
+            cid = lc["campaign_id"]
+            c7_cost = lc["curr_7d_total"]["cost"]
+            if cid not in seen_cids and c7_cost >= 5.0:
+                seen_cids.add(cid)
+                parent_live_camps.append((lc["name"], c7_cost))
         parent_live_camps.sort(key=lambda x: -x[1])
-        top_live_camp_str = "、".join(f"「{n[:24]}」" for n, _ in parent_live_camps[:2])
+        top_live_camp_str = "、".join(f"「{n[:24]}」(7d花{sym}{co:.0f})" for n, co in parent_live_camps[:2])
+        ctx["active_coupons"] = active_coupons_by_parent.get((sid, pa), [])
 
         # ---------- FAMILY A: BASE v3.2 OPS CARDS (upgraded >=10% net margin) ----------
         if not ctx["is_clearance"]:
-            # A1. Zero-stock promoted children (v3.2 3-branch + post-OOS 2d spend check)
+            # A1. Zero-stock promoted children (v3.7: STRICTLY require live enabled ad product AND recent 2d spend >= 1.0 -> kills already-paused false alerts!)
             oos_promoted = []
             for ch in ctx["children"]:
                 ca = ch["child_asin"]
                 ags = child_adgroups.get((sid, ca), [])
-                if ch["available"] == 0 and ags and (ch["ad_cost_7d"] >= 10 or ch["ad_cost_2d"] > 0):
+                if ch["available"] == 0 and ags and ch["ad_cost_2d"] >= 1.0:
                     # Check whether ad groups already contain other in-stock children
                     has_instock_sibling_in_ag = False
                     sample_camp = ags[0][2]
@@ -1437,11 +1837,8 @@ def main():
             if oos_promoted:
                 oos_promoted.sort(key=lambda x: (-x[0]["ad_cost_2d"], -x[0]["ad_cost_7d"]))
                 ch, n_ag, cname, has_sib, is_spec = oos_promoted[0]
-                post_txt = (
-                    f"断货后近2日仍在消耗{sym}{ch['ad_cost_2d']:.1f}({ch['ad_clicks_2d']}点)"
-                    if ch["ad_cost_2d"] > 0 else
-                    f"近2日消耗已归0（7d花费{sym}{ch['ad_cost_7d']:.0f}系断货前产生）"
-                )
+                efn_ch_note = f"（欧盟本地物理可售=0，后台显示{ch['efn_mirrored_qty']}件系UK仓EFN镜像）" if ch.get("is_efn_mirror") else ""
+                post_txt = f"断货后近2日仍在实烧{sym}{ch['ad_cost_2d']:.1f}({ch['ad_clicks_2d']}点，7d累计{sym}{ch['ad_cost_7d']:.0f})"
                 if has_sib:
                     act = f"同广告组已含其他在售子体→仅在组内暂停零库存子体 {ch['child_asin']}（无需新建交接），防到货前复烧"
                 elif is_spec:
@@ -1450,27 +1847,31 @@ def main():
                     in_sibs = [s for s in ctx["children"] if s["child_asin"] != ch["child_asin"] and s["dos"] >= 21 and s["available"] >= 30]
                     ho = f"将通用词承接至有货主力 {in_sibs[0]['child_asin']}(可售{in_sibs[0]['available']}/{in_sibs[0]['dos']:.0f}d)" if in_sibs else "待在途入库后重启"
                     act = f"暂停零库存子体 {ch['child_asin']} 投放，{ho}"
-                prio = "🔴 P0" if ch["ad_cost_2d"] > 0 else "🟡 P1"
+                prio = "🔴 P0" if ch["ad_cost_2d"] >= 3.0 else "🟡 P1"
                 all_cards.append(make_card(
                     sh, pa, prod, owner, prio, "基础·零库存在投停投",
                     max(40.0, ch["ad_cost_2d"] * 3.5 * fx, ch["ad_cost_7d"] * 0.5 * fx),
-                    f"子体 {ch['child_asin']} FBA可售=0 却在{n_ag}个活动处于启用态；{post_txt}",
+                    f"子体 {ch['child_asin']} FBA可售=0{efn_ch_note} 却仍在{n_ag}个启用活动里持续烧费；{post_txt}",
                     f"子体 {ch['child_asin']}｜活动「{cname[:28]}」等{n_ag}个",
                     act,
                     f"24h内核实子体 {ch['child_asin']} 在广告组已暂停，断货期广告花费=0",
-                    gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                    gate_summary=gs, mission_stage=ms, source_batch="v3.7基础"
                 ))
 
-            # A2. Hero / Parent Stockout OR Low-DoS Expansion Veto (v3.2: 0=close ad, <15d/<14d=veto & control)
-            if ctx["hero"] and ctx["hero"]["available"] == 0 and ctx["ad_cost_7d"] > 0:
+            # A2. Hero / Parent Stockout OR Low-DoS Expansion Veto
+            # v3.7: STRICTLY require hero child STILL has an enabled SP ad AND spent >= 1.0 in last 2 days! (Fixes B0HQH6FT1G / B0HC25HK66 / B0G1Y2JJHC / B0HBVH6BQK!)
+            hero_ags = child_adgroups.get((sid, ctx["hero_asin"]), []) if ctx["hero"] else []
+            hero_burning_2d = bool(ctx["hero"] and ctx["hero"]["available"] == 0 and hero_ags and ctx["hero"]["ad_cost_2d"] >= 1.0)
+            if hero_burning_2d:
+                h_efn_note = f"（欧盟本地物理可售=0，后台显示{ctx['hero']['efn_mirrored_qty']}件系UK仓EFN镜像）" if ctx["hero"].get("is_efn_mirror") else ""
                 all_cards.append(make_card(
                     sh, pa, prod, owner, "🔴 P0", "库存预警·主推断货关停",
-                    max(100.0, ctx["ad_cost_7d"] * fx),
-                    f"主推子体 {ctx['hero_asin']} FBA可售=0（在途{ctx['hero']['in_transit']}），父体7d广告仍花{sym}{ctx['ad_cost_7d']:.0f}",
-                    f"主推子体 {ctx['hero_asin']} 对应在投活动",
-                    "主推已0库存→立即关闭/暂停该断货子体独立广告（严禁写“降Bid稳不断货”），待在途上架再重开",
+                    max(100.0, ctx["hero"]["ad_cost_2d"] * 3.5 * fx, ctx["ad_cost_7d"] * fx),
+                    f"主推子体 {ctx['hero_asin']} FBA可售=0{h_efn_note}（在途{ctx['hero']['in_transit']}），且近2日仍在实烧{sym}{ctx['hero']['ad_cost_2d']:.1f}（仍在{len(hero_ags)}个启用广告组）",
+                    f"主推子体 {ctx['hero_asin']}｜活动「{hero_ags[0][2][:26]}」等{len(hero_ags)}个",
+                    "主推已0库存且近2日仍在产生花费→立即关闭/暂停该断货子体广告（严禁写“降Bid稳不断货”），待在途上架再重开",
                     "24h内断货主推广告花费归0，追踪在途入库节点",
-                    gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                    gate_summary=gs, mission_stage=ms, source_batch="v3.7基础"
                 ))
             elif ctx["avail"] > 0 and ctx["dos"] < ctx["low_dos_red"] and ctx["eff_daily"] >= 0.5:
                 if ctx["fc_transfer"] > 0 and ctx["dos_onhand"] >= 15.0:
@@ -1646,8 +2047,8 @@ def main():
                 ))
 
         # ---------- FAMILY B (NEW #1): INVENTORY EXTENSION (Restock PO / Overstock·LTSF) ----------
-        # B1. Restock PO Alert (Total DoS including FC-transfer + in-transit < lead_time + 15d buffer)
-        if not ctx["is_clearance"] and ctx["eff_daily"] >= 1.0:
+        # B1. Restock PO Alert (v3.7: NEVER recommend restocking a mature deeply-negative-margin product <-15% like clearance B0FR8WTBR4!)
+        if (not ctx["is_clearance"]) and ctx["eff_daily"] >= 1.0 and (ctx["is_new"] or ctx["profit_rate_7d"] >= -0.15):
             lead_plus_buf = 60.0 if ctx["mission_stage"] == "爆款主推" else 50.0
             if ctx["dos_tot"] < lead_plus_buf and ctx["dos_onhand"] < 35.0:
                 target_days = 75 if ctx["mission_stage"] == "爆款主推" else 60
@@ -1680,7 +2081,7 @@ def main():
         ltsf_fee = sum(fnum(x.get("mo6longTermsStorageFee")) + fnum(x.get("mo12LongTermsStorageFee")) for x in ltsf_list)
         ltsf_qty = int(sum(fnum(x.get("qtyCharged6moLongTermStorageFee")) + fnum(x.get("qtyCharged12MoLongTermStorageFee")) for x in ltsf_list))
 
-        if (age180_qty >= 20 or ltsf_fee >= 5.0 or (ctx["dos"] > 120 and ctx["avail"] >= 80)):
+        if (not ctx["is_clearance"]) and (age180_qty >= 20 or ltsf_fee >= 5.0 or (ctx["dos"] > 120 and ctx["avail"] >= 80)):
             top_aged = ", ".join(f"{a}({q}件)" for a, q in age180_asins[:3])
             ev_parts = []
             if ctx["dos"] > 120:
@@ -1690,10 +2091,12 @@ def main():
             if ltsf_fee > 0:
                 ev_parts.append(f"近60d已扣长仓费{sym}{ltsf_fee:.1f}({ltsf_qty}件)")
             prio = "🟡 P1" if (ltsf_fee >= 15.0 or age180_qty >= 100) else "🟢 P2"
+            has_live_coup = bool(ctx.get("active_coupons"))
+            coup_note = f"（当前已有在跑优惠券 {'/'.join(ctx['active_coupons'][:2])}，请直接调优现有券档位勿重复叠券）" if has_live_coup else ""
             overstock_act = (
-                f"{tr_info['badge']} → 当前处于淡季/节后低需求期，严禁直接开20%大额裸券只亏净利！优先冻结该冗余SKU补货，对超龄子体申请Outlet/站外清仓或小步5%–10%梯级测试"
+                f"{tr_info['badge']} → 当前处于淡季/节后低需求期，优先冻结该冗余SKU补货；对超龄子体申请Outlet/站外清仓或调至5%–10%温和券档位（避免大额裸券击穿净利）{coup_note}"
                 if tr_info["is_downturn"]
-                else "对超180天滞销子体单独开Outlet/5%–10%Coupon梯级清货或创建移除订单（守住净利底线），严禁继续对该冗余SKU补货"
+                else f"对超180天滞销子体单独开Outlet/5%–10%Coupon梯级清货或创建移除订单（守住净利底线），严禁继续对该冗余SKU补货{coup_note}"
             )
             all_cards.append(make_card(
                 sh, pa, prod, owner, prio, "库存预警·冗余与长仓费",
@@ -1779,6 +2182,9 @@ def main():
         fee_hits = []
         for ch in ctx["children"]:
             ca = ch["child_asin"]
+            # v3.5.1 Guard: Skip EU/UK EFN cross-border mirrored SKUs (€4.96 is EFN fee, NOT a Cubiscan dimension error!)
+            if (sid, ca) in efn_mirror_map:
+                continue
             fb_b = fee_base_map.get((sid, ca))
             fb_c = fee_curr_map.get((sid, ca))
             if not fb_b or fb_b["qty"] < 5 or fb_b["fee"] <= 0:
@@ -1805,12 +2211,14 @@ def main():
                         f"近7d实扣单件配送费{sym}{unit_curr:.2f} vs 上月基线{sym}{unit_base:.2f}(+{sym}{diff:.2f}/+{pct*100:.1f}%, 目录标准费{sym}{cat_fee:.2f}, 7d销{fb_c['qty']}件)"
                     ))
 
-        # Check E2: Sibling Tier Jump inside the same parent (strictly same-pack variants)
+        # Check E2: Sibling Tier Jump inside the same parent (strictly same-pack variants, EXCLUDING EFN €4.96 mirrors!)
         if not fee_hits and len(on_rows) >= 3:
             instock_fees = []
             for r in on_rows:
                 lf = fnum(r.get("fbaFees"), 0.0)
                 ca = str(r.get("asin") or "")
+                if (sid, ca) in efn_mirror_map:
+                    continue
                 av = int(fnum((r.get("inventoryManage") or {}).get("available"))) or child_by_key.get((sid, ca), {}).get("available", 0)
                 if lf > 0 and av > 0:
                     instock_fees.append((ca, lf, str(r.get("variationChildStr") or ""), av))
@@ -1819,6 +2227,9 @@ def main():
                 med_var = next((x[2] for x in instock_fees if abs(x[1] - med) < 0.05), "")
                 for ca, lf, vstr, av in instock_fees:
                     if is_different_pack_variant(vstr, med_var):
+                        continue
+                    # Secondary EFN guard: EU local low-price FBA (~€1.6-€2.5) vs €4.2+ cross-border EFN
+                    if sid in EU_CONTINENTAL_SHOPS and med <= 2.50 and lf >= 4.20:
                         continue
                     diff = lf - med
                     pct = diff / med if med > 0 else 0.0
@@ -1846,11 +2257,14 @@ def main():
                 gate_summary=gs, mission_stage=ms, source_batch="v3.3-B1(新)"
             ))
 
-        # ---------- FAMILY F (NEW #5): LISTING ANOMALY ALERTS ----------
+        # ---------- FAMILY F (NEW #5): LISTING ANOMALY ALERTS + v3.5.1 EU/UK EFN MIRROR ALERT ----------
         bb_lost = []
         inactive_instock = []
         for r in on_rows:
             ca = str(r.get("asin") or "")
+            if (sid, ca) in efn_mirror_map:
+                # EFN-mirrored SKUs lose BuyBox due to cross-border EFN, NOT hijackers -> handled by dedicated EFN card below!
+                continue
             im = r.get("inventoryManage") or {}
             av = int(fnum(im.get("available"))) or child_by_key.get((sid, ca), {}).get("available", 0)
             st = str(r.get("onlineStatus") or "").strip()
@@ -1859,6 +2273,36 @@ def main():
                 inactive_instock.append((ca, av, st, str(r.get("variationChildStr") or "")))
             elif av >= 3 and (not st or st.lower() == "active") and bb is False:
                 bb_lost.append((ca, av, fnum(r.get("listingPrice") or r.get("standardPrice")), str(r.get("variationChildStr") or "")))
+
+        if ctx["efn_children"]:
+            efn_list = sorted(ctx["efn_children"], key=lambda x: -x[1]["mirrored_qty"])
+            efn_desc = "；".join(
+                f"{ca}({em['sku'] or em['variation'] or '子体'}: 后台假可售{em['mirrored_qty']}实为UK仓{em['uk_avail']}, 欧盟库龄{em['eu_age']}/不可售{em['unful']}, 跨境费{sym}{em['cat_fee']:.2f})"
+                for ca, em in efn_list[:3]
+            )
+            more_e = f" 等共{len(efn_list)}个子体" if len(efn_list) > 3 else ""
+            has_hero_or_bb = any(ca == ctx["hero_asin"] or em.get("buybox") is False for ca, em in efn_list)
+            prio_e = "🔴 P0" if (has_hero_or_bb or len(efn_list) >= 2) else "🟡 P1"
+            all_cards.append(make_card(
+                sh, pa, prod, owner, prio_e, "库存预警·英欧EFN假库存(欧盟断货)",
+                max(75.0, ctx["sales_7d"] * 0.35 * fx, ctx["efn_mirrored_qty"] * 3.0),
+                f"确诊欧盟本地物理可售=0，后台显示库存系英国仓通过EFN跨境镜像（会导致丢购物车+配送费跳至€4.96，严禁误查跟卖或开Case重测尺寸）：{efn_desc}{more_e}",
+                f"子体 {', '.join(ca for ca, _ in efn_list[:3])}" + ("（含主推!）" if has_hero_or_bb else ""),
+                "① 若该SKU继续主推欧盟：立即安排头程直发德国/欧盟仓补货（入库后BuyBox自动恢复、配送费回落至约€1.64–€1.87）；② 若不打算再做欧盟：后台关闭对应SKU的UK↔EU远程配送(EFN)防高运费亏单",
+                "48h内确认直发欧盟补货计划或关闭EFN；欧盟仓上架后BuyBox恢复且配送费回落至本地低价档",
+                gate_summary=gs, mission_stage=ms, source_batch="v3.5.1-EFN"
+            ))
+
+        if ctx.get("owner_uncertain"):
+            all_cards.append(make_card(
+                sh, pa, prod, owner, "🟡 P1", "档案维护·新品归属待认领",
+                max(55.0, ctx["sales_7d"] * 0.15 * fx, ctx["ad_cost_7d"] * fx),
+                f"系统动态纳管到活跃产品（近7d销{ctx['units_7d']}件/30d销{ctx['units_30d']}件/广告{sym}{ctx['ad_cost_7d']:.1f}/可售{ctx['avail']}件），但赛狐开发归属(devList)为空，无法自动判定责任运营",
+                f"父ASIN {pa}｜主推 {ctx['hero_asin']}（{ctx['live_title'][:42]}）",
+                "请打开飞书《🧬 灵犀单品规格与核心词档案》→「❓ 待确认责任运营(请填写)」视图，在【人工确认·责任运营】列下拉选择 林倩芬 / 孙子琴 / 肖雨(21EU)（或 非灵犀/不纳管），保存后次日起自动归入对应运营待办",
+                "24h内在飞书单品档案表完成归属认领，次日生效不再推送待认领提醒",
+                gate_summary=gs, mission_stage=ms, source_batch="v3.6.1-AutoEnroll"
+            ))
 
         if inactive_instock:
             inactive_instock.sort(key=lambda x: -x[1])
@@ -1989,6 +2433,8 @@ def main():
                 "shop_label": x["shop_label"], "parent_asin": x["parent_asin"],
                 "hero_asin": x["hero_asin"], "short_name": x["short_name"],
                 "live_title": x["live_title"], "owner": x["owner"],
+                "auto_enrolled": bool(x.get("auto_enrolled")),
+                "owner_uncertain": bool(x.get("owner_uncertain")),
                 "mission_stage": x["mission_stage"], "units_7d": x["units_7d"],
                 "sales_7d": x["sales_7d"], "profit_7d": x["profit_7d"],
                 "profit_rate_7d": x["profit_rate_7d"], "order_cvr_7d": x["order_cvr_7d"],
@@ -1997,9 +2443,14 @@ def main():
                 "ad_cost_7d": x["ad_cost_7d"], "cpa_7d": x["cpa_7d"],
                 "tacos_7d": x["tacos_7d"], "pre_ad_gp": x["pre_ad_gp"],
                 "avail": x["avail"], "fc_transfer": x["fc_transfer"], "fba_onhand": x["fba_onhand"],
+                "efn_mirrored_qty": x["efn_mirrored_qty"],
+                "efn_mirror_asins": [ca for ca, _ in x["efn_children"]],
                 "in_transit": x["in_transit"],
                 "rcnt_curr": x["rcnt_curr"], "ret_30d": x["ret_30d"],
                 "ret_rate_30d": x["ret_rate_30d"], "gate_summary": x["gate_summary"],
+                "active_coupons": x.get("active_coupons") or [],
+                "is_clearance": bool(x.get("is_clearance")),
+                "units_prev7d": int(get_fm(pprev7_idx.get((x["shop_id"], x["parent_asin"])), "saleNum")) if pprev7_idx.get((x["shop_id"], x["parent_asin"])) else 0,
             }
             for x in asin_contexts
         ],

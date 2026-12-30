@@ -35,6 +35,9 @@ PORTABLE_SCRIPTS = [
     "tools/verify_lingxi_v33_actions.py",
     "tools/sync_feishu_v33_cards.py",
     "tools/push_feishu_v33_card.py",
+    "tools/generate_manager_daily_brief.py",
+    "tools/audit_21eu_vs_us_parity.py",
+    "tools/build_21eu_parity_workbook.py",
 ]
 # 明确归属单一公司的业务运行脚本前缀/特征（排除通用框架 build_skills / deep_parse / finalize）
 EXEMPT_SHARED_TOOLS = {"build_skills.py", "deep_parse_workbooks.py", "finalize_integration.py", "organize_and_integrate_drive.py", "check_isolation.py"}
@@ -115,7 +118,7 @@ def main():
     if os.path.isfile(feishu_p):
         try:
             fc = json.load(io.open(feishu_p, encoding="utf-8-sig"))
-            for fk in ("app_secret", "webhook_url"):
+            for fk in ("app_secret", "webhook_url", "manager_webhook_url"):
                 if fc.get(fk) and len(str(fc[fk])) >= 10:
                     secrets.append((f"feishu:{fk}", str(fc[fk])))
         except Exception:

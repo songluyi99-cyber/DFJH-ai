@@ -54,6 +54,7 @@ DATA_DIR = os.path.join(REPO_ROOT, "data", "lingxi_exclusive")
 SNAPSHOT_DIR = os.path.join(DATA_DIR, "feishu_v33_snapshots")
 LEDGER_PATH = os.path.join(DATA_DIR, "lingxi_v33_action_ledger.json")
 SILENCE_PATH = os.path.join(DATA_DIR, "lingxi_v33_silence_registry_latest.json")
+REVIEW_BOUNCE_PATH = os.path.join(DATA_DIR, "lingxi_v37_review_cards_latest.json")
 VERIFY_LATEST_PATH = os.path.join(DATA_DIR, "lingxi_v33_verification_report_latest.json")
 PLAYBOOK_JSON_PATH = os.path.join(DATA_DIR, "lingxi_effective_playbooks_latest.json")
 PLAYBOOK_MD_PATH = os.path.join(DATA_DIR, "灵犀有效改善动作沉淀库.md")
@@ -96,6 +97,23 @@ VERIFY_OPTIONS_NEW = [
 OBSOLETE_VERIFY_OPTIONS = {"待验真", "✅ 验真通过", "🔴 未执行(主管复核)"}
 
 STRATEGIC_HOLD_RE = re.compile(r"暂不调整|暂不增加|暂缓|旺季已过|先观察|先看|观望|不加预算|暂不加预算|暂不降价")
+CLEARANCE_RE = re.compile(r"清库存|清仓|清货|停推|尾货|淘汰|弃置")
+CLOSED_ACTION_RE = re.compile(r"已关|关掉|已暂停|已停投|已更换|已换|早已")
+
+
+def get_silence_days(card_type, feedback=""):
+    """v3.7 Tiered post-feedback silence windows (stops premature 3d re-pushes on coupons/VOC/clearance/paused ads!)."""
+    ct = str(card_type or "")
+    fb = str(feedback or "")
+    if CLEARANCE_RE.search(fb):
+        return 30
+    if "VOC" in ct or ct.startswith("评论变动") or ct.startswith("配送费变动"):
+        return 14
+    if ct.startswith(("价格策略", "核心词自然位", "复盘整改")) or ct in ("库存预警·冗余与长仓费", "库存预警·补货下单提醒"):
+        return 7
+    if CLOSED_ACTION_RE.search(fb) and ("断货" in ct or "零库存" in ct):
+        return 5
+    return 3
 
 
 def is_strategic_hold(status, feedback):
@@ -131,7 +149,11 @@ OWNER_OVERRIDES = {
     "B0HN23HMQM": "林倩芬",
     "B0HQH9X9N3": "林倩芬",
     "B0HQH6FT1G": "林倩芬",
+    "B0HTBGXML4": "林倩芬",
+    "B0HQHYP1Y3": "林倩芬",
     "B0FR27RQHQ": "孙子琴",
+    "B0HQJ12MDT": "孙子琴",
+    "B0HQHVDGRX": "孙子琴",
     "B0G1Y2JJHC": "肖雨(21EU)",
 }
 
@@ -198,6 +220,10 @@ def map_card_category_group(card_type):
         return "⭐ 评论变动"
     if ct.startswith("配送费变动"):
         return "📏 配送费重测"
+    if ct.startswith("复盘整改"):
+        return "🔁 T+7恶化复盘"
+    if ct.startswith("档案维护"):
+        return "❓ 归属待认领"
     if ct.startswith("Listing异常"):
         return "🚨 Listing异常"
     if "扩量" in ct:
@@ -641,6 +667,34 @@ def evaluate_entry(entry, outcomes, anchor_dt, recalibrate=False):
             "eligible_playbook": False,
         }
 
+    # v3.7 Rule #0: Clearance / Sunset items (`清库存/弃置/停推`) -> NEVER misgrade as operator failure!
+    sh_pre, pa_pre = entry["shop_label"], entry["parent_asin"]
+    cur_pre = (outcomes["b1"]["snaps"].get((sh_pre, pa_pre)) or {})
+    if CLEARANCE_RE.search(fb) or cur_pre.get("is_clearance") or cur_pre.get("mission_stage") in ("清库存", "停推/清仓观察"):
+        return {
+            "grade": "⚪ 策略观望(非失效)",
+            "verdict": "clearance",
+            "stage": "HOLD",
+            "tier": "",
+            "summary": f"[清仓/停推免验真｜反馈{fb_date}] 已标注清库存/停推（{(fb or '清仓状态')[:45]}）｜静默至 {entry['silence_until']}",
+            "delta_text": "",
+            "sop": "",
+            "eligible_playbook": False,
+        }
+
+    # v3.7 Rule #0b: Review-bounce follow-up cards close out cleanly once operator writes concrete remediation!
+    if ct.startswith("复盘整改"):
+        return {
+            "grade": "🟢 T+3显著有效" if days < 7 else "🟢 T+7显著有效(已沉淀)",
+            "verdict": "reviewed",
+            "stage": "T+7" if days >= 7 else "T+3",
+            "tier": "",
+            "summary": f"[复盘闭环｜反馈{fb_date}] 运营已提交复盘整改结论：{(fb or '')[:70]}",
+            "delta_text": f"已提交复盘结论({fb_date})",
+            "sop": "",
+            "eligible_playbook": False,
+        }
+
     # v3.4 Rule #1: Intentional strategic hold/deferral (e.g. "旺季已过暂不加预算", "暂不调整") -> NEVER misgrade as failure!
     if is_strategic_hold(st, fb):
         tr_hold = get_product_trend(entry.get("product_name", ""), anchor_date=anchor_dt.isoformat(), cache=outcomes.get("trend_cache"))
@@ -870,6 +924,16 @@ def evaluate_entry(entry, outcomes, anchor_dt, recalibrate=False):
             verdict = "worse"
         elif d_rating >= 0 and d_ret_pp <= 0.2:
             verdict = "improving"
+
+    # v3.7 Calibration: Never mark a strong rank jump (+20 ranks) or strong profit+unit surge as `worse`;
+    # and NEVER escalate noisy T+3 (days < 7) into `🔴 无效/恶化(需复盘)` unless acute collapse!
+    if verdict == "worse":
+        if ct.startswith("核心词自然位") and rank_improved:
+            verdict = "improving"
+        elif d_profit_usd > 0 and d_units_pct >= 0.15:
+            verdict = "improving"
+        elif stage == "T+3" and not (d_profit_usd <= -200 and d_units_pct <= -0.40):
+            verdict = "neutral"
 
     # v3.4 SellerSprite Seasonal / Post-Event Downturn Calibration (prevents false "worse" during post-holiday cliffs!)
     seasonal_calibrated = False
@@ -1387,7 +1451,8 @@ def main():
                 fb_date = mod_date
             else:
                 fb_date = push_date
-            silence_until = (date.fromisoformat(fb_date) + timedelta(days=3)).isoformat()
+            s_days = get_silence_days(ct, fb)
+            silence_until = (date.fromisoformat(fb_date) + timedelta(days=s_days)).isoformat()
             t0_metrics = extract_t0_metrics(shop_label, parent_asin, push_date, ev)
             entry = {
                 "record_id": rid,
@@ -1418,10 +1483,13 @@ def main():
             if status_newly_acted or fb_newly_filled:
                 new_fb = mod_date if (mod_date and mod_date >= push_date) else anchor_date
                 entry["feedback_date"] = new_fb
-                entry["silence_until"] = (date.fromisoformat(new_fb) + timedelta(days=3)).isoformat()
-                # Reset wait status so it re-verifies after new execution
                 if status_newly_acted:
                     entry.pop("verified_stage", None)
+            # v3.7: Upgrade silence_until using tiered silence days (never shortens an existing silence!)
+            s_days = get_silence_days(ct, entry.get("feedback", ""))
+            tiered_until = (date.fromisoformat(entry["feedback_date"]) + timedelta(days=s_days)).isoformat()
+            if tiered_until > str(entry.get("silence_until") or ""):
+                entry["silence_until"] = tiered_until
 
         # Register 3-day silence period (strict: anchor_date < feedback_date + 3d)
         if anchor_date < entry["silence_until"]:
@@ -1468,6 +1536,7 @@ def main():
             entry["verified_grade"] = res["grade"]
             entry["verified_verdict"] = res["verdict"]
             entry["verified_summary"] = res["summary"]
+            entry["verified_delta_text"] = res["delta_text"]
 
         t0_short = (entry.get("trigger_evidence") or "").replace("\n", " ")[:180]
         op_act = f"【{entry['status']}】{entry['feedback'] or '未填具体操作参数(待补)'}"
@@ -1536,6 +1605,92 @@ def main():
     tier_ord = {"🏆 S级-标杆爆改": 0, "🟢 A级-显著有效": 1, "⛔ 避坑-副作用/无效复盘": 2}
     playbooks.sort(key=lambda p: (tier_ord.get(p["tier"], 9), 0 if p["attribution_purity"].startswith("🎯") else 1, p["verified_date"], p["product_full"]))
 
+    # v3.7: Track same-day & prior-day operator completion counts (fixes mid-day duplicate Top-20 re-push!)
+    # AND generate Closed-Loop T+7 Deterioration Bounce-Back Review Cards routed directly to each operator!
+    yesterday_str = (anchor_dt - timedelta(days=1)).isoformat()
+    completed_today_by_owner = Counter()
+    completed_yesterday_by_owner = Counter()
+    reviewed_recent_parents = set()  # (shop, parent_asin) already reviewed via `复盘整改` within 14d
+    for e in lrecs.values():
+        if not isinstance(e, dict):
+            continue
+        ow_e = e.get("owner") or ""
+        fbd_e = str(e.get("feedback_date") or "")
+        st_e = e.get("status") or ""
+        fb_e = str(e.get("feedback") or "").strip()
+        if st_e in ("✅ 已执行", "🔧 微调执行", "❌ 驳回") or fb_e:
+            if (fbd_e == anchor_date or str(e.get("push_date") or "") == anchor_date) and ow_e:
+                completed_today_by_owner[ow_e] += 1
+            if fbd_e == yesterday_str and ow_e:
+                completed_yesterday_by_owner[ow_e] += 1
+            if str(e.get("card_type") or "").startswith("复盘整改") and fbd_e:
+                try:
+                    if (anchor_dt - date.fromisoformat(fbd_e)).days <= 14:
+                        reviewed_recent_parents.add((e.get("shop_label"), e.get("parent_asin")))
+                except Exception:
+                    pass
+
+    # Build T+7 Deterioration Bounce-Back cards (1 per deteriorated (shop, parent_asin), skipping clearance & already-reviewed!)
+    review_bounce_by_parent = {}
+    for e in lrecs.values():
+        if not isinstance(e, dict):
+            continue
+        if e.get("verified_grade") != "🔴 无效/恶化(需复盘)":
+            continue
+        sh_e, pa_e, ow_e = e.get("shop_label") or "", e.get("parent_asin") or "", e.get("owner") or ""
+        if not (sh_e and pa_e and ow_e) or (sh_e, pa_e) in reviewed_recent_parents:
+            continue
+        if CLEARANCE_RE.search(str(e.get("feedback") or "")):
+            continue
+        snap_e = (outcomes["b1"]["snaps"].get((sh_e, pa_e)) or {})
+        if snap_e.get("is_clearance") or snap_e.get("mission_stage") in ("清库存", "停推/清仓观察"):
+            continue
+        # Only bounce back recent T+7 deteriorations (within 21 days of feedback_date) with real delta text!
+        try:
+            age_d = (anchor_dt - date.fromisoformat(e.get("feedback_date") or anchor_date)).days
+        except Exception:
+            age_d = 99
+        if age_d < 7 or age_d > 25:
+            continue
+        dt_txt = str(e.get("verified_delta_text") or e.get("verified_summary") or "").strip()
+        if not dt_txt:
+            continue
+        prev = review_bounce_by_parent.get((sh_e, pa_e))
+        if prev is None or str(e.get("feedback_date") or "") > prev["_fb_date"]:
+            review_bounce_by_parent[(sh_e, pa_e)] = {
+                "_fb_date": str(e.get("feedback_date") or ""),
+                "shop_label": sh_e,
+                "parent_asin": pa_e,
+                "product_name": e.get("product_name") or snap_e.get("short_name") or pa_e,
+                "owner": ow_e,
+                "priority": "🟡 P1",
+                "prio_rank": 2,
+                "card_type": "复盘整改·T+7效果恶化复盘",
+                "source_batch": "v3.7-T7回流",
+                "mission_stage": snap_e.get("mission_stage") or "T+7复盘闭环",
+                "gate_summary": snap_e.get("gate_summary") or "",
+                "est_impact_usd": max(85.0, abs(float(snap_e.get("profit_7d") or 0)) * 1.2),
+                "trigger_evidence": (
+                    f"【T+7恶化自动回流】你在 {e.get('feedback_date')} 处理了「{e.get('card_type')}」"
+                    f"（原反馈：{str(e.get('feedback') or '无')[:40]}），但 T+7 实测指标未改善反恶化：{dt_txt[:180]}"
+                ),
+                "target_object": f"原动作回溯：{e.get('card_type')}｜{str(e.get('target_object') or pa_e)[:45]}",
+                "single_action": (
+                    "请在本卡【运营反馈】栏按 3 项简明复盘（完成后自动关闭恶化提醒，超48h未写升级主管简报）："
+                    "①恶化归因（动作力度不足 / 选错词或版位 / 断货或大盘干扰 / 系统误判）；"
+                    "②是否撤回原动作或加码；③下一步具体整改动作及预期生效日"
+                ),
+                "verify_kpi": "48h内提交3点复盘结论并落实二次整改，下个T+7周期净利/核心指标止跌回升",
+                "source_deteriorated_record_id": e.get("record_id"),
+            }
+    review_bounce_cards = []
+    for v in review_bounce_by_parent.values():
+        v.pop("_fb_date", None)
+        review_bounce_cards.append(v)
+    review_bounce_cards.sort(key=lambda x: -x["est_impact_usd"])
+    json.dump({"anchor_date": anchor_date, "cards": review_bounce_cards}, open(REVIEW_BOUNCE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"  [v3.7 T+7 Bounce-Back] Generated {len(review_bounce_cards)} operator review cards -> {REVIEW_BOUNCE_PATH}", flush=True)
+
     # Persist local ledger, silence registry, report & Markdown playbook
     ledger["updated_at"] = datetime.now(CST).isoformat()
     json.dump(ledger, open(LEDGER_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -1544,6 +1699,8 @@ def main():
         "anchor_date": anchor_date,
         "updated_at": datetime.now(CST).isoformat(),
         "total_silenced_keys": len(silenced_keys),
+        "completed_today_by_owner": dict(completed_today_by_owner),
+        "completed_yesterday_by_owner": dict(completed_yesterday_by_owner),
         "silenced_keys": silenced_keys,
     }
     json.dump(silence_obj, open(SILENCE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -1553,6 +1710,9 @@ def main():
     report = {
         "anchor_date": anchor_date,
         "actioned_total": len([v for v in lrecs.values()]),
+        "completed_today_by_owner": dict(completed_today_by_owner),
+        "completed_yesterday_by_owner": dict(completed_yesterday_by_owner),
+        "review_bounce_count": len(review_bounce_cards),
         "silenced_3d_keys": len(silenced_keys),
         "grade_counts": dict(grade_counts),
         "manager_focus_counts": dict(focus_counts),

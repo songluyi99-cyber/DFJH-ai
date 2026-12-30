@@ -27,6 +27,7 @@ ANCHOR_DATE = os.environ.get("LINGXI_ANCHOR_DATE") or date.today().isoformat()
 B1_PATH = _pick_latest(os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_latest.json"), os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch1_cards_20261215.json"))
 B2_PATH = _pick_latest(os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch2_search_cards_latest.json"), os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch2_search_cards_20261215.json"))
 B3_PATH = _pick_latest(os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch3_ss_cards_latest.json"), os.path.join(LINGXI_DATA_DIR, "lingxi_v33_batch3_ss_cards_20261215.json"))
+REVIEW_BOUNCE_PATH = os.path.join(LINGXI_DATA_DIR, "lingxi_v37_review_cards_latest.json")
 SILENCE_PATH = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_silence_registry_latest.json")
 VERIFY_PATH = os.path.join(LINGXI_DATA_DIR, "lingxi_v33_verification_report_latest.json")
 OUT_PATH = os.path.join(LINGXI_DATA_DIR, f"lingxi_v33_full_cards_{ANCHOR_DATE.replace('-', '')}.json")
@@ -54,6 +55,10 @@ def card_family(ct):
         return "⭐ 评论变动"
     if ct.startswith("配送费变动"):
         return "📏 配送费重测"
+    if ct.startswith("复盘整改"):
+        return "🔁 T+7恶化复盘"
+    if ct.startswith("档案维护"):
+        return "❓ 归属待认领"
     if ct.startswith("Listing异常"):
         return "🚨 Listing异常"
     if "扩量" in ct:
@@ -68,17 +73,26 @@ def main():
     b2 = json.load(open(B2_PATH, encoding="utf-8"))
     b3 = json.load(open(B3_PATH, encoding="utf-8"))
 
-    raw_candidates = (b1.get("push_queue") or []) + (b1.get("backlog_pool") or []) + (b2.get("cards") or []) + (b3.get("cards") or [])
+    review_cards = []
+    if os.path.exists(REVIEW_BOUNCE_PATH):
+        try:
+            review_cards = (json.load(open(REVIEW_BOUNCE_PATH, encoding="utf-8")).get("cards") or [])
+        except Exception:
+            review_cards = []
 
-    # Pre-merge 3-day silence filter: exclude any card silenced after operator feedback
-    # BEFORE selecting each operator's balanced Top-20 so everyone still receives a full fresh queue!
+    raw_candidates = (b1.get("push_queue") or []) + (b1.get("backlog_pool") or []) + (b2.get("cards") or []) + (b3.get("cards") or []) + review_cards
+
+    # Pre-merge tiered silence filter + v3.7 Same-Day Completed Quota Deduction (NEVER re-push another 20 cards mid-day!)
     silenced_keys = {}
+    completed_today_by_owner = {}
     if os.path.exists(SILENCE_PATH):
         try:
             sreg = json.load(open(SILENCE_PATH, encoding="utf-8"))
             for sk, info in (sreg.get("silenced_keys") or {}).items():
                 if ANCHOR_DATE < str(info.get("silence_until") or ""):
                     silenced_keys[sk] = info
+            if str(sreg.get("anchor_date") or "") == ANCHOR_DATE:
+                completed_today_by_owner = sreg.get("completed_today_by_owner") or {}
         except Exception as e:
             print(f"WARN: Could not read silence registry: {e}")
 
@@ -151,13 +165,23 @@ def main():
     fam_cnt = defaultdict(int)  # (owner, card_family) -> count
     selected_ids = set()
 
+    # v3.7 Same-Day Idempotent Quota Cap: subtract cards ALREADY completed today by each operator so a mid-day
+    # sync NEVER refills another 20 cards on top of work the operator already finished today!
+    owner_remaining_cap = {}
+    for ow_c in ("林倩芬", "孙子琴", "肖雨(21EU)"):
+        done_td = int(completed_today_by_owner.get(ow_c) or 0)
+        owner_remaining_cap[ow_c] = max(0, MAX_PER_OWNER - done_td)
+    if any(completed_today_by_owner.values()):
+        print(f"SAME-DAY QUOTA DEDUCTION ({ANCHOR_DATE}): completed_today={completed_today_by_owner} -> remaining_push_cap={owner_remaining_cap}")
+
     def try_pick(idx, c, enforce_fam_cap=True):
         if idx in selected_ids:
             return False
         ak = (c["shop_label"], c["parent_asin"])
         ow = c["owner"]
         fk = (ow, c["card_family"])
-        if asin_cnt[ak] >= MAX_PER_ASIN or owner_cnt[ow] >= MAX_PER_OWNER:
+        ow_cap = owner_remaining_cap.get(ow, MAX_PER_OWNER)
+        if asin_cnt[ak] >= MAX_PER_ASIN or owner_cnt[ow] >= ow_cap:
             return False
         if enforce_fam_cap and fam_cnt[fk] >= MAX_PER_FAMILY_PER_OWNER:
             return False
@@ -167,8 +191,24 @@ def main():
         fam_cnt[fk] += 1
         return True
 
+    # Pass 0: Always surface `待认领(归属待确认)` owner-claim cards in push_queue so manager/ops see them immediately!
+    for idx, c in enumerate(raw_all):
+        if c.get("owner") == "待认领(归属待确认)" and c.get("card_type") == "档案维护·新品归属待认领":
+            selected_ids.add(idx)
+
+    # Pass 0b: Closed-Loop T+7 Deterioration Bounce-Back (max 2 review cards per operator per day inside their own queue!)
+    owners = sorted({c["owner"] for c in raw_all if c["owner"] != "待认领(归属待确认)"})
+    for ow in owners:
+        rev_cands = [(i, c) for i, c in enumerate(raw_all) if c["owner"] == ow and c["card_family"] == "🔁 T+7恶化复盘"]
+        rev_cands.sort(key=lambda x: -x[1]["est_impact_usd"])
+        got_r = 0
+        for i, c in rev_cands:
+            if got_r >= 2:
+                break
+            if try_pick(i, c, enforce_fam_cap=True):
+                got_r += 1
+
     # Pass 1: Reserved operational balance slots per owner
-    owners = sorted({c["owner"] for c in raw_all})
     for ow in owners:
         for fam, quota_f in ((RESERVED_NEG_FAMILY, 2), ("🔎 机会词加投", 2), ("🏷️ 价格/促销", 2), ("🚀 达标扩量", 1)):
             cands = [(i, c) for i, c in enumerate(raw_all) if c["owner"] == ow and c["card_family"] == fam]
@@ -209,10 +249,27 @@ def main():
     for i, c in enumerate(push_queue + backlog_pool, 1):
         c["card_id"] = f"V33-{i:03d}"
 
+    uncertain_owner_asins = [
+        {
+            "shop_label": s["shop_label"],
+            "parent_asin": s["parent_asin"],
+            "short_name": s["short_name"],
+            "units_7d": s.get("units_7d", 0),
+            "ad_cost_7d": s.get("ad_cost_7d", 0.0),
+            "avail": s.get("avail", 0),
+        }
+        for s in (b1.get("asin_gate_snapshots") or [])
+        if s.get("owner_uncertain")
+    ]
     meta = {
-        "version": "v3.3-Full (Batch1 + Batch2 + Batch3)",
+        "version": "v3.7-Full (ManagerBrief + T7BounceBack + SameDayQuotaDeduct + DynamicAutoEnroll)",
         "anchor_date": b1["meta"]["anchor_date"],
         "healthy_net_margin": b1["meta"]["healthy_net_margin"],
+        "completed_today_by_owner": completed_today_by_owner,
+        "remaining_push_cap_by_owner": owner_remaining_cap,
+        "review_bounce_cards_count": len(review_cards),
+        "uncertain_owner_count": len(uncertain_owner_asins),
+        "uncertain_owner_asins": uncertain_owner_asins,
         "quota_rule": f"Max {MAX_PER_ASIN}/ASIN, Max {MAX_PER_OWNER}/Owner, Max {MAX_PER_FAMILY_PER_OWNER}/Family/Owner (reserved: 2 否词 + 2 机会词 + 2 价格促销 + 1 扩量)",
         "batch_counts": {
             "Batch1": len((b1.get("push_queue") or []) + (b1.get("backlog_pool") or [])),

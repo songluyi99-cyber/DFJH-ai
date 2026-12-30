@@ -109,6 +109,11 @@ def main():
             push_cmd += ["--dry-run"]
         run_step("Feishu Group Interactive Card Push", push_cmd, env, logf)
 
+        brief_cmd = [py, os.path.join(TOOLS_DIR, "generate_manager_daily_brief.py"), "--anchor-date", today.isoformat()]
+        if not args.dry_run:
+            brief_cmd += ["--send"]
+        run_step("Manager Daily Decision Brief (Executive Digest)", brief_cmd, env, logf)
+
         logf.write(f"================ RUN COMPLETE in {round(time.time()-t_all, 1)}s ================\n")
 
     print(f"\n=== ALL STEPS SUCCEEDED in {round(time.time()-t_all, 1)}s | Log: {log_path} ===", flush=True)

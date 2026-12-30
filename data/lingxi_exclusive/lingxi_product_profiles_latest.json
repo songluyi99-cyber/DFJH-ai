@@ -1,12 +1,12 @@
 {
   "meta": {
     "version": "v3.5-ProductProfiles",
-    "anchor_date": "2026-12-29",
-    "total_profiles": 56,
-    "with_auto_excluded": 44,
+    "anchor_date": "2026-12-30",
+    "total_profiles": 158,
+    "with_auto_excluded": 124,
     "with_manual_overrides": 2,
-    "with_hero_carat": 6,
-    "with_hero_mm": 20
+    "with_hero_carat": 32,
+    "with_hero_mm": 78
   },
   "profiles": {
     "48-US|B0DY1RN3CW": {
@@ -15,6 +15,9 @@
       "hero_asin": "B0DY1P8PB2",
       "short_name": "抓球器/穿刺辅助器",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [],
       "hero_var_str": "[Piercing Tapers (14G 16G 18G) + Ball Grabber Tool]",
@@ -37,6 +40,9 @@
       "hero_asin": "B0CT5G4YRH",
       "short_name": "莫桑石蝴蝶扣耳钉",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Rose Gold",
         "Silver/White Gold",
@@ -82,6 +88,9 @@
       "hero_asin": "B0FC2FP4TN",
       "short_name": "G23钛平扣耳钉",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold",
@@ -132,6 +141,9 @@
       "hero_asin": "B0G4CY572G",
       "short_name": "平背穿刺耳钉套装",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Gold"
       ],
@@ -179,6 +191,9 @@
       "hero_asin": "B0FJMCCJFS",
       "short_name": "莫桑石Halo耳钉",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold",
@@ -229,6 +244,9 @@
       "hero_asin": "B0H2J737KH",
       "short_name": "925纯银半圈耳环",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Rose Gold",
         "Silver/White Gold",
@@ -269,6 +287,9 @@
       "hero_asin": "B0FC2C8GNS",
       "short_name": "莫桑石肚脐环",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Gold",
         "Blue",
@@ -311,6 +332,9 @@
       "hero_asin": "B0FC2L5X8R",
       "short_name": "14K镀金925银耳钉",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Rose Gold",
         "Silver/White Gold",
@@ -359,6 +383,9 @@
       "hero_asin": "B0FSXTXRSS",
       "short_name": "穿刺钳工具套装",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Rainbow"
@@ -397,6 +424,9 @@
       "hero_asin": "B0H11QWGLZ",
       "short_name": "莫桑石经典耳钉",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold",
@@ -447,6 +477,9 @@
       "hero_asin": "B0GGQVSCC7",
       "short_name": "5对耳圈套装",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -491,6 +524,9 @@
       "hero_asin": "B0GYMHWQJC",
       "short_name": "莫桑石开口耳钉",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Rose Gold",
         "Silver/White Gold",
@@ -533,6 +569,9 @@
       "hero_asin": "B0DYYPB8RN",
       "short_name": "十字架项链主力(N001)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold",
@@ -574,6 +613,9 @@
       "hero_asin": "B0GS587SL6",
       "short_name": "曲奇耳钉(E0001)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -621,6 +663,9 @@
       "hero_asin": "B0FH5LW62P",
       "short_name": "古巴链115变体(N002)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Gold",
         "Black"
@@ -661,6 +706,9 @@
       "hero_asin": "B0H8857Q1N",
       "short_name": "9对半圈耳环(E0004)",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -705,6 +753,9 @@
       "hero_asin": "B0FRGCB79F",
       "short_name": "耶稣雕塑大十字架(N004)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "清库存/停推",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -745,6 +796,9 @@
       "hero_asin": "B0GCD1Y884",
       "short_name": "十字架项链(N008)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -785,11 +839,16 @@
       "hero_asin": "B0FR2725RL",
       "short_name": "嘻哈牙套(G001)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
       ],
-      "materials": [],
+      "materials": [
+        "925 Silver"
+      ],
       "hero_var_str": "[18K Gold Plated]",
       "hero_spec": {
         "pack_count": 9,
@@ -809,6 +868,9 @@
       "hero_asin": "B0HLDQTS1G",
       "short_name": "13对耳环套装(E0005)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -855,6 +917,9 @@
       "hero_asin": "B0HN25VH7Y",
       "short_name": "Astm F136 Implant Grad",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -902,6 +967,9 @@
       "hero_asin": "B0HQHW8L73",
       "short_name": "GEMQUEEN Moissanite AS",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold",
@@ -952,6 +1020,9 @@
       "hero_asin": "B0G6Y4R8XK",
       "short_name": "两条装古巴链(N007)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [
         "Steel"
@@ -976,6 +1047,9 @@
       "hero_asin": "B0HQJ22324",
       "short_name": "GEMQUEEN 3/5 Pairs Moi",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1024,6 +1098,9 @@
       "hero_asin": "B0GL2SF1WV",
       "short_name": "3双装4D鞋垫(B0003)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Black"
       ],
@@ -1047,6 +1124,9 @@
       "hero_asin": "B0GYNM5S8Q",
       "short_name": "健身助力带(EF0002)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Black",
         "Pink",
@@ -1075,6 +1155,9 @@
       "hero_asin": "B0H6J54XGQ",
       "short_name": "带木柄丝瓜络(B0005)",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [
         "Silicone"
@@ -1098,6 +1181,9 @@
       "hero_asin": "B0H1QXDC4Z",
       "short_name": "猫咪金属书立(D0005)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [],
       "hero_var_str": "[2 Pairs Bookends&6 Pcs Bookmarks-style a]",
@@ -1119,6 +1205,9 @@
       "hero_asin": "B0H1GZGCX7",
       "short_name": "Magnetic Heart Necklac",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1157,6 +1246,9 @@
       "hero_asin": "B0G64QPBHR",
       "short_name": "婚礼流沙画框(D0001)",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Red"
       ],
@@ -1180,6 +1272,9 @@
       "hero_asin": "B0H2V9FXNZ",
       "short_name": "运动心形项链(J0007)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1216,6 +1311,9 @@
       "hero_asin": "B0H3ZQ3HGT",
       "short_name": "保定球健身球(H0001)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Black",
         "Green"
@@ -1256,6 +1354,9 @@
       "hero_asin": "B0G6DGNNY3",
       "short_name": "8件透明收纳盒(BC0001)",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Black",
         "Pink",
@@ -1282,6 +1383,9 @@
       "hero_asin": "B0G64YRGZX",
       "short_name": "小腿拉伸板(EF0001)",
       "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [],
       "hero_var_str": "",
@@ -1303,6 +1407,9 @@
       "hero_asin": "B0H3ZJS7HV",
       "short_name": "12件减压戒指(J0008)",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Gold"
       ],
@@ -1340,6 +1447,9 @@
       "hero_asin": "B0GL2J2HCC",
       "short_name": "3 Sets Baby Shower Gam",
       "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "清库存/停推",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [],
       "hero_var_str": "[6 Sets]",
@@ -1361,6 +1471,9 @@
       "hero_asin": "B0FV3675Q6",
       "short_name": "抓球器DE(P0001)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [
         "Steel"
@@ -1384,6 +1497,9 @@
       "hero_asin": "B0FPQL38NV",
       "short_name": "Chunky项链DE",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1420,6 +1536,9 @@
       "hero_asin": "B0GGH9DPWD",
       "short_name": "G23钛耳钉DE(E0017)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Black"
       ],
@@ -1467,6 +1586,9 @@
       "hero_asin": "B0FSXQQ6WC",
       "short_name": "穿刺耳钉DE(E0003)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Black"
       ],
@@ -1510,6 +1632,9 @@
       "hero_asin": "B0G6YYZ9R7",
       "short_name": "平扣钛耳钉UK(E0015)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1556,6 +1681,9 @@
       "hero_asin": "B0GGH9DPWD",
       "short_name": "G23钛耳钉UK(E0017)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Black"
@@ -1606,6 +1734,9 @@
       "hero_asin": "B0GGHFHWSM",
       "short_name": "穿刺工具套装UK(E0018)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Rainbow"
@@ -1644,6 +1775,9 @@
       "hero_asin": "B0GGH9DPWD",
       "short_name": "G23钛耳钉FR(E0017)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold",
@@ -1694,6 +1828,9 @@
       "hero_asin": "B0G6YSMWMD",
       "short_name": "平扣钛耳钉DE(E0015)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [
         "Titanium"
@@ -1728,6 +1865,9 @@
       "hero_asin": "B0FVRPCTP9",
       "short_name": "十字架项链DE(N0001)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -1768,6 +1908,9 @@
       "hero_asin": "B0FVS8XGVH",
       "short_name": "9对耳圈UK(E0010)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1814,6 +1957,9 @@
       "hero_asin": "B0FV37D2HP",
       "short_name": "抓球器UK(P0001)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -1851,6 +1997,9 @@
       "hero_asin": "B0G6YYZ9R7",
       "short_name": "平扣钛耳钉FR(E0015)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -1899,6 +2048,9 @@
       "hero_asin": "B0GZVGVYCX",
       "short_name": "4对包边锆石UK(E0027)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1947,6 +2099,9 @@
       "hero_asin": "B0GTQGYF84",
       "short_name": "莫桑开口耳钉UK(E0019)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold",
         "Gold"
@@ -1995,6 +2150,9 @@
       "hero_asin": "B0FSXLHXX6",
       "short_name": "钛莫桑耳钉UK(E0001)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Gold"
       ],
@@ -2043,6 +2201,9 @@
       "hero_asin": "B0G1XY39TT",
       "short_name": "St Christopher项链UK",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Silver/White Gold"
       ],
@@ -2079,15 +2240,18 @@
     "21-EU-DE|B0HC182DS1": {
       "shop_label": "21-EU-DE",
       "parent_asin": "B0HC182DS1",
-      "hero_asin": "B0FVWRNPJG",
+      "hero_asin": "B0FVWR9SGF",
       "short_name": "磁吸莫桑耳钉DE(M0002)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [],
       "materials": [
         "Moissanite",
         "Steel"
       ],
-      "hero_var_str": "[Silberfarben 4,6 mm – 1,6 Karat (jeweils 0,8 Karat)]",
+      "hero_var_str": "[Silberfarben 2,6 mm – 1,6 Karat (jeweils 0,8 Karat)]",
       "hero_spec": {
         "pack_count": 1,
         "pack_unit": "unit",
@@ -2117,6 +2281,9 @@
       "hero_asin": "B0FVL8Z979",
       "short_name": "莫桑耳钉UK(E0004)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Rose Gold",
         "Silver/White Gold",
@@ -2162,6 +2329,9 @@
       "hero_asin": "B0GGH9DPWD",
       "short_name": "G23钛耳钉ES(E0017)",
       "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
       "active_colors": [
         "Gold",
         "Black"
@@ -2200,6 +2370,4277 @@
         "magnetic",
         "non pierced"
       ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0FY62MY3C": {
+      "shop_label": "28-US",
+      "parent_asin": "B0FY62MY3C",
+      "hero_asin": "B0FY6FWNJS",
+      "short_name": "316L Stainless Steel Cro…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Bright Polish,24 in (60cm) Chain - Extra Long Fit]",
+      "hero_spec": {
+        "length_in": 24.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "24.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0GS59BGZP": {
+      "shop_label": "28-US",
+      "parent_asin": "B0GS59BGZP",
+      "hero_asin": "B0GS59BGZP",
+      "short_name": "3 Pairs 14K Gold Plated …",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[3 Pairs-Round&Heart&Irregular]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair"
+      },
+      "spec_display": "3 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0H3C23JGL": {
+      "shop_label": "28-US",
+      "parent_asin": "B0H3C23JGL",
+      "hero_asin": "B0H3JJ7732",
+      "short_name": "G23 Titanium Surface Tra…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold Tone,10/12/14 mm]",
+      "hero_spec": {
+        "size_mm": 14.0,
+        "pack_count": 3,
+        "pack_unit": "pair"
+      },
+      "spec_display": "14.0mm | 3 pair (全变体: 尺寸:10.0–14.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0H4FXPN35": {
+      "shop_label": "28-US",
+      "parent_asin": "B0H4FXPN35",
+      "hero_asin": "B0GWTX3XN8",
+      "short_name": "9PCS White Gold Plated G…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[A-14K Gold Plated]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pc"
+      },
+      "spec_display": "9 pc",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0H4T7ZR1T": {
+      "shop_label": "28-US",
+      "parent_asin": "B0H4T7ZR1T",
+      "hero_asin": "B0H4SN5QBW",
+      "short_name": "2/3pcs G23 Titanium Vert…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold Tone 5]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pc"
+      },
+      "spec_display": "3 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HQHDVFJ8": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HQHDVFJ8",
+      "hero_asin": "B0HQHDVFJ8",
+      "short_name": "F136 Implant Grade Titan…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,0.2ctw(0.1ct Each)-3mm]",
+      "hero_spec": {
+        "carat_ctw": 0.2,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 3.0
+      },
+      "spec_display": "0.2ctw | 3.0mm",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HQHYP1Y3": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HQHYP1Y3",
+      "hero_asin": "B0HQJ99RMQ",
+      "short_name": "3 Pairs F136 Implant Gra…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,3 pairs|3-5mm]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm | 3 pair (全变体: 尺寸:5.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HQJ12MDT": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HQJ12MDT",
+      "hero_asin": "B0HQHWFGZY",
+      "short_name": "Moissanite Nose Chain 31…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Steel"
+      ],
+      "hero_var_str": "[316L Stainless Steel-A]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[316L Stainless Steel-A]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HT3PPX63": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HT3PPX63",
+      "hero_asin": "B0HT3QHG5Q",
+      "short_name": "16Pcs Earring Backs Repl…",
+      "owner": "待认领(归属待确认)",
+      "confirmed_owner": "黄柳怡",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Gold &Silver]",
+      "hero_spec": {
+        "pack_count": 16,
+        "pack_unit": "pc"
+      },
+      "spec_display": "16 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "28-US|B0HTBGXML4": {
+      "shop_label": "28-US",
+      "parent_asin": "B0HTBGXML4",
+      "hero_asin": "B0HTBNR8JN",
+      "short_name": "Moissanite Earrings Flat…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Round Cut-Gold,1ctw(0.5ct Each)-5mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "carat_ctw": 1.0,
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:0.6–2.0ctw, 尺寸:3.0–6.5mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0HHJFD8ZK": {
+      "shop_label": "29-US",
+      "parent_asin": "B0HHJFD8ZK",
+      "hero_asin": "B0HMH9V6YH",
+      "short_name": "Magnetic Enamel Heart Ne…",
+      "owner": "林倩芬",
+      "confirmed_owner": "林倩芬",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Pink",
+        "Blue"
+      ],
+      "materials": [],
+      "hero_var_str": "[Gold Plated-White Heart]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold Plated-White Heart]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "29-US|B0HQHVDGRX": {
+      "shop_label": "29-US",
+      "parent_asin": "B0HQHVDGRX",
+      "hero_asin": "B0HQHPXBPH",
+      "short_name": "Weight Lifting Straps wi…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black",
+        "Green"
+      ],
+      "materials": [],
+      "hero_var_str": "[Black]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Black]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0B1M2Y1B3": {
+      "shop_label": "48-US",
+      "parent_asin": "B0B1M2Y1B3",
+      "hero_asin": "B0B1M4KP89",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "",
+      "hero_spec": {
+        "carat_ctw": 0.5,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "0.5ctw",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0DL44G9ZV": {
+      "shop_label": "48-US",
+      "parent_asin": "B0DL44G9ZV",
+      "hero_asin": "B0DL43L29Q",
+      "short_name": "3 Pairs Moissanite Earri…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[3 Pairs 3,4,5MM - 14K White Gold]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm | 3 pair",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0DY1GM2HB": {
+      "shop_label": "48-US",
+      "parent_asin": "B0DY1GM2HB",
+      "hero_asin": "B0DY1K8HX4",
+      "short_name": "Moissanite Earrings Hoop…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Pink",
+        "Purple"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[18K White Gold - Pink Moissanite]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[18K White Gold - Pink Moissanite]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0DZH7PT54": {
+      "shop_label": "48-US",
+      "parent_asin": "B0DZH7PT54",
+      "hero_asin": "B0DYYJQCNM",
+      "short_name": "3 Pairs 14K Gold Plated …",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black",
+        "Pearl"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[18G(1.0mm)|CZ, Gold]",
+      "hero_spec": {
+        "gauge_g": 18,
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 1.0
+      },
+      "spec_display": "1.0mm | 18G | 3 pair (全变体: 尺寸:1.0–1.2mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0F3D4JFH6": {
+      "shop_label": "48-US",
+      "parent_asin": "B0F3D4JFH6",
+      "hero_asin": "B0DW44BKFD",
+      "short_name": "Rose gold plated Huggie …",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[9 Pairs-14K Gold Plated 316L Stainless Steel]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pair"
+      },
+      "spec_display": "9 pair",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0F3DGBBMP": {
+      "shop_label": "48-US",
+      "parent_asin": "B0F3DGBBMP",
+      "hero_asin": "B0F3DDMNLW",
+      "short_name": "Titanium Flat Back Earri…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold 3]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pc"
+      },
+      "spec_display": "3 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0F3WLN1WF": {
+      "shop_label": "48-US",
+      "parent_asin": "B0F3WLN1WF",
+      "hero_asin": "B0F3WKR2C5",
+      "short_name": "Flat Back Earrings Studs…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Gold -6mm-4 pcs]",
+      "hero_spec": {
+        "gauge_g": 18,
+        "pack_count": 4,
+        "pack_unit": "pc",
+        "size_mm": 6.0
+      },
+      "spec_display": "6.0mm | 18G | 4 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0F4PVNTC6": {
+      "shop_label": "48-US",
+      "parent_asin": "B0F4PVNTC6",
+      "hero_asin": "B0G4W99DM6",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Gold,0.2 Carat(0.1ct*2)-3mm]",
+      "hero_spec": {
+        "carat_ctw": 0.2,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 3.0
+      },
+      "spec_display": "0.2ctw | 3.0mm (全变体: 克拉:0.07–3.0ctw, 尺寸:2.0–7.5mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0F9WJ5YW6": {
+      "shop_label": "48-US",
+      "parent_asin": "B0F9WJ5YW6",
+      "hero_asin": "B0DX715G5Y",
+      "short_name": "Moissanite Earrings Flat…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[14K Gold - Oval]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[14K Gold - Oval]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FCRRLWDY": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FCRRLWDY",
+      "hero_asin": "B0F9WM943Z",
+      "short_name": "Magnetic Earrings for Me…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silver,5mm]",
+      "hero_spec": {
+        "size_mm": 5.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "5.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FM1TNDQ2": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FM1TNDQ2",
+      "hero_asin": "B0FJLQTWWD",
+      "short_name": "Moissanite Magnetic Earr…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[Round Halo,6MM-1.6CT(0.8CT Each)]",
+      "hero_spec": {
+        "carat_ctw": 3.2,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.0
+      },
+      "spec_display": "3.2ctw | 6.0mm (全变体: 克拉:2.0–3.2ctw, 尺寸:5.0–6.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FM3FT497": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FM3FT497",
+      "hero_asin": "B0FJLXC286",
+      "short_name": "Moissanite Magnetic Earr…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[4 Prong - Silver,5mm-1ct(0.5ct each)]",
+      "hero_spec": {
+        "carat_ctw": 2.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "2.0ctw | 5.0mm (全变体: 克拉:2.0–4.0ctw, 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FSDVJZCP": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSDVJZCP",
+      "hero_asin": "B0FSDWYV64",
+      "short_name": "14K Gold Plated Imitatio…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Pearl"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Gold 1]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold 1]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FSDW1ZYB": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FSDW1ZYB",
+      "hero_asin": "B0FSDWK967",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[14K White Gold Round Cut,1.0ctw(0.5ct each)-5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:1.0–4.0ctw, 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FXRR68YV": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FXRR68YV",
+      "hero_asin": "B0FXRRJ8WX",
+      "short_name": "925 Sterling Silver Post…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Flower Leaf Earrings]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Flower Leaf Earrings]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0FY73XK6M": {
+      "shop_label": "48-US",
+      "parent_asin": "B0FY73XK6M",
+      "hero_asin": "B0FY6HZZRC",
+      "short_name": "Moissanite Rings for Wom…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[White Gold]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[White Gold]",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0G43SWYCN": {
+      "shop_label": "48-US",
+      "parent_asin": "B0G43SWYCN",
+      "hero_asin": "B0G443FLCC",
+      "short_name": "Moissanite Necklaces for…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[6.5MM(1.0CT)-Pendant Necklaces]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.5
+      },
+      "spec_display": "1.0ctw | 6.5mm (全变体: 克拉:1.0–2.0ctw, 尺寸:6.5–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0G8WJNXZG": {
+      "shop_label": "48-US",
+      "parent_asin": "B0G8WJNXZG",
+      "hero_asin": "B0G8VLNDS1",
+      "short_name": "8 Pcs Necklace Layering …",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[14K Gold -8PCS]",
+      "hero_spec": {
+        "pack_count": 8,
+        "pack_unit": "pc"
+      },
+      "spec_display": "8 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0G912B9YP": {
+      "shop_label": "48-US",
+      "parent_asin": "B0G912B9YP",
+      "hero_asin": "B0FSDY4WT2",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[White Gold 1,1.6ctw(0.8ct each) - 5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.6,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.6ctw | 5.0mm (全变体: 克拉:0.8–3.2ctw, 尺寸:4.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0G9CBBCKK": {
+      "shop_label": "48-US",
+      "parent_asin": "B0G9CBBCKK",
+      "hero_asin": "B0G6D4J8MG",
+      "short_name": "Hypoallergenic Surgical …",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[16K White Gold]",
+      "hero_spec": {
+        "pack_count": 12,
+        "pack_unit": "pair"
+      },
+      "spec_display": "12 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GCM2KZ9M": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GCM2KZ9M",
+      "hero_asin": "B0FNWLH17H",
+      "short_name": "Moissanite ＆ G23 Implant…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Titanium - White Moissanite,4mm | 0.6ctw (0.3ct each)]",
+      "hero_spec": {
+        "carat_ctw": 0.6,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 4.0
+      },
+      "spec_display": "0.6ctw | 4.0mm (全变体: 克拉:0.2–3.0ctw, 尺寸:3.0–7.5mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GFDCW7H9": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GFDCW7H9",
+      "hero_asin": "B0GFD7SM9N",
+      "short_name": "20PCS Clear Glass Ear St…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black",
+        "Blue",
+        "Purple"
+      ],
+      "materials": [],
+      "hero_var_str": "[Black,24pcs|1.6mm-7mm(14g-1g), 0.5mm increments]",
+      "hero_spec": {
+        "pack_count": 24,
+        "pack_unit": "pc",
+        "size_mm": 7.0,
+        "gauge_g": 14
+      },
+      "spec_display": "7.0mm | 14G | 24 pc (全变体: 尺寸:7.0–22.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GGRHR52T": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGRHR52T",
+      "hero_asin": "B0GGRBHZ14",
+      "short_name": "1.1CT Moissanite Cross N…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[14K White Gold - 1.10 Carat]",
+      "hero_spec": {
+        "carat_ctw": 1.1,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "1.1ctw (全变体: 克拉:0.18–1.1ctw)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GGRJSQ1S": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GGRJSQ1S",
+      "hero_asin": "B0GGRJSQ1S",
+      "short_name": "1.1CT Moissanite Cross N…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[16K White Gold Plated- 1.10 Carat]",
+      "hero_spec": {
+        "carat_ctw": 1.1,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "1.1ctw",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GHDTGKZL": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GHDTGKZL",
+      "hero_asin": "B0GHDKPKDV",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[18K Yellow Gold,1.6ctw(0.8ct each)-6mm]",
+      "hero_spec": {
+        "carat_ctw": 1.6,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.0
+      },
+      "spec_display": "1.6ctw | 6.0mm (全变体: 克拉:0.6–1.6ctw, 尺寸:4.0–6.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GL1H423F": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GL1H423F",
+      "hero_asin": "B0GL11PSSH",
+      "short_name": "8 Pcs Moissanite G23 Imp…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Titanium-L Shaped,20G(0.8mm)-Moissanite-1.5/2/2.5/3mm]",
+      "hero_spec": {
+        "gauge_g": 20,
+        "pack_count": 8,
+        "pack_unit": "pc",
+        "size_mm": 3.0
+      },
+      "spec_display": "3.0mm | 20G | 8 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GL1QT9YX": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GL1QT9YX",
+      "hero_asin": "B0GL211VN6",
+      "short_name": "8 Pcs Moissanite Nose St…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Steel"
+      ],
+      "hero_var_str": "[Silver-S Shaped,20G(0.8mm)-Moissanite-1.5/2/2.5/3mm]",
+      "hero_spec": {
+        "gauge_g": 20,
+        "pack_count": 8,
+        "pack_unit": "pc",
+        "size_mm": 3.0
+      },
+      "spec_display": "3.0mm | 20G | 8 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GL244R9P": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GL244R9P",
+      "hero_asin": "B0GL22831F",
+      "short_name": "8 Pcs Moissanite G23 Imp…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black",
+        "Rainbow"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold| 20G(0.8MM)-Bar-6/8MM&Moissanite-2/3/4MM]",
+      "hero_spec": {
+        "gauge_g": 20,
+        "pack_count": 8,
+        "pack_unit": "pc",
+        "size_mm": 8.0
+      },
+      "spec_display": "8.0mm | 20G | 8 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GL28JHJ3": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GL28JHJ3",
+      "hero_asin": "B0GL2MGKHT",
+      "short_name": "6 Pairs Moissanite Earri…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[Gold | 6 Pairs, 2-7MM]",
+      "hero_spec": {
+        "pack_count": 6,
+        "pack_unit": "pair",
+        "size_mm": 7.0
+      },
+      "spec_display": "7.0mm | 6 pair (全变体: 尺寸:2.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GS5JXHTG": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GS5JXHTG",
+      "hero_asin": "B0GS5K8285",
+      "short_name": "925 Sterling Silver Spir…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Gold]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GSZHC5HS": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GSZHC5HS",
+      "hero_asin": "B0FC2DQG1V",
+      "short_name": "Moissanite & G23 Titaniu…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Blue",
+        "Rainbow"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium",
+        "Stone/Jade"
+      ],
+      "hero_var_str": "[Gold -D Color Moissanite Stone,10mm Length]",
+      "hero_spec": {
+        "size_mm": 10.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "10.0mm (全变体: 尺寸:10.0–16.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0GXZLTR2Q": {
+      "shop_label": "48-US",
+      "parent_asin": "B0GXZLTR2Q",
+      "hero_asin": "B0GXZSN3LZ",
+      "short_name": "Moissanite Necklace for …",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[14K White Gold - 5 Carat]",
+      "hero_spec": {
+        "carat_ctw": 5.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "5.0ctw (全变体: 克拉:2.8–5.0ctw)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H4YXS48D": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H4YXS48D",
+      "hero_asin": "B0HJ48SJLD",
+      "short_name": "3mm Moissanite Tennis Br…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[White Gold-6.5 inches|3mm moissanite]",
+      "hero_spec": {
+        "size_mm": 3.0,
+        "length_in": 6.5,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "3.0mm | 6.5in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H5W4L1T2": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H5W4L1T2",
+      "hero_asin": "B0H5WDZBC5",
+      "short_name": "Piercing Taper Ball Grab…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Pink"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silver-1Pcs]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "pc"
+      },
+      "spec_display": "[Silver-1Pcs]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H7MKZFQG": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H7MKZFQG",
+      "hero_asin": "B0H7MNTLXM",
+      "short_name": "Moissanite Clip On Earri…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[Round Halo - Silver,6.5mm-2.0ctw(1.0ct each)]",
+      "hero_spec": {
+        "carat_ctw": 2.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.5
+      },
+      "spec_display": "2.0ctw | 6.5mm (全变体: 克拉:2.0–4.0ctw, 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H8D51MK9": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8D51MK9",
+      "hero_asin": "B0GSZCS1RZ",
+      "short_name": "3 Pairs Moissanite Half …",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[White Gold,1 Pair - 4mm]",
+      "hero_spec": {
+        "size_mm": 4.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "4.0mm (全变体: 尺寸:2.0–4.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H8DP1L2Y": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8DP1L2Y",
+      "hero_asin": "B0GHFBW5CV",
+      "short_name": "2 Pcs Moissanite Ring Se…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[White Gold]",
+      "hero_spec": {
+        "pack_count": 2,
+        "pack_unit": "pc"
+      },
+      "spec_display": "2 pc",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H8P8HFVX": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8P8HFVX",
+      "hero_asin": "B0H8P6VW2Q",
+      "short_name": "Titanium Moissanite Ring…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Titanium-2mm-Half Eternity]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 2.0
+      },
+      "spec_display": "2.0mm (全变体: 尺寸:2.0–3.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0H8WNMRTZ": {
+      "shop_label": "48-US",
+      "parent_asin": "B0H8WNMRTZ",
+      "hero_asin": "B0H8WW8JNK",
+      "short_name": "2 PCS Titanium Moissanit…",
+      "owner": "孙子琴",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Titanium-2mm-Half Eternity]",
+      "hero_spec": {
+        "pack_count": 2,
+        "pack_unit": "pc",
+        "size_mm": 2.0
+      },
+      "spec_display": "2.0mm | 2 pc (全变体: 尺寸:2.0–3.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0HDP63BH8": {
+      "shop_label": "48-US",
+      "parent_asin": "B0HDP63BH8",
+      "hero_asin": "B0HDPKDS72",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Silver,2mm Moissanite Each(0.5ctw)-6.5mm Overall]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "carat_ctw": 0.5,
+        "size_mm": 2.0
+      },
+      "spec_display": "0.5ctw | 2.0mm (全变体: 克拉:0.5–3.36ctw, 尺寸:2.0–3.7mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0HJKH8W92": {
+      "shop_label": "48-US",
+      "parent_asin": "B0HJKH8W92",
+      "hero_asin": "B0H6LYWZ62",
+      "short_name": "Moissanite & G23 Titaniu…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium",
+        "Stone/Jade"
+      ],
+      "hero_var_str": "[Gold , Style C,10mm Length]",
+      "hero_spec": {
+        "size_mm": 10.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "10.0mm (全变体: 尺寸:10.0–12.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0HQGHZZGT": {
+      "shop_label": "48-US",
+      "parent_asin": "B0HQGHZZGT",
+      "hero_asin": "B0FT87PQ3K",
+      "short_name": "G23 Implant Grade Titani…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black",
+        "Pink",
+        "Blue",
+        "Rainbow"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Titanium-White Moissanite,2.0ctw(1.0ct each)-6.5mm]",
+      "hero_spec": {
+        "carat_ctw": 2.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.5
+      },
+      "spec_display": "2.0ctw | 6.5mm (全变体: 克拉:0.6–4.0ctw, 尺寸:4.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "48-US|B0HTTCCP2R": {
+      "shop_label": "48-US",
+      "parent_asin": "B0HTTCCP2R",
+      "hero_asin": "B0HHCKF57N",
+      "short_name": "3mm Moissanite Tennis Ne…",
+      "owner": "林倩芬",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[White Gold-18 inches|3mm moissanite]",
+      "hero_spec": {
+        "size_mm": 3.0,
+        "length_in": 18.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "3.0mm | 18.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-ES|B0G4N2QD79": {
+      "shop_label": "21-EU-ES",
+      "parent_asin": "B0G4N2QD79",
+      "hero_asin": "B0FVK14H6L",
+      "short_name": "Óxido de circonio cúbico…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Plata 6,5 ​​mm,6,5 mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-ES|B0GTTQ4TCY": {
+      "shop_label": "21-EU-ES",
+      "parent_asin": "B0GTTQ4TCY",
+      "hero_asin": "B0FVLBMVTR",
+      "short_name": "Pendientes Moissanita de…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Gold",
+        "Black",
+        "Pink"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Tono plateado,1.0CTW(0.5CT*2)-5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "size_mm": 5.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:0.6–4.0ctw, 尺寸:4.0–8.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-ES|B0GWMB73BM": {
+      "shop_label": "21-EU-ES",
+      "parent_asin": "B0GWMB73BM",
+      "hero_asin": "B0G6YYZ9R7",
+      "short_name": "Piercing Titanio G23 Gra…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Chapado en oro de 14 quilates, Vibe C,Pequeño]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Chapado en oro de 14 quilates, Vibe C,P (全变体: 尺寸:6.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-ES|B0GXDRY2TG": {
+      "shop_label": "21-EU-ES",
+      "parent_asin": "B0GXDRY2TG",
+      "hero_asin": "B0G6Z85JXC",
+      "short_name": "Collar Hombre Acero Inox…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[5 mm de ancho – Negro]",
+      "hero_spec": {
+        "size_mm": 5.0,
+        "size_mm_all": [
+          5.0,
+          8.0
+        ],
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "5.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0FVRSZ1SR": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0FVRSZ1SR",
+      "hero_asin": "B0FVRTR5KZ",
+      "short_name": "9Pcs Ear Cuffs No Pierci…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Solid Silver Plated -9 pcs]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pc"
+      },
+      "spec_display": "9 pc",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0FVWRVXFY": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0FVWRVXFY",
+      "hero_asin": "B0FVWRNPJG",
+      "short_name": "Moissanite Magnetic Earr…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [],
+      "materials": [
+        "Moissanite",
+        "Steel"
+      ],
+      "hero_var_str": "[6 Prong,6MM-1.6CT(0.8CT Each)]",
+      "hero_spec": {
+        "size_mm": 6.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "carat_ctw": 3.2
+      },
+      "spec_display": "3.2ctw | 6.0mm (全变体: 克拉:2.0–3.2ctw, 尺寸:5.0–6.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0FZS361Q6": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0FZS361Q6",
+      "hero_asin": "B0FSXK29CZ",
+      "short_name": "3 Pairs 316 Stainless St…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black",
+        "Pearl"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Gold 16G (1.2mm)- 2/3/4mm CZ- Thick]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 4.0,
+        "gauge_g": 16
+      },
+      "spec_display": "4.0mm | 16G | 3 pair (全变体: 尺寸:4.0–5.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0G6ZHX28D": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0G6ZHX28D",
+      "hero_asin": "B0G6Z5854N",
+      "short_name": "Moissanite Stud Earrings…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[14K Yellow Gold Plated,0.6 Carat(0.3ct*2)-4mm]",
+      "hero_spec": {
+        "carat_ctw": 0.6,
+        "size_mm": 4.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "0.6ctw | 4.0mm (全变体: 克拉:0.07–3.0ctw, 尺寸:2.0–7.5mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GTQGR988": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GTQGR988",
+      "hero_asin": "B0GTQYGHLP",
+      "short_name": "3 Pairs 925 Sterling Sil…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[2、3、4mm 5A CZ —14K Gold Plated]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 4.0
+      },
+      "spec_display": "4.0mm | 3 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GV7D4Q28": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GV7D4Q28",
+      "hero_asin": "B0FVRNRX4V",
+      "short_name": "Cross Necklace Men Solid…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Oxidized Sterling Silver Pendant with Stainless Steel Chain,20 in (50cm) Chain]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "length_in": 20.0
+      },
+      "spec_display": "20.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GYNFDC7J": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GYNFDC7J",
+      "hero_asin": "B0GYNPJDMK",
+      "short_name": "Hoop Earrings Cartilage …",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Gold]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0GZT6FR44": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0GZT6FR44",
+      "hero_asin": "B0GZT9TB4Y",
+      "short_name": "Hypoallergenic Glass Ear…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Black,1.6mm-7mm(14g-1g)]",
+      "hero_spec": {
+        "size_mm": 7.0,
+        "gauge_g": 14,
+        "pack_count": 24,
+        "pack_unit": "pc"
+      },
+      "spec_display": "7.0mm | 14G | 24 pc (全变体: 尺寸:7.0–12.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0H48Z6TZ8": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0H48Z6TZ8",
+      "hero_asin": "B0FVK14H6L",
+      "short_name": "Magnetic Earrings 5A Shi…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Silver,6.5mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 6.5
+      },
+      "spec_display": "6.5mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0H7B6LC1X": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0H7B6LC1X",
+      "hero_asin": "B0G6Z83J97",
+      "short_name": "Silver Cuban Link Chain …",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "925 Silver",
+        "Steel"
+      ],
+      "hero_var_str": "[Gold Plated]",
+      "hero_spec": {
+        "size_mm": 5.0,
+        "length_in": 26.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "5.0mm | 26.0in",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HC9SPMTN": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HC9SPMTN",
+      "hero_asin": "B0G6YRJ98T",
+      "short_name": "Moissanite G23 Titanium …",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold 2]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Gold 2]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HCGY2M8F": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HCGY2M8F",
+      "hero_asin": "B0G6YWTPG9",
+      "short_name": "Moissanite Halo Earrings…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Silver 1,1CTW(0.5CT Each)-5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:1.0–4.0ctw, 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HCH84TMR": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HCH84TMR",
+      "hero_asin": "B0GZVKQG84",
+      "short_name": "Moissanite Earrings S925…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Silver 1,0.8CTW(0.4ct each) - 4mm]",
+      "hero_spec": {
+        "size_mm": 4.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "carat_ctw": 0.8
+      },
+      "spec_display": "0.8ctw | 4.0mm (全变体: 克拉:0.8–3.2ctw, 尺寸:4.0–7.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HCHDCX4S": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HCHDCX4S",
+      "hero_asin": "B0GZNFBX72",
+      "short_name": "Moissanite Earrings Stud…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Gold 1,1.0CTW(0.5ct each)-5mm]",
+      "hero_spec": {
+        "carat_ctw": 1.0,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "1.0ctw | 5.0mm (全变体: 克拉:1.0–4.0ctw, 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HCHKMSXQ": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HCHKMSXQ",
+      "hero_asin": "B0FVRK23T9",
+      "short_name": "3 Pairs Moissanite Earri…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite"
+      ],
+      "hero_var_str": "[Gold 1]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair"
+      },
+      "spec_display": "3 pair",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-UK|B0HDRWVDWF": {
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0HDRWVDWF",
+      "hero_asin": "B0FVRPCTP9",
+      "short_name": "Solid 925 Sterling Silve…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Oxidised silver]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Oxidised silver]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0GTQ17NW3": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0GTQ17NW3",
+      "hero_asin": "B0FSXL1D2P",
+      "short_name": "Boucles d'oreilles Titan…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium",
+        "Steel"
+      ],
+      "hero_var_str": "[Moissanite grise or 18 carats 3 mm | 0,2 carats (0,1 carat chacune),6/8mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 3.0
+      },
+      "spec_display": "3.0mm (全变体: 克拉:1.0–6.0ctw, 尺寸:3.0–5.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0GV3V822P": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0GV3V822P",
+      "hero_asin": "B0FVRX4MFT",
+      "short_name": "Collier Croix Homme en A…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Collier avec croix rustique]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Collier avec croix rustique]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0GWD3CJB1": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0GWD3CJB1",
+      "hero_asin": "B0FVRHFC7J",
+      "short_name": "Collier Croix Homme Arge…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Oxidized Sterling Silver,Chaîne de 18 Pouces]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Oxidized Sterling Silver,Chaîne de 18 P",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0GWTTRV4K": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0GWTTRV4K",
+      "hero_asin": "B0FVK14H6L",
+      "short_name": "Boucle d'Oreille Magnéti…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Plaque 6,5 mm,6.5 millimètres]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0H14RXLRY": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0H14RXLRY",
+      "hero_asin": "B0GTQ6GJG9",
+      "short_name": "Boucles d'oreilles Dorme…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Rectangle doré]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Rectangle doré]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0H2TR9HDN": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0H2TR9HDN",
+      "hero_asin": "B0GZT9TB4Y",
+      "short_name": "Écarteurs en Verre Pyrex…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Noir,24PCS|1.6mm-7mm(14g-1g), Suitable for Beginners]",
+      "hero_spec": {
+        "size_mm": 7.0,
+        "size_mm_all": [
+          5.0,
+          7.0
+        ],
+        "pack_count": 24,
+        "pack_unit": "pc",
+        "gauge_g": 14
+      },
+      "spec_display": "7.0mm | 14G | 24 pc (全变体: 尺寸:7.0–12.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-FR|B0H36YM3LN": {
+      "shop_label": "21-EU-FR",
+      "parent_asin": "B0H36YM3LN",
+      "hero_asin": "B0GZVVZNP8",
+      "short_name": "Parure Bijoux Perle Ense…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Pearl"
+      ],
+      "materials": [],
+      "hero_var_str": "[Or]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Or]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0G2QWL1WX": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0G2QWL1WX",
+      "hero_asin": "B0FSXRG6MM",
+      "short_name": "Piercing Tragus Acciaio …",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Argento 6]",
+      "hero_spec": {
+        "size_mm": 8.0,
+        "gauge_g": 18,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "8.0mm | 18G",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0G3RGNVCK": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0G3RGNVCK",
+      "hero_asin": "B0FSXPHBDK",
+      "short_name": "Orecchini Moissanite Uom…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Oro bianco 18 carati moissanite 7,5 mm | Peso totale 3 carati (1,5 carati ciascuno),6 mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm (全变体: 克拉:0.2–3.0ctw, 尺寸:3.0–7.5mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0G4MYZ6DN": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0G4MYZ6DN",
+      "hero_asin": "B0FVJXFV57",
+      "short_name": "Orecchini con Calamita U…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Nero 5 mm,5mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0GKLZBZCZ": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0GKLZBZCZ",
+      "hero_asin": "B0GGHMNJX5",
+      "short_name": "3 Paia Orecchini Piercin…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Tonalità argento,16G (1,2 mm)]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pair",
+        "size_mm": 2.0,
+        "gauge_g": 16
+      },
+      "spec_display": "2.0mm | 16G | 3 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0GTWMCMS3": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0GTWMCMS3",
+      "hero_asin": "B0G6YSMWMD",
+      "short_name": "Titanio G23 Orecchini Tr…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Silver Titanium, Vibe B (set da 3 pezzi),18G]",
+      "hero_spec": {
+        "pack_count": 3,
+        "pack_unit": "pc",
+        "gauge_g": 18
+      },
+      "spec_display": "18G | 3 pc (全变体: 尺寸:6.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0GTYTF72H": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0GTYTF72H",
+      "hero_asin": "B0FVRF46WP",
+      "short_name": "Set di 3 orecchini da uo…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Silver/White Gold",
+        "Gold",
+        "Pink"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[WG]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[WG]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-IT|B0GWJCWWFN": {
+      "shop_label": "21-EU-IT",
+      "parent_asin": "B0GWJCWWFN",
+      "hero_asin": "B0FVS2CQZ8",
+      "short_name": "9 Paia Orecchini Cerchio…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [],
+      "hero_var_str": "[Placcati in argento – 9 paia di orecchini Half Huggie]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pair"
+      },
+      "spec_display": "9 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0FVSNR99F": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FVSNR99F",
+      "hero_asin": "B0FVKVHRWF",
+      "short_name": "Moissanite Ohrringe Ster…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Rose Gold",
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[4-fach-Fassung – Silberfarben,1.2CTW(0.6CT*2)-5.5mm]",
+      "hero_spec": {
+        "size_mm": 5.5,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "carat_ctw": 1.2
+      },
+      "spec_display": "1.2ctw | 5.5mm (全变体: 克拉:0.6–4.0ctw, 尺寸:4.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0FW3M6GDS": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FW3M6GDS",
+      "hero_asin": "B0FVS2CQZ8",
+      "short_name": "9 Paar Kleine Creolen 31…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Silberfarben – 9 Paar Half Huggie Ohrringe]",
+      "hero_spec": {
+        "pack_count": 9,
+        "pack_unit": "pair"
+      },
+      "spec_display": "9 pair",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0FW4S8PY1": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FW4S8PY1",
+      "hero_asin": "B0FVRNRX4V",
+      "short_name": "925er Sterlingsilber Kre…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver",
+        "Steel"
+      ],
+      "hero_var_str": "[Anhänger aus oxidiertem Sterlingsilber mit Edelstahlkette,50 Zentimeter]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Anhänger aus oxidiertem Sterlingsilber ",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0G8QHZJ26": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0G8QHZJ26",
+      "hero_asin": "B0G1XY39TT",
+      "short_name": "Kette Herren Heiliger Ch…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "925 Silver"
+      ],
+      "hero_var_str": "[Silberfarben]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Silberfarben]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0GRXK7Y93": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GRXK7Y93",
+      "hero_asin": "B0G6ZHKN3N",
+      "short_name": "Herren Halskette Panzerk…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold",
+        "Black"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Noir]",
+      "hero_spec": {
+        "size_mm": 8.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "8.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0GVS1XCYN": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GVS1XCYN",
+      "hero_asin": "B0GGHK6GTZ",
+      "short_name": "Piercing Kugel Aufdreher…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold"
+      ],
+      "materials": [
+        "Steel"
+      ],
+      "hero_var_str": "[Bunt]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Bunt]",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "yellow gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0GZ25XN63": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0GZ25XN63",
+      "hero_asin": "B0G6YPDW1N",
+      "short_name": "Moissanite Ohrringe Ster…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Gold"
+      ],
+      "materials": [
+        "Moissanite",
+        "925 Silver"
+      ],
+      "hero_var_str": "[Silberfarben – Quadratischer Halo,2CTW(1.0CT*2)-6.5mm]",
+      "hero_spec": {
+        "size_mm": 6.5,
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "carat_ctw": 2.0
+      },
+      "spec_display": "2.0ctw | 6.5mm (全变体: 克拉:1.0–4.0ctw, 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0H2LQQHRS": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0H2LQQHRS",
+      "hero_asin": "B0GZVGKBF8",
+      "short_name": "4 Paar G23 Titan Helix P…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Silver/White Gold",
+        "Gold"
+      ],
+      "materials": [
+        "Titanium"
+      ],
+      "hero_var_str": "[Gold,16G(1.2MM)]",
+      "hero_spec": {
+        "pack_count": 4,
+        "pack_unit": "pair",
+        "size_mm": 1.2,
+        "gauge_g": 16
+      },
+      "spec_display": "1.2mm | 16G | 4 pair (全变体: 尺寸:1.0–1.2mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal",
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0H2VHT3RX": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0H2VHT3RX",
+      "hero_asin": "B0GZTCC8BS",
+      "short_name": "Hypoallergenes Glas Ohr …",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Transparent,24PCS|1.6mm-7mm(14g-1g), Suitable for Beginners]",
+      "hero_spec": {
+        "size_mm": 7.0,
+        "size_mm_all": [
+          6.0,
+          7.0
+        ],
+        "pack_count": 24,
+        "pack_unit": "pc",
+        "gauge_g": 14
+      },
+      "spec_display": "7.0mm | 14G | 24 pc (全变体: 尺寸:7.0–12.0mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0H4969FTV": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0H4969FTV",
+      "hero_asin": "B0FVK14H6L",
+      "short_name": "Magnet Ohrringe Herren F…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [
+        "Black"
+      ],
+      "materials": [],
+      "hero_var_str": "[Silberfarben,6,5 mm]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "size_mm": 5.0
+      },
+      "spec_display": "5.0mm (全变体: 尺寸:5.0–8.0mm)",
+      "auto_excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "rose gold",
+        "rosegold",
+        "rose-gold",
+        "pearl",
+        "opal"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0H6B3M7CL": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0H6B3M7CL",
+      "hero_asin": "B0H69Y1TR9",
+      "short_name": "Moissanite Ohrringe Tita…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Goldfarben,20G(0.8mm)]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit",
+        "gauge_g": 20
+      },
+      "spec_display": "20G (全变体: 尺寸:1.0–1.2mm)",
+      "auto_excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [
+        "clip on",
+        "clip-on",
+        "magnetic",
+        "non pierced"
+      ],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0HC1G84TC": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0HC1G84TC",
+      "hero_asin": "B0FSXLFB3C",
+      "short_name": "Moissanit Ohrringe Titan…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Goldfarben 1,4mm | 0.6CTW (0.3CT*2)]",
+      "hero_spec": {
+        "carat_ctw": 0.6,
+        "size_mm": 4.0,
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "0.6ctw | 4.0mm (全变体: 克拉:0.2–3.0ctw, 尺寸:3.0–7.5mm)",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
+      "pinned_core_kws": [],
+      "pinned_comp_asins": [],
+      "protected_no_neg_kws": []
+    },
+    "21-EU-DE|B0HC1HDFDS": {
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0HC1HDFDS",
+      "hero_asin": "B0G6YRJ98V",
+      "short_name": "Moissanite Bauchnabelpie…",
+      "owner": "肖雨(21EU)",
+      "confirmed_owner": "",
+      "lifecycle_stage": "",
+      "owner_uncertain": false,
+      "active_colors": [],
+      "materials": [
+        "Moissanite",
+        "Titanium"
+      ],
+      "hero_var_str": "[Goldfarben 1]",
+      "hero_spec": {
+        "pack_count": 1,
+        "pack_unit": "unit"
+      },
+      "spec_display": "[Goldfarben 1]",
+      "auto_excluded_attrs": [],
+      "manual_excluded_attrs": [],
+      "excluded_attrs": [],
       "pinned_core_kws": [],
       "pinned_comp_asins": [],
       "protected_no_neg_kws": []

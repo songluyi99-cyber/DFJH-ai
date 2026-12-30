@@ -13549,5 +13549,1277 @@
    "field": "id",
    "kind": "resource_id"
   }
+ },
+ "query_fba_inventory_list": {
+  "tool_id": "query_fba_inventory_list",
+  "display_name": "查询FBA库存列表",
+  "description": "分页查询当前账号授权店铺的 FBA 库存（按 share_key 合并共享仓），返回库存数量、库龄段、成本与库龄更新时间；无必填项，默认第1页每页20条，固定按代表行 id 升序。单页不完整，不能当全量统计。",
+  "domain": "logistics",
+  "platforms": [
+   "sellfox"
+  ],
+  "category": "仓储与库存",
+  "dimensions": [],
+  "metrics": [],
+  "objects": [],
+  "use_when": "按店铺、SKU/ASIN、商品、商品开发员或产品业务员维度分页拉取 FBA 库存数量、库龄与成本；需要查看 EU 共享仓行对应的多国有效库存明细（multiCountryData）；需要按历史月份查询 FBA 库存快照（history=true 且 data_month=yyyyMM，历史月表存在时）",
+  "not_for": "AWD 库存（用 get_awd_inventory_page_list）；本地仓/海外仓库存明细（用 query_warehouse_item_list）；FBA 库存成本财务报表（用 amz_fba_warehouse_detail）；出入库流水、补货建议；一次性全量导出或跨页精确统计（按 share_key 合并共享仓，单页不是全量）；按仓库、healthStatus、时间范围等未暴露条件筛选",
+  "execution_policy": {
+   "rate_limit": {
+    "max_requests": 4,
+    "window_seconds": 1,
+    "min_interval_ms": 250,
+    "scope": "same_openapi_path",
+    "scope_key": "contract_source.path",
+    "applies_to": [
+     "read",
+     "write",
+     "pagination",
+     "retry"
+    ],
+    "enforcement": "caller",
+    "instructions": "调用相同 OpenAPI 接口地址的 sf_execute 不超过 4 次/秒，相邻调用至少间隔 250 毫秒；同一接口的分页和重试也计入，不同接口地址分别计算。"
+   }
+  },
+  "operation_type": "read",
+  "side_effect": "none",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "page_no": {
+     "default": "1",
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "type": "string",
+       "pattern": "^(?:|0*[1-9][0-9]*)$"
+      }
+     ],
+     "description": "推荐整数，也兼容正整数字符串；服务层自动适配上游类型。第几页，从 1 开始；空/null 由 AccessLogInterceptor 填 \"1\"；上游 String 经 Integer.parseInt 解析，非数字/超 int 范围 code=40014；MCP 公共契约推荐整数，服务层自动转字符串发送"
+    },
+    "page_size": {
+     "default": "20",
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200
+      },
+      {
+       "type": "string",
+       "pattern": "^(?:|0*[1-9][0-9]*)$"
+      }
+     ],
+     "description": "推荐整数，也兼容正整数字符串；服务层自动适配上游类型。每页条数；空/null 由 AccessLogInterceptor 填 \"20\"；上限默认 200（openapi.pagesize.max，Nacos 可覆盖），超限 code=40014 HTTP 400；上游不校验 0/负数，MCP 层 minimum=1 拦截；服务层自动转字符串发送"
+    },
+    "currency": {
+     "type": "string",
+     "default": "CNY",
+     "description": "成本/货值币种。省略或空串默认 CNY；仅大小写不敏感的 USD 触发 CNY→USD 换算；其他非空字符串原样回显但不换算金额。"
+    },
+    "hide_zero": {
+     "type": "string",
+     "enum": [
+      "true",
+      "false"
+     ],
+     "default": "true",
+     "description": "是否隐藏总库存为 0 的数据：true 追加 total_inventory > 0；false 不隐藏。HTTP 层空串按默认 true；MCP schema 收紧为 true/false。"
+    },
+    "hide_deleted_prd": {
+     "type": "string",
+     "enum": [
+      "true",
+      "false"
+     ],
+     "default": "false",
+     "description": "是否隐藏已删除在线产品：true 追加 product_status != 3；false 不隐藏。实际默认 false（与字段注释不一致）。"
+    },
+    "need_merge_share": {
+     "type": "boolean",
+     "description": "无实际效果：Service#handlePageParam 固定 setNeedMergeShare(true)，且查询 SQL 未读取该字段；共享仓恒按 share_key 分组。上游字段为 String，JSON 往返转 Boolean。"
+    },
+    "history": {
+     "type": "string",
+     "enum": [
+      "true",
+      "false"
+     ],
+     "default": "false",
+     "description": "是否查询历史库存。true 配合 data_month 查月表并跳过部分多国库存装配；false 默认当前表。"
+    },
+    "data_month": {
+     "type": "string",
+     "pattern": "^\\d{4}(0[1-9]|1[0-2])$",
+     "description": "历史库存月份，格式 yyyyMM（如 202601）。仅 history=true 且非 null 时生效；格式错误 code=40014。"
+    },
+    "product_dev_ids": {
+     "type": "string",
+     "pattern": "^\\d+(,\\d+)*$",
+     "description": "逗号分隔的用户 ID（产品业务员/listing 数据权限维度）。受当前用户 MOD_FBA_WAREHOUSE LISTING 数据权限交集约束；非数字导致 code=40014 HTTP 400。"
+    },
+    "commodity_dev_ids": {
+     "type": "string",
+     "pattern": "^\\d+(,\\d+)*$",
+     "description": "逗号分隔的商品开发员用户 ID。非空时覆盖 commodity_ids（按 t_commodity.dev_id 且 del_sign=0 映射）；非数字或查询异常在 Service try 内被吞为空页 code=0。"
+    },
+    "skus": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "卖家 SKU（MSKU）数组。经 AFN 在线产品转为 FNSKU 后按 fn_sku 精确匹配；与 asins 同时传时 asins 覆盖本条件。非数组由过滤器返回 code=40014 HTTP 400。"
+    },
+    "asins": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ASIN 数组，精确匹配 asin；与 skus 同时传时覆盖 skus。非数组由过滤器返回 code=40014 HTTP 400。"
+    },
+    "commodity_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^\\d+$"
+     },
+     "description": "配对商品 ID 数字字符串数组（转 Long，SQL commodity_id IN）。非数字元素导致 JSON 转换失败 code=-1 HTTP 400；commodity_dev_ids 非空时覆盖本参数。"
+    },
+    "product_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^\\d+$"
+     },
+     "description": "⚠ 上游接受但实际不生效：Service#handlePageParam 用数据权限 filterByDevIds 结果覆盖 productIds；元素非数字仍会触发 JSON 转换失败 code=-1。"
+    },
+    "shop_id_list": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^\\d+$"
+     },
+     "description": "店铺 ID 数字字符串数组，与当前用户授权店铺取交集；空集抛店铺权限异常（code=-1 HTTP 400）。非数字元素导致 JSON 转换失败 code=-1。"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "output_fields": [
+   "id",
+   "shopId",
+   "marketplaceId",
+   "sellingPartnerId",
+   "shareKey",
+   "shareType",
+   "shareShops",
+   "panOffer",
+   "fullCid",
+   "mainImage",
+   "asin",
+   "sku",
+   "fnSku",
+   "condition",
+   "commodityId",
+   "commodityName",
+   "commoditySku",
+   "avgInventoryCost",
+   "avgTransportCost",
+   "inventoryCosts",
+   "purchaseCosts",
+   "currency",
+   "multiCountryData",
+   "available",
+   "reservedTransfer",
+   "reservedProcessing",
+   "reservedCustomerorders",
+   "inboundWorking",
+   "inboundShipped",
+   "inboundReceiving",
+   "unfulfillable",
+   "invAge0to90Days",
+   "ageDto",
+   "invAge91To180Days",
+   "invAge181To270Days",
+   "invAge271To365Days",
+   "invAge365PlusDays",
+   "invAge0to30Days",
+   "invAge31to60Days",
+   "invAge61to90Days",
+   "invAge181To330Days",
+   "invAge331To365Days",
+   "totalInventory",
+   "inTransit",
+   "lastShareTime",
+   "warehouseName",
+   "snapshotDate",
+   "research",
+   "lowCostStore",
+   "unsoldInventory",
+   "estimatedExcessQuantity",
+   "fbaMinimumInventoryLevel",
+   "historicalDaysOfSupply",
+   "fbaInventoryLevelHealthStatus",
+   "researchDto",
+   "presale",
+   "presaleDto",
+   "unfulfillableDto"
+  ],
+  "output_status": "documented_unverified",
+  "response_description": "保留上游业务字段原名、类型及空值；分页信封按显式规则映射",
+  "output_validation": {
+   "revision": 2,
+   "mode": "documented_read",
+   "diagnostics_limit": 20,
+   "validation_stage": "upstream",
+   "path_basis": "Selected pagination mode before field projection; data prefix. Business field names are preserved.",
+   "source_path_basis": "Original upstream data before pagination normalization or field projection; data prefix.",
+   "description": "上游成功信封、结果容器、分页行结构严格校验；业务字段与文档的差异返回原始值并附 output_validation 警告，不进行类型转换。分析前确认差异字段；分页计数可为非负整数或数字字符串。"
+  },
+  "action_options_schema": {
+   "type": "object",
+   "properties": {
+    "pagination": {
+     "type": "string",
+     "enum": [
+      "normalized",
+      "raw"
+     ],
+     "default": "normalized"
+    },
+    "fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     },
+     "description": "选择同一层级的已发布行字段或 data 根字段；分页默认使用标准根字段 rows/page_no/page_size/total_count/total_pages，游标为 next_token，raw 模式使用原始根字段。业务行、详情及嵌套字段保留上游名称。"
+    }
+   }
+  },
+  "schema_limitations": [
+   "全部入参可选，零必填默认边界（全部授权店铺、第1页20条、CNY、hide_zero=true、hide_deleted_prd=false、当前表）依据静态读码，未缺参实调（G01）",
+   "page_size 上限 200 来自 openapi.pagesize.max 默认值，线上 Nacos 可覆盖（G11）；pageNo/pageSize 上游为 String，MCP 公共契约推荐整数并自动转字符串发送",
+   "code=0 不一定查询成功：SQL/计数异常被吞后仍返回 code=0 空页；正常 0 行 totalPage=1，短路/异常空页 totalPage=0，不能仅按 totalPage 判断空结果（G06/G15）",
+   "totalSize 是 share_key 组数而非 SKU 行数；id/shopId/sku 等为分组后代表行非聚合值，跨页顺序与代表行稳定性未证明（G09）",
+   "product_ids 被数据权限计算结果覆盖、need_merge_share 恒被置 true，两入参实际不生效（G07）",
+   "skus 经 AFN 在线产品转 FNSKU 精确匹配，无匹配短路空页；asins 覆盖 skus；同一 FNSKU 多 MSKU 时返回 sku 可能被渲染为另一 MSKU（E09/E24）",
+   "sellingPartnerId/panOffer/lastShareTime 在 OpenVo 声明但源 VO 无字段，恒为 null（G03）",
+   "condition/fbaInventoryLevelHealthStatus 值域未证明，schema 仅任意 string，不伪造 enum（G04）",
+   "嵌套明细 researchDto/presaleDto/unfulfillableDto 的 null→0 填充受前序 DTO 存在性影响，null 与 \"0\" 并存；ageDto 不参与零填充（G05）",
+   "金额默认 CNY 基准，单位（元/分）未声明；仅大小写不敏感 USD 触发汇率换算 avgInventoryCost/avgTransportCost/inventoryCosts/purchaseCosts 并保留2位小数，其他币种原样回显不换算；字段权限隐藏时这 4 个成本字段为 null（G08/E18）",
+   "Doris 灰度分支在外部 sellfox-psi-platform，语义未在本仓库取证（G02）；history=true 无 data_month 仍查当前表，历史月表存在性未验证（G10）",
+   "店铺请求与授权交集为空或子账号无授权店铺返回 code=-1（HTTP 400），不是空页；越权店铺静默剔除；snapshotDate 查不到规划记录为 null（E15/E18）"
+  ],
+  "examples": [
+   {
+    "input": {
+     "page_no": "1",
+     "page_size": "20",
+     "currency": "CNY",
+     "hide_zero": "true",
+     "hide_deleted_prd": "false",
+     "history": "false",
+     "shop_id_list": [
+      "100001"
+     ],
+     "skus": [
+      "MSKU-001"
+     ]
+    },
+    "output": {
+     "page_no": 1,
+     "page_size": 20,
+     "total_count": 1,
+     "total_pages": 1,
+     "rows": [
+      {
+       "id": "900001",
+       "shopId": "100001",
+       "marketplaceId": "ATVPDKIKX0DER",
+       "sellingPartnerId": null,
+       "shareKey": "SYNTHETIC-SHARE-KEY",
+       "shareType": "0",
+       "shareShops": null,
+       "panOffer": null,
+       "fullCid": "1001",
+       "mainImage": "https://example.invalid/image.jpg",
+       "asin": "B0SYNTHETIC",
+       "sku": "MSKU-001",
+       "fnSku": "X00SYNTHETIC",
+       "condition": "New",
+       "commodityId": "500001",
+       "commodityName": "合成商品",
+       "commoditySku": "SKU-001",
+       "avgInventoryCost": "12.50",
+       "avgTransportCost": "1.25",
+       "inventoryCosts": "125.00",
+       "purchaseCosts": "100.00",
+       "currency": "CNY",
+       "multiCountryData": null,
+       "available": "8",
+       "reservedTransfer": "0",
+       "reservedProcessing": "0",
+       "reservedCustomerorders": "1",
+       "inboundWorking": "0",
+       "inboundShipped": "2",
+       "inboundReceiving": "0",
+       "unfulfillable": "0",
+       "invAge0to90Days": "8",
+       "ageDto": null,
+       "invAge91To180Days": "0",
+       "invAge181To270Days": "0",
+       "invAge271To365Days": "0",
+       "invAge365PlusDays": "0",
+       "invAge0to30Days": "5",
+       "invAge31to60Days": "2",
+       "invAge61to90Days": "1",
+       "invAge181To330Days": "0",
+       "invAge331To365Days": "0",
+       "totalInventory": "11",
+       "inTransit": "3",
+       "lastShareTime": null,
+       "warehouseName": "美国仓库",
+       "snapshotDate": "2026-12-20",
+       "research": "0",
+       "lowCostStore": "false",
+       "unsoldInventory": "0",
+       "estimatedExcessQuantity": "0",
+       "fbaMinimumInventoryLevel": "5",
+       "historicalDaysOfSupply": "12.5",
+       "fbaInventoryLevelHealthStatus": "Healthy",
+       "researchDto": null,
+       "presale": "0",
+       "presaleDto": null,
+       "unfulfillableDto": null
+      }
+     ]
+    },
+    "note": "合成示例，未进行真实业务调用",
+    "options": {
+     "pagination": "normalized"
+    }
+   },
+   {
+    "input": {
+     "page_no": "1",
+     "page_size": "20",
+     "shop_id_list": [
+      "100001"
+     ],
+     "hide_zero": "true"
+    },
+    "output": {
+     "page_no": 1,
+     "page_size": 20,
+     "total_count": 1,
+     "total_pages": 1,
+     "rows": [
+      {
+       "id": "900001",
+       "shopId": "100001",
+       "marketplaceId": "A1PA6795UKMFR9",
+       "sellingPartnerId": null,
+       "shareKey": "SYNTHETIC-SHARE-KEY",
+       "shareType": "1",
+       "shareShops": "100002,100003",
+       "panOffer": null,
+       "fullCid": "1001",
+       "mainImage": "https://example.invalid/image.jpg",
+       "asin": "B0SYNTHETIC",
+       "sku": "MSKU-001",
+       "fnSku": "X00SYNTHETIC",
+       "condition": "New",
+       "commodityId": "500001",
+       "commodityName": "合成商品",
+       "commoditySku": "SKU-001",
+       "avgInventoryCost": "12.50",
+       "avgTransportCost": "1.25",
+       "inventoryCosts": "125.00",
+       "purchaseCosts": "100.00",
+       "currency": "CNY",
+       "multiCountryData": [
+        {
+         "country": "DE",
+         "countryName": "德国",
+         "quantity": 3
+        },
+        {
+         "country": "FR",
+         "countryName": "法国",
+         "quantity": 2
+        }
+       ],
+       "available": "8",
+       "reservedTransfer": "0",
+       "reservedProcessing": "0",
+       "reservedCustomerorders": "1",
+       "inboundWorking": "0",
+       "inboundShipped": "2",
+       "inboundReceiving": "0",
+       "unfulfillable": "1",
+       "invAge0to90Days": "8",
+       "ageDto": {
+        "invAge0To30Days": "5",
+        "invAge31To60Days": "2",
+        "invAge61To90Days": "1"
+       },
+       "invAge91To180Days": "0",
+       "invAge181To270Days": "0",
+       "invAge271To365Days": "0",
+       "invAge365PlusDays": "0",
+       "invAge0to30Days": "5",
+       "invAge31to60Days": "2",
+       "invAge61to90Days": "1",
+       "invAge181To330Days": "0",
+       "invAge331To365Days": "0",
+       "totalInventory": "11",
+       "inTransit": "3",
+       "lastShareTime": null,
+       "warehouseName": "欧洲共享仓",
+       "snapshotDate": "2026-12-20",
+       "research": "1",
+       "lowCostStore": "false",
+       "unsoldInventory": "0",
+       "estimatedExcessQuantity": "0",
+       "fbaMinimumInventoryLevel": "5",
+       "historicalDaysOfSupply": "12.5",
+       "fbaInventoryLevelHealthStatus": "Healthy",
+       "researchDto": {
+        "researchingQuantityInShortTerm": "1",
+        "researchingQuantityInMidTerm": "0",
+        "researchingQuantityInLongTerm": "0"
+       },
+       "presale": "3",
+       "presaleDto": {
+        "reservedFutureSupplyQuantity": "2",
+        "futureSupplyBuyableQuantity": "1"
+       },
+       "unfulfillableDto": {
+        "customerDamaged": "0",
+        "warehouseDamaged": "1",
+        "distributorDamaged": "0",
+        "carrierDamaged": "0",
+        "defective": "0",
+        "expired": "0"
+       }
+      }
+     ]
+    },
+    "note": "合成示例：共享仓行含非空嵌套明细（multiCountryData/ageDto/researchDto/presaleDto/unfulfillableDto），未进行真实业务调用",
+    "options": {
+     "pagination": "normalized"
+    }
+   }
+  ],
+  "raw_examples": [
+   {
+    "input": {
+     "page_no": "1",
+     "page_size": "20",
+     "currency": "CNY",
+     "hide_zero": "true",
+     "hide_deleted_prd": "false",
+     "history": "false",
+     "shop_id_list": [
+      "100001"
+     ],
+     "skus": [
+      "MSKU-001"
+     ]
+    },
+    "output": {
+     "pageNo": 1,
+     "pageSize": 20,
+     "totalPage": 1,
+     "totalSize": 1,
+     "rows": [
+      {
+       "id": "900001",
+       "shopId": "100001",
+       "marketplaceId": "ATVPDKIKX0DER",
+       "sellingPartnerId": null,
+       "shareKey": "SYNTHETIC-SHARE-KEY",
+       "shareType": "0",
+       "shareShops": null,
+       "panOffer": null,
+       "fullCid": "1001",
+       "mainImage": "https://example.invalid/image.jpg",
+       "asin": "B0SYNTHETIC",
+       "sku": "MSKU-001",
+       "fnSku": "X00SYNTHETIC",
+       "condition": "New",
+       "commodityId": "500001",
+       "commodityName": "合成商品",
+       "commoditySku": "SKU-001",
+       "avgInventoryCost": "12.50",
+       "avgTransportCost": "1.25",
+       "inventoryCosts": "125.00",
+       "purchaseCosts": "100.00",
+       "currency": "CNY",
+       "multiCountryData": null,
+       "available": "8",
+       "reservedTransfer": "0",
+       "reservedProcessing": "0",
+       "reservedCustomerorders": "1",
+       "inboundWorking": "0",
+       "inboundShipped": "2",
+       "inboundReceiving": "0",
+       "unfulfillable": "0",
+       "invAge0to90Days": "8",
+       "ageDto": null,
+       "invAge91To180Days": "0",
+       "invAge181To270Days": "0",
+       "invAge271To365Days": "0",
+       "invAge365PlusDays": "0",
+       "invAge0to30Days": "5",
+       "invAge31to60Days": "2",
+       "invAge61to90Days": "1",
+       "invAge181To330Days": "0",
+       "invAge331To365Days": "0",
+       "totalInventory": "11",
+       "inTransit": "3",
+       "lastShareTime": null,
+       "warehouseName": "美国仓库",
+       "snapshotDate": "2026-12-20",
+       "research": "0",
+       "lowCostStore": "false",
+       "unsoldInventory": "0",
+       "estimatedExcessQuantity": "0",
+       "fbaMinimumInventoryLevel": "5",
+       "historicalDaysOfSupply": "12.5",
+       "fbaInventoryLevelHealthStatus": "Healthy",
+       "researchDto": null,
+       "presale": "0",
+       "presaleDto": null,
+       "unfulfillableDto": null
+      }
+     ]
+    },
+    "note": "合成示例，未进行真实业务调用",
+    "options": {
+     "pagination": "raw"
+    }
+   },
+   {
+    "input": {
+     "page_no": "1",
+     "page_size": "20",
+     "shop_id_list": [
+      "100001"
+     ],
+     "hide_zero": "true"
+    },
+    "output": {
+     "pageNo": 1,
+     "pageSize": 20,
+     "totalPage": 1,
+     "totalSize": 1,
+     "rows": [
+      {
+       "id": "900001",
+       "shopId": "100001",
+       "marketplaceId": "A1PA6795UKMFR9",
+       "sellingPartnerId": null,
+       "shareKey": "SYNTHETIC-SHARE-KEY",
+       "shareType": "1",
+       "shareShops": "100002,100003",
+       "panOffer": null,
+       "fullCid": "1001",
+       "mainImage": "https://example.invalid/image.jpg",
+       "asin": "B0SYNTHETIC",
+       "sku": "MSKU-001",
+       "fnSku": "X00SYNTHETIC",
+       "condition": "New",
+       "commodityId": "500001",
+       "commodityName": "合成商品",
+       "commoditySku": "SKU-001",
+       "avgInventoryCost": "12.50",
+       "avgTransportCost": "1.25",
+       "inventoryCosts": "125.00",
+       "purchaseCosts": "100.00",
+       "currency": "CNY",
+       "multiCountryData": [
+        {
+         "country": "DE",
+         "countryName": "德国",
+         "quantity": 3
+        },
+        {
+         "country": "FR",
+         "countryName": "法国",
+         "quantity": 2
+        }
+       ],
+       "available": "8",
+       "reservedTransfer": "0",
+       "reservedProcessing": "0",
+       "reservedCustomerorders": "1",
+       "inboundWorking": "0",
+       "inboundShipped": "2",
+       "inboundReceiving": "0",
+       "unfulfillable": "1",
+       "invAge0to90Days": "8",
+       "ageDto": {
+        "invAge0To30Days": "5",
+        "invAge31To60Days": "2",
+        "invAge61To90Days": "1"
+       },
+       "invAge91To180Days": "0",
+       "invAge181To270Days": "0",
+       "invAge271To365Days": "0",
+       "invAge365PlusDays": "0",
+       "invAge0to30Days": "5",
+       "invAge31to60Days": "2",
+       "invAge61to90Days": "1",
+       "invAge181To330Days": "0",
+       "invAge331To365Days": "0",
+       "totalInventory": "11",
+       "inTransit": "3",
+       "lastShareTime": null,
+       "warehouseName": "欧洲共享仓",
+       "snapshotDate": "2026-12-20",
+       "research": "1",
+       "lowCostStore": "false",
+       "unsoldInventory": "0",
+       "estimatedExcessQuantity": "0",
+       "fbaMinimumInventoryLevel": "5",
+       "historicalDaysOfSupply": "12.5",
+       "fbaInventoryLevelHealthStatus": "Healthy",
+       "researchDto": {
+        "researchingQuantityInShortTerm": "1",
+        "researchingQuantityInMidTerm": "0",
+        "researchingQuantityInLongTerm": "0"
+       },
+       "presale": "3",
+       "presaleDto": {
+        "reservedFutureSupplyQuantity": "2",
+        "futureSupplyBuyableQuantity": "1"
+       },
+       "unfulfillableDto": {
+        "customerDamaged": "0",
+        "warehouseDamaged": "1",
+        "distributorDamaged": "0",
+        "carrierDamaged": "0",
+        "defective": "0",
+        "expired": "0"
+       }
+      }
+     ]
+    },
+    "note": "合成示例：共享仓行含非空嵌套明细（multiCountryData/ageDto/researchDto/presaleDto/unfulfillableDto），未进行真实业务调用",
+    "options": {
+     "pagination": "raw"
+    }
+   }
+  ],
+  "pagination": {
+   "kind": "page",
+   "rows": "rows",
+   "total": "total_count",
+   "page_parameter": "page_no",
+   "revision": 3,
+   "raw": {
+    "kind": "page",
+    "rows": "rows",
+    "total": "totalSize",
+    "page_parameter": "page_no"
+   },
+   "default_output": "normalized",
+   "counter_fields": [
+    "page_no",
+    "page_size",
+    "total_count",
+    "total_pages"
+   ],
+   "counter_schema": {
+    "type": [
+     "integer",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "field_mapping": {
+    "pageNo": "page_no",
+    "pageNum": "page_no",
+    "pageSize": "page_size",
+    "totalPage": "total_pages",
+    "totalSize": "total_count",
+    "rows": "rows"
+   },
+   "out_of_range_policy": "PAGE_OUT_OF_RANGE",
+   "description": "整数或数字字符串分页参数均可；默认 data.rows 和整数分页计数，游标使用 data.next_token，缺失/非法计数为 null（省略不代表零）。仅映射分页信封，业务字段及嵌套对象保留上游名称。页码分页请求超过可确认的最后一页时返回 PAGE_OUT_OF_RANGE，不返回上游重复的末页数据；空结果允许查询第1页。options.pagination=raw 保留原始 data，但同样校验越界。output_validation 基于原始响应，path 对应所选输出模式，source_path 对应原始 data；均在字段裁剪前定位。"
+  },
+  "pagination_limits": {
+   "page_size": 200,
+   "note": "page_size 上限仅限制条数，不保证单页响应的字节大小可用；若上游提示超过50KB而拒绝，请减小 page_size 或缩小查询范围。实际可用条数还取决于上游所选字段数量和单行大小。options.fields 是网关收到响应后的本地裁剪，不能规避上游大小限制。"
+  },
+  "write_result": null,
+  "contract_source": {
+   "document": "sellfox_mcp/catalog/psi_inventory_contracts.json",
+   "handler": "sellfox_mcp/domains/psi_inventory.py",
+   "method": "POST",
+   "path": "/api/inventoryManage/fba/pageList.json",
+   "review": "2026-12-21 用户确认按已发布状态集成；契约源自 myj-amzup d330efd4bee 静态读码文档（15入参/58行字段）；multiCountryData 按文档字段表与 E16/E21 修正为数组；嵌套可空结构按仓库惯例用 type:[kind,null] 表达（不用 anyOf），保证 sf_describe(detail=true) 输出嵌套字段说明；pageNo/pageSize 按仓库惯例以字符串发送；业务响应未实调认证",
+   "sha256": "9db692a12249a631a4c46411a9707883da75dff4f3460afd337128964e5aa689"
+  },
+  "call_chain": [],
+  "contract_version": "e83cdd11b80ea7594a0790b71be10677bcce788f8adcaede2a45958d7371b406",
+  "business_constraints": [
+   "拒绝未声明字段和错误类型",
+   "日期、枚举和组合约束以 inputSchema 为准，不猜测 ID 或财务口径",
+   "顶层与已声明的嵌套输入使用snake_case，适配器显式映射HTTP字段；输出业务字段保留上游名称",
+   "标识来自同一授权范围的查询或用户确认；权限和业务状态由上游逐请求校验"
+  ]
+ },
+ "query_warehouse_list": {
+  "tool_id": "query_warehouse_list",
+  "display_name": "查询仓库列表",
+  "description": "按页返回商户仓库及库存统计。仓库配置关闭时仅返回FBA仓与海外仓；无FBA数据的FBA仓行被剔除。分页为服务端内存分页，页码会被裁剪。",
+  "domain": "logistics",
+  "platforms": [
+   "sellfox"
+  ],
+  "category": "仓储与库存",
+  "dimensions": [],
+  "metrics": [],
+  "objects": [],
+  "use_when": "需要商户仓库主数据（名称、类型、运营模式、负责人）；需要仓级库存统计（SKU种类、良品/次品/占用/在途、货值、库存成本）；需要仓库ID作为库存明细、批次、流水等接口的 warehouseId 入参来源",
+  "not_for": "SKU 级库存明细（用 query_warehouse_item_list）；库存批次（用 query_warehouse_batch_list）；库存流水事件（用 query_stock_flow_record_list）；跨商户数据查询（本接口仅返回当前 puid 数据）",
+  "execution_policy": {
+   "rate_limit": {
+    "max_requests": 4,
+    "window_seconds": 1,
+    "min_interval_ms": 250,
+    "scope": "same_openapi_path",
+    "scope_key": "contract_source.path",
+    "applies_to": [
+     "read",
+     "write",
+     "pagination",
+     "retry"
+    ],
+    "enforcement": "caller",
+    "instructions": "调用相同 OpenAPI 接口地址的 sf_execute 不超过 4 次/秒，相邻调用至少间隔 250 毫秒；同一接口的分页和重试也计入，不同接口地址分别计算。"
+   }
+  },
+  "operation_type": "read",
+  "side_effect": "none",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "page_no": {
+     "default": "1",
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 999999999
+      },
+      {
+       "type": "string",
+       "pattern": "^(?:|0*[1-9][0-9]*)$"
+      }
+     ],
+     "description": "推荐整数，也兼容正整数字符串；服务层自动适配上游类型。第几页；可选，不传/空白默认 1；整数 1≤pageNo≤999999999，否则 40014"
+    },
+    "page_size": {
+     "default": "20",
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      },
+      {
+       "type": "string",
+       "pattern": "^(?:|0*[1-9][0-9]*)$"
+      }
+     ],
+     "description": "推荐整数，也兼容正整数字符串；服务层自动适配上游类型。每页条数；可选，不传/空白默认 20；整数 1≤pageSize≤100，否则 40014"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "output_fields": [
+   "id",
+   "shopId",
+   "type",
+   "mode",
+   "replenishSite",
+   "name",
+   "manager",
+   "skuKind",
+   "stockAvailable",
+   "stockDefective",
+   "stockOccupy",
+   "stockWait",
+   "stockAllNum",
+   "totalPurchase",
+   "inventoryCost"
+  ],
+  "output_status": "documented_unverified",
+  "response_description": "保留上游业务字段原名、类型及空值；分页信封按显式规则映射",
+  "output_validation": {
+   "revision": 2,
+   "mode": "documented_read",
+   "diagnostics_limit": 20,
+   "validation_stage": "upstream",
+   "path_basis": "Selected pagination mode before field projection; data prefix. Business field names are preserved.",
+   "source_path_basis": "Original upstream data before pagination normalization or field projection; data prefix.",
+   "description": "上游成功信封、结果容器、分页行结构严格校验；业务字段与文档的差异返回原始值并附 output_validation 警告，不进行类型转换。分析前确认差异字段；分页计数可为非负整数或数字字符串。"
+  },
+  "action_options_schema": {
+   "type": "object",
+   "properties": {
+    "pagination": {
+     "type": "string",
+     "enum": [
+      "normalized",
+      "raw"
+     ],
+     "default": "normalized"
+    },
+    "fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     },
+     "description": "选择同一层级的已发布行字段或 data 根字段；分页默认使用标准根字段 rows/page_no/page_size/total_count/total_pages，游标为 next_token，raw 模式使用原始根字段。业务行、详情及嵌套字段保留上游名称。"
+    }
+   }
+  },
+  "schema_limitations": [
+   "pageNo/pageSize 2026-11-13 分页治理后为可选带默认（Controller 判空赋 1/20），required=[]；缺参不再产生异常路径，40014 校验响应形态依据全局异常处理器读码（MethodArgumentNotValidException→40014），未实调",
+   "单页上限 100 来自 @DecimalValid(max=100) 强制校验（2026-11-13 分页治理新增），校验失败响应形态未实调",
+   "shopId/mode/replenishSite 的取值语义以字段注释为主（comment_only），未逐值核实",
+   "totalPurchase/inventoryCost 的币种（人民币）依据 Excel 列名注解，未跟踪到金额换算代码"
+  ],
+  "examples": [
+   {
+    "input": {
+     "page_no": "1",
+     "page_size": "20"
+    },
+    "output": {
+     "page_no": 1,
+     "page_size": 20,
+     "total_count": 2,
+     "total_pages": 1,
+     "rows": [
+      {
+       "id": "1001",
+       "shopId": null,
+       "type": "1",
+       "mode": "0",
+       "replenishSite": null,
+       "name": "示例国内仓",
+       "manager": "张三",
+       "skuKind": "12",
+       "stockAvailable": "300",
+       "stockDefective": "5",
+       "stockOccupy": "20",
+       "stockWait": "100",
+       "stockAllNum": "325",
+       "totalPurchase": "1234.50",
+       "inventoryCost": "1300.00"
+      },
+      {
+       "id": "1002",
+       "shopId": "8001",
+       "type": "2",
+       "mode": "2",
+       "replenishSite": null,
+       "name": "示例FBA仓",
+       "manager": "李四",
+       "skuKind": "30",
+       "stockAvailable": "500",
+       "stockDefective": "0",
+       "stockOccupy": "10",
+       "stockWait": "0",
+       "stockAllNum": "510",
+       "totalPurchase": "999.99",
+       "inventoryCost": "1020.00"
+      }
+     ]
+    },
+    "note": "合成示例，未进行真实业务调用",
+    "options": {
+     "pagination": "normalized"
+    }
+   }
+  ],
+  "raw_examples": [
+   {
+    "input": {
+     "page_no": "1",
+     "page_size": "20"
+    },
+    "output": {
+     "pageNo": 1,
+     "pageSize": 20,
+     "totalPage": 1,
+     "totalSize": 2,
+     "rows": [
+      {
+       "id": "1001",
+       "shopId": null,
+       "type": "1",
+       "mode": "0",
+       "replenishSite": null,
+       "name": "示例国内仓",
+       "manager": "张三",
+       "skuKind": "12",
+       "stockAvailable": "300",
+       "stockDefective": "5",
+       "stockOccupy": "20",
+       "stockWait": "100",
+       "stockAllNum": "325",
+       "totalPurchase": "1234.50",
+       "inventoryCost": "1300.00"
+      },
+      {
+       "id": "1002",
+       "shopId": "8001",
+       "type": "2",
+       "mode": "2",
+       "replenishSite": null,
+       "name": "示例FBA仓",
+       "manager": "李四",
+       "skuKind": "30",
+       "stockAvailable": "500",
+       "stockDefective": "0",
+       "stockOccupy": "10",
+       "stockWait": "0",
+       "stockAllNum": "510",
+       "totalPurchase": "999.99",
+       "inventoryCost": "1020.00"
+      }
+     ]
+    },
+    "note": "合成示例，未进行真实业务调用",
+    "options": {
+     "pagination": "raw"
+    }
+   }
+  ],
+  "pagination": {
+   "kind": "page",
+   "rows": "rows",
+   "total": "total_count",
+   "page_parameter": "page_no",
+   "revision": 3,
+   "raw": {
+    "kind": "page",
+    "rows": "rows",
+    "total": "totalSize",
+    "page_parameter": "page_no"
+   },
+   "default_output": "normalized",
+   "counter_fields": [
+    "page_no",
+    "page_size",
+    "total_count",
+    "total_pages"
+   ],
+   "counter_schema": {
+    "type": [
+     "integer",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "field_mapping": {
+    "pageNo": "page_no",
+    "pageNum": "page_no",
+    "pageSize": "page_size",
+    "totalPage": "total_pages",
+    "totalSize": "total_count",
+    "rows": "rows"
+   },
+   "out_of_range_policy": "PAGE_OUT_OF_RANGE",
+   "description": "整数或数字字符串分页参数均可；默认 data.rows 和整数分页计数，游标使用 data.next_token，缺失/非法计数为 null（省略不代表零）。仅映射分页信封，业务字段及嵌套对象保留上游名称。页码分页请求超过可确认的最后一页时返回 PAGE_OUT_OF_RANGE，不返回上游重复的末页数据；空结果允许查询第1页。options.pagination=raw 保留原始 data，但同样校验越界。output_validation 基于原始响应，path 对应所选输出模式，source_path 对应原始 data；均在字段裁剪前定位。"
+  },
+  "pagination_limits": {
+   "page_size": 100,
+   "page_no": 999999999,
+   "note": "page_size 上限仅限制条数，不保证单页响应的字节大小可用；若上游提示超过50KB而拒绝，请减小 page_size 或缩小查询范围。实际可用条数还取决于上游所选字段数量和单行大小。options.fields 是网关收到响应后的本地裁剪，不能规避上游大小限制。"
+  },
+  "write_result": null,
+  "contract_source": {
+   "document": "sellfox_mcp/catalog/psi_inventory_contracts.json",
+   "handler": "sellfox_mcp/domains/psi_inventory.py",
+   "method": "POST",
+   "path": "/api/warehouseManage/warehouseList.json",
+   "review": "2026-11-25用户确认接口路径、下线V1、输入命名映射及ts Long；业务响应未实调认证",
+   "sha256": "9db692a12249a631a4c46411a9707883da75dff4f3460afd337128964e5aa689"
+  },
+  "call_chain": [],
+  "contract_version": "4cb6e5bcfd5223a36fe16f81d9cde8f126ae4997ccd02c7131aaecec08b8cd01",
+  "business_constraints": [
+   "拒绝未声明字段和错误类型",
+   "日期、枚举和组合约束以 inputSchema 为准，不猜测 ID 或财务口径",
+   "顶层与已声明的嵌套输入使用snake_case，适配器显式映射HTTP字段；输出业务字段保留上游名称",
+   "标识来自同一授权范围的查询或用户确认；权限和业务状态由上游逐请求校验"
+  ]
+ },
+ "get_sb_campaign_list": {
+  "tool_id": "get_sb_campaign_list",
+  "display_name": "SB广告活动",
+  "description": "SB广告活动：查询Amazon的广告活动数据，支持按契约中的条件筛选，用于明细查看与业务核对；分页结果需检查覆盖范围。",
+  "domain": "advertising",
+  "platforms": [
+   "amazon"
+  ],
+  "category": "广告-基础数据SB",
+  "dimensions": [
+   "广告活动"
+  ],
+  "metrics": [],
+  "objects": [],
+  "use_when": "需要查看Amazon的SB广告活动，并按广告活动定位数据。",
+  "not_for": "修改业务数据；单页结果不能代替全量统计。不用于SP商品推广或SD展示型推广。",
+  "execution_policy": {
+   "rate_limit": {
+    "max_requests": 4,
+    "window_seconds": 1,
+    "min_interval_ms": 250,
+    "scope": "same_openapi_path",
+    "scope_key": "contract_source.path",
+    "applies_to": [
+     "read",
+     "write",
+     "pagination",
+     "retry"
+    ],
+    "enforcement": "caller",
+    "instructions": "调用相同 OpenAPI 接口地址的 sf_execute 不超过 4 次/秒，相邻调用至少间隔 250 毫秒；同一接口的分页和重试也计入，不同接口地址分别计算。"
+   }
+  },
+  "scenarios": [
+   {
+    "name": "默认场景",
+    "use_when": "需要查看查询Amazon SB广告活动，并按广告活动定位数据。",
+    "parameter_guidance": {}
+   }
+  ],
+  "operation_type": "read",
+  "side_effect": "none",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "shop_id": {
+     "type": "string",
+     "description": "店铺id。"
+    },
+    "state": {
+     "type": "string",
+     "description": "枚举 enabled、paused、archived。运行状态, 开启:enabled, 暂停:paused, 归档:archived, 不传默认查询全部（等价于不加状态过滤）。",
+     "enum": [
+      "",
+      "enabled",
+      "paused",
+      "archived"
+     ],
+     "default": ""
+    },
+    "page_size": {
+     "default": "",
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 100,
+       "maximum": 1000
+      },
+      {
+       "type": "string",
+       "pattern": "^(?:|0*[1-9][0-9]*)$"
+      }
+     ],
+     "description": "推荐整数，也兼容正整数字符串；服务层自动适配上游类型。每页条数, 不传默认100, 支持100~1000；分页方式、允许范围和原生默认值按本工具参数约束执行。"
+    },
+    "portfolio_id": {
+     "type": "string",
+     "description": "广告组合id。",
+     "default": ""
+    },
+    "campaign_id": {
+     "type": "string",
+     "description": "广告活动id。",
+     "default": ""
+    },
+    "next_token": {
+     "type": "string",
+     "description": "分页游标；首次查询省略或传空字符串。后续沿用同一查询的游标顺序翻页，其余筛选条件沿用首次查询快照；失效后从首页重新查询。",
+     "default": ""
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "shop_id"
+   ]
+  },
+  "output_fields": [
+   "shopId",
+   "state",
+   "portfolioId",
+   "campaignId",
+   "name",
+   "budget",
+   "budgetType",
+   "servingStatus",
+   "startDate",
+   "endDate",
+   "brandEntityId",
+   "bidOptimization",
+   "bidMultiplier",
+   "costType",
+   "adGoal",
+   "isMultiAdGroupsEnabled",
+   "productLocation",
+   "bidAdjustmentsByPlacement"
+  ],
+  "output_status": "documented_unverified",
+  "response_description": "返回code/data/msg业务信封；网关保留data，并附状态、分页和覆盖信息。字段类型与含义见outputSchema；文档未证明业务数据完整性。",
+  "output_validation": {
+   "revision": 2,
+   "mode": "documented_read",
+   "diagnostics_limit": 20,
+   "validation_stage": "upstream",
+   "path_basis": "Selected pagination mode before field projection; data prefix. Business field names are preserved.",
+   "source_path_basis": "Original upstream data before pagination normalization or field projection; data prefix.",
+   "description": "上游成功信封、结果容器、分页行结构严格校验；业务字段与文档的差异返回原始值并附 output_validation 警告，不进行类型转换。分析前确认差异字段；分页计数可为非负整数或数字字符串。"
+  },
+  "action_options_schema": {
+   "type": "object",
+   "properties": {
+    "pagination": {
+     "type": "string",
+     "enum": [
+      "normalized",
+      "raw"
+     ],
+     "default": "normalized"
+    },
+    "fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     },
+     "description": "选择同一层级的已发布行字段或 data 根字段；分页默认使用标准根字段 rows/page_no/page_size/total_count/total_pages，游标为 next_token，raw 模式使用原始根字段。业务行、详情及嵌套字段保留上游名称。"
+    }
+   }
+  },
+  "schema_limitations": [
+   "业务字段保持上游类型；可选字段可能缺失或为 null，不自动补零。",
+   "金额结合对应平台及店铺币种解释；比例、百分数和倍数按字段说明区分。"
+  ],
+  "examples": [
+   {
+    "input": {
+     "shop_id": "TEST"
+    },
+    "output": {
+     "page_no": null,
+     "page_size": null,
+     "total_count": null,
+     "total_pages": null,
+     "rows": [],
+     "next_token": ""
+    },
+    "synthetic": true,
+    "options": {
+     "pagination": "normalized"
+    }
+   }
+  ],
+  "raw_examples": [
+   {
+    "input": {
+     "shop_id": "TEST"
+    },
+    "output": {
+     "itemList": [],
+     "nextToken": ""
+    },
+    "synthetic": true,
+    "options": {
+     "pagination": "raw"
+    }
+   }
+  ],
+  "pagination": {
+   "kind": "cursor",
+   "rows": "rows",
+   "cursor": "next_token",
+   "expires_seconds": 60,
+   "revision": 3,
+   "total": "total_count",
+   "raw": {
+    "kind": "cursor",
+    "rows": "itemList",
+    "cursor": "nextToken",
+    "expires_seconds": 60
+   },
+   "default_output": "normalized",
+   "counter_fields": [
+    "page_no",
+    "page_size",
+    "total_count",
+    "total_pages"
+   ],
+   "counter_schema": {
+    "type": [
+     "integer",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "field_mapping": {
+    "pageSize": "page_size",
+    "totalSize": "total_count",
+    "itemList": "rows",
+    "nextToken": "next_token"
+   },
+   "out_of_range_policy": null,
+   "description": "整数或数字字符串分页参数均可；默认 data.rows 和整数分页计数，游标使用 data.next_token，缺失/非法计数为 null（省略不代表零）。仅映射分页信封，业务字段及嵌套对象保留上游名称。页码分页请求超过可确认的最后一页时返回 PAGE_OUT_OF_RANGE，不返回上游重复的末页数据；空结果允许查询第1页。options.pagination=raw 保留原始 data，但同样校验越界。output_validation 基于原始响应，path 对应所选输出模式，source_path 对应原始 data；均在字段裁剪前定位。"
+  },
+  "pagination_limits": {
+   "page_size": 1000
+  },
+  "write_result": null,
+  "contract_source": {
+   "document": "docs/sellfox-mcp.md",
+   "sha256": "31d35f9ea7623d0651c6887979cf76cab329f9f23526512f0182fdbab796cb85",
+   "line": 2532,
+   "method": "POST",
+   "path": "/api/cpc/manageData/sbCampaign.json",
+   "request_model": "schemamanagedatacampaignreqvo",
+   "response_model": "schemaopenresult«managedatabaserespvo«managedatasbcampaign»»",
+   "handler": "sellfox_mcp/domains/advertising.py"
+  },
+  "call_chain": [
+   {
+    "tool_id": "get_shop_page_list",
+    "when": "需要目标平台店铺 ID 且没有已确认的有效值",
+    "bind": {
+     "shop_id": "data.rows[].id（选择单个目标店铺并转为字符串）"
+    },
+    "skip_if": "已确认同一平台、店铺及资源作用域的有效 ID 时跳过"
+   }
+  ],
+  "contract_version": "bfaf659cf0122e9a9acd11398227ea7053c02bcb7cd0d8bb23c3c7f7bfb6607b",
+  "business_constraints": [
+   "拒绝未声明字段和错误类型",
+   "日期、枚举和组合约束以 inputSchema 为准，不猜测 ID 或财务口径",
+   "游标只能延续首次查询；改变筛选条件须从首页重新获取游标。分页行字段和游标字段以本工具契约为准。",
+   "仅当前页不代表全部数据；金额先确认币种，比率与快照不得直接跨行求和。"
+  ]
  }
 }

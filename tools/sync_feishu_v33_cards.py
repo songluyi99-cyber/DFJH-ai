@@ -68,12 +68,12 @@ def build_feishu_rows(data):
     rows = []
     for c in (data["push_queue"] + data["backlog_pool"]):
         owner = c["owner"]
-        uid = USERS.get(owner, USERS["林倩芬"])
+        uid = USERS.get(owner)
         prio_map = {"🔴 P0": "🔴 P0-立即止血", "🟡 P1": "🟡 P1-本周修复", "🟢 P2": "🟢 P2-机会扩量"}
         ev_full = f"【触发原因】{c['trigger_evidence']}"
         if c.get("gate_summary"):
             ev_full += f"\n【三门实测】{c['gate_summary']}"
-        rows.append({
+        row_obj = {
             "产品与店铺": f"{c['shop_label']}｜{c['product_name']}｜{c['parent_asin']}",
             "推送队列": "🔥 今日主推" if c["queue"] == "主推送队列" else "📦 待办池",
             "责任运营": owner,
@@ -89,8 +89,10 @@ def build_feishu_rows(data):
             "推卡日期": today_ms,
             "效果验真评级": "⏳ 待T+3验真",
             "主管验收焦点": "🔴 未处理P0" if prio_map.get(c["priority"]) == "🔴 P0-立即止血" else "✅ 无需介入",
-            "提醒人": [{"id": uid}],
-        })
+        }
+        if uid:
+            row_obj["提醒人"] = [{"id": uid}]
+        rows.append(row_obj)
     return rows
 
 
@@ -214,12 +216,13 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
     fields_def = [
         {"field_name": "产品与店铺", "type": 1},
         {"field_name": "推送队列", "type": 3, "property": opts([("🔥 今日主推", 6), ("📦 待办池", 7)])},
-        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2)])},
+        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("待认领(归属待确认)", 6)])},
         {"field_name": "优先级", "type": 3, "property": opts([("🔴 P0-立即止血", 6), ("🟡 P1-本周修复", 1), ("🟢 P2-机会扩量", 3)])},
         {"field_name": "卡片类型", "type": 3, "property": opts([
             ("✂️ 广告否词", 6), ("🔎 机会词加投", 3), ("📉 自然位预警", 5),
             ("📦 库存预警", 1), ("🏷️ 价格/促销", 4), ("⭐ 评论变动", 5), ("📏 配送费重测", 2),
             ("🚨 Listing异常", 6), ("🎯 广告/利润控效", 0), ("🔄 退货VOC", 7), ("🚀 达标扩量", 3),
+            ("❓ 归属待认领", 1), ("🔁 T+7恶化复盘", 6),
         ])},
         {"field_name": "细分场景", "type": 1},
         {"field_name": "精确对象(活动/子体/货件)", "type": 1},
@@ -293,8 +296,24 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
         tid = cr["data"]["table_id"]
         print(f"Created table 灵犀每日行动卡台账_v3.3 ({tid}).", flush=True)
 
-    # Adapt to field name in case running before verifier migration
+    # Adapt to field name in case running before verifier migration + ensure v3.6.1 SingleSelect options exist!
     flds = client.api(f"/tables/{tid}/fields?page_size=100")["data"]["items"]
+    flds_by_name = {f["field_name"]: f for f in flds}
+    schema_changed = False
+    for fname, req_opt, req_color in (("责任运营", "待认领(归属待确认)", 6), ("卡片类型", "❓ 归属待认领", 1), ("卡片类型", "🔁 T+7恶化复盘", 6)):
+        fobj = flds_by_name.get(fname)
+        if fobj:
+            cur_opts = list((fobj.get("property") or {}).get("options") or [])
+            if not any(o.get("name") == req_opt for o in cur_opts):
+                cur_opts.append({"name": req_opt, "color": req_color})
+                ures = client.api(f"/tables/{tid}/fields/{fobj['field_id']}", "PUT", {
+                    "field_name": fname, "type": 3, "property": {"options": cur_opts}
+                })
+                assert ures.get("code") == 0, f"Add option '{req_opt}' to '{fname}' failed: {ures}"
+                print(f"Migrated field `{fname}`: added option `{req_opt}`.", flush=True)
+                schema_changed = True
+    if schema_changed:
+        flds = client.api(f"/tables/{tid}/fields?page_size=100")["data"]["items"]
     fmap = field_option_map(flds)
     has_new_vf = "效果验真评级" in fmap
     has_mf = "主管验收焦点" in fmap
@@ -408,6 +427,25 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
             empty_fb_cond,
         ]},
         "hidden_fields": hide_team_pending,
+    })
+
+    # 5b. v3.6.1 Uncertain-Owner Claim View (surface unassigned active launches cleanly for manager/ops!)
+    if "待认领(归属待确认)" in op_opts:
+        view_ids["❓ 新品归属待认领(请填写)"] = upsert_view(client, tid, vlist, "❓ 新品归属待认领(请填写)", {
+            "filter_info": {"conjunction": "and", "conditions": [
+                {"field_id": op_id, "operator": "is", "value": json.dumps([op_opts["待认领(归属待确认)"]])},
+                {"field_id": st_id, "operator": "is", "value": json.dumps([st_opts["待处理"]])},
+            ]},
+            "hidden_fields": hide_team_pending,
+        })
+
+    # 5c. v3.7 Today's Completed Feedback View (dynamic ["Today"] so operator submissions appear INSTANTLY!)
+    view_ids["✅ 今日已完成反馈"] = upsert_view(client, tid, vlist, "✅ 今日已完成反馈", {
+        "filter_info": {"conjunction": "and", "conditions": [
+            {"field_id": st_id, "operator": "isNot", "value": json.dumps([st_opts["待处理"]])},
+            {"field_id": fmap["推卡日期"][0], "operator": "is", "value": json.dumps(["Today"])},
+        ]},
+        "hidden_fields": hide_history,
     })
 
     # 6. PPC Negation (Exact + Phrase-Root) Dedicated View

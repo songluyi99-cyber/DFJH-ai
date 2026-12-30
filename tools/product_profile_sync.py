@@ -34,13 +34,19 @@ PROFILE_OUT = os.path.join(LINGXI_DATA_DIR, "lingxi_product_profiles_latest.json
 PROTECTED_HISTORICAL_TIDS = {"tbl20oAX4i6bb1n6", "tblX84QR9mFjNbdl", "tblzDYyvU7IlASz3"}
 PROFILE_TABLE_NAME = "🧬 灵犀单品规格与核心词档案"
 
-# One-time initial operator-reported pre-seeds (applied ONLY when creating a brand-new row in Feishu!)
+# One-time initial operator-reported pre-seeds (applied ONLY when creating a brand-new row in Feishu or if empty!)
 INITIAL_MANUAL_SEEDS = {
     "B0DBR3248W": {
         "人工补充·排除属性/无关词(逗号分隔)": "rose gold, rosegold, lolias",
     },
     "B0H3ZY61FH": {
         "人工补充·排除属性/无关词(逗号分隔)": "chime, with chime, bell",
+    },
+    "B0FR8WTBR4": {
+        "人工标注·产品阶段(清库存打标)": "清库存/停推",
+    },
+    "B0GQRT2SNY": {
+        "人工标注·产品阶段(清库存打标)": "清库存/停推",
     },
 }
 
@@ -458,12 +464,16 @@ def main():
 
         ex_rec = existing_by_key.get((sh, pa))
         ex_fd = (ex_rec.get("fields") or {}) if ex_rec else {}
-        seed = INITIAL_MANUAL_SEEDS.get(pa, {}) if not ex_rec else {}
+        seed = INITIAL_MANUAL_SEEDS.get(pa, {})
 
-        manual_core_raw = str(ex_fd.get("人工确认·核心词(逗号分隔,3-5词)") or seed.get("人工确认·核心词(逗号分隔,3-5词)") or "").strip()
-        manual_excl_raw = str(ex_fd.get("人工补充·排除属性/无关词(逗号分隔)") or seed.get("人工补充·排除属性/无关词(逗号分隔)") or "").strip()
-        manual_comp_raw = str(ex_fd.get("人工锚定·同尺寸主竞品ASIN(逗号分隔)") or seed.get("人工锚定·同尺寸主竞品ASIN(逗号分隔)") or "").strip()
-        manual_prot_raw = str(ex_fd.get("核心词保护(30天禁否词)") or seed.get("核心词保护(30天禁否词)") or "").strip()
+        manual_owner_raw = str(ex_fd.get("人工确认·责任运营") or "").strip()
+        manual_stage_raw = str(ex_fd.get("人工标注·产品阶段(清库存打标)") or "").strip()
+        seed_stage = seed.get("人工标注·产品阶段(清库存打标)") or ""
+        effective_stage_raw = manual_stage_raw or seed_stage
+        manual_core_raw = str(ex_fd.get("人工确认·核心词(逗号分隔,3-5词)") or (seed.get("人工确认·核心词(逗号分隔,3-5词)") if not ex_rec else "") or "").strip()
+        manual_excl_raw = str(ex_fd.get("人工补充·排除属性/无关词(逗号分隔)") or (seed.get("人工补充·排除属性/无关词(逗号分隔)") if not ex_rec else "") or "").strip()
+        manual_comp_raw = str(ex_fd.get("人工锚定·同尺寸主竞品ASIN(逗号分隔)") or (seed.get("人工锚定·同尺寸主竞品ASIN(逗号分隔)") if not ex_rec else "") or "").strip()
+        manual_prot_raw = str(ex_fd.get("核心词保护(30天禁否词)") or (seed.get("核心词保护(30天禁否词)") if not ex_rec else "") or "").strip()
 
         pinned_core_kws = [x.lower() for x in split_user_list(manual_core_raw)]
         manual_excl_attrs = [x.lower() for x in split_user_list(manual_excl_raw)]
@@ -471,12 +481,16 @@ def main():
         protected_no_neg_kws = list(dict.fromkeys([x.lower() for x in split_user_list(manual_prot_raw)] + pinned_core_kws))
         merged_excl_attrs = list(dict.fromkeys(auto["auto_excluded_attrs"] + manual_excl_attrs))
 
+        eff_owner = manual_owner_raw if manual_owner_raw in ("林倩芬", "孙子琴", "肖雨(21EU)", "非灵犀/不纳管") else (s.get("owner") or "")
         profiles[key_str] = {
             "shop_label": sh,
             "parent_asin": pa,
             "hero_asin": s.get("hero_asin") or "",
             "short_name": s.get("short_name") or "",
-            "owner": s.get("owner") or "",
+            "owner": eff_owner,
+            "confirmed_owner": manual_owner_raw,
+            "lifecycle_stage": effective_stage_raw,
+            "owner_uncertain": bool(s.get("owner_uncertain")) and not bool(manual_owner_raw),
             "active_colors": auto["active_colors"],
             "materials": auto["materials"],
             "hero_var_str": auto["hero_var_str"],
@@ -492,7 +506,7 @@ def main():
 
         auto_fields = {
             "产品与店铺": f"{sh}｜{s['short_name']}｜{pa}",
-            "责任运营": s["owner"],
+            "责任运营": eff_owner if eff_owner in ("林倩芬", "孙子琴", "肖雨(21EU)", "待认领(归属待确认)") else s["owner"],
             "主推子ASIN": s.get("hero_asin") or "",
             "自动提取·在售颜色/材质": auto["color_mat_display"],
             "自动提取·主推规格(尺寸/克拉/件数)": auto["spec_display"],
@@ -502,9 +516,15 @@ def main():
         }
         if ex_rec:
             # Update ONLY auto-computed columns; operator-editable columns are 100% preserved!
-            to_update.append({"record_id": ex_rec["record_id"], "fields": auto_fields})
+            # One-time backfill ONLY if `人工标注·产品阶段(清库存打标)` is blank AND has an explicit initial seed (e.g. operator-reported clearance!)
+            upd_fields = dict(auto_fields)
+            if (not manual_stage_raw) and seed_stage:
+                upd_fields["人工标注·产品阶段(清库存打标)"] = seed_stage
+            to_update.append({"record_id": ex_rec["record_id"], "fields": upd_fields})
         else:
             row_new = dict(auto_fields)
+            if effective_stage_raw:
+                row_new["人工标注·产品阶段(清库存打标)"] = effective_stage_raw
             row_new["人工确认·核心词(逗号分隔,3-5词)"] = manual_core_raw
             row_new["人工补充·排除属性/无关词(逗号分隔)"] = manual_excl_raw
             row_new["人工锚定·同尺寸主竞品ASIN(逗号分隔)"] = manual_comp_raw
@@ -537,7 +557,9 @@ def main():
 
     fields_def = [
         {"field_name": "产品与店铺", "type": 1},
-        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2)])},
+        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("待认领(归属待确认)", 6)])},
+        {"field_name": "人工确认·责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("非灵犀/不纳管", 7)])},
+        {"field_name": "人工标注·产品阶段(清库存打标)", "type": 3, "property": opts([("正常运营", 3), ("新品冷启动", 0), ("清库存/停推", 6), ("季节脉冲款", 4)])},
         {"field_name": "主推子ASIN", "type": 1},
         {"field_name": "自动提取·在售颜色/材质", "type": 1},
         {"field_name": "自动提取·主推规格(尺寸/克拉/件数)", "type": 1},
@@ -552,11 +574,39 @@ def main():
 
     if not profile_tid:
         cr = client.api("/tables", "POST", {
-            "table": {"name": PROFILE_TABLE_NAME, "default_view_name": "📋 全量56款单品档案", "fields": fields_def}
+            "table": {"name": PROFILE_TABLE_NAME, "default_view_name": "📋 全量在售单品档案", "fields": fields_def}
         })
         assert cr.get("code") == 0, f"Create profile table failed: {cr}"
         profile_tid = cr["data"]["table_id"]
         print(f"  Created Feishu table '{PROFILE_TABLE_NAME}' ({profile_tid}).", flush=True)
+    else:
+        # v3.6.1 Schema migration on existing table: ensure `待认领(归属待确认)` option & `人工确认·责任运营` column exist!
+        cur_flds = client.api(f"/tables/{profile_tid}/fields?page_size=50")["data"]["items"]
+        cur_by_name = {f["field_name"]: f for f in cur_flds}
+        op_f = cur_by_name.get("责任运营")
+        if op_f:
+            ex_opts = list((op_f.get("property") or {}).get("options") or [])
+            if not any(o.get("name") == "待认领(归属待确认)" for o in ex_opts):
+                ex_opts.append({"name": "待认领(归属待确认)", "color": 6})
+                ures = client.api(f"/tables/{profile_tid}/fields/{op_f['field_id']}", "PUT", {
+                    "field_name": "责任运营", "type": 3, "property": {"options": ex_opts}
+                })
+                assert ures.get("code") == 0, f"Add 待认领 option to profile 责任运营 failed: {ures}"
+                print("  Migrated profile field `责任运营`: added option `待认领(归属待确认)`.", flush=True)
+        if "人工确认·责任运营" not in cur_by_name:
+            cres = client.api(f"/tables/{profile_tid}/fields", "POST", {
+                "field_name": "人工确认·责任运营", "type": 3,
+                "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("非灵犀/不纳管", 7)])
+            })
+            assert cres.get("code") == 0, f"Create field 人工确认·责任运营 failed: {cres}"
+            print("  Created operator-editable field `人工确认·责任运营` in profile table.", flush=True)
+        if "人工标注·产品阶段(清库存打标)" not in cur_by_name:
+            cres2 = client.api(f"/tables/{profile_tid}/fields", "POST", {
+                "field_name": "人工标注·产品阶段(清库存打标)", "type": 3,
+                "property": opts([("正常运营", 3), ("新品冷启动", 0), ("清库存/停推", 6), ("季节脉冲款", 4)])
+            })
+            assert cres2.get("code") == 0, f"Create field 人工标注·产品阶段(清库存打标) failed: {cres2}"
+            print("  Created operator-editable field `人工标注·产品阶段(清库存打标)` in profile table.", flush=True)
 
     # Batch create new rows & batch update auto columns on existing rows
     for i in range(0, len(to_create), 50):
@@ -567,7 +617,7 @@ def main():
         assert res.get("code") == 0, f"batch_update profile failed: {res}"
     print(f"  Feishu sync done: created={len(to_create)}, updated_auto_only={len(to_update)}", flush=True)
 
-    # Configure 4 crisp views
+    # Configure 5 crisp views (including `❓ 待确认责任运营(请填写)`)
     flds = client.api(f"/tables/{profile_tid}/fields?page_size=50")["data"]["items"]
     fmap = field_option_map(flds)
     op_id, _, op_opts = fmap["责任运营"]
@@ -577,10 +627,19 @@ def main():
 
     def_vid = vlist[0]["view_id"]
     client.api(f"/tables/{profile_tid}/views/{def_vid}", "PATCH", {
-        "view_name": "📋 全量56款单品档案",
+        "view_name": "📋 全量在售单品档案",
         "property": {"hidden_fields": [pa_fid]},
     })
-    view_ids["📋 全量56款单品档案"] = def_vid
+    view_ids["📋 全量在售单品档案"] = def_vid
+
+    if "待认领(归属待确认)" in op_opts:
+        view_ids["❓ 待确认责任运营(请填写)"] = upsert_view(client, profile_tid, vlist, "❓ 待确认责任运营(请填写)", {
+            "filter_info": {
+                "conjunction": "and",
+                "conditions": [{"field_id": op_id, "operator": "is", "value": json.dumps([op_opts["待认领(归属待确认)"]])}],
+            },
+            "hidden_fields": [pa_fid],
+        })
 
     for vname, owner_val in (
         ("📌 林倩芬单品档案", "林倩芬"),

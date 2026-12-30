@@ -1,0 +1,291 @@
+
+================ RUN START 2026-12-30T08:30:47.463033 (dry_run=False) ================
+
+[08:30:47] >>> STEP: Batch 1 (Sellfox Live Metrics/Placements/FC-Transfer Inv/Promos/Reviews/Fees/Listing) | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\run_lingxi_v33_batch1_cards.py
+=== LINGXI v3.3 BATCH-1 MULTI-CARD ENGINE (READ-ONLY) ===
+Anchor=2026-12-30 | Mature 7d=('2026-12-22', '2026-12-28') | Prev 7d=('2026-12-15', '2026-12-21') | 30d=('2026-11-29', '2026-12-28') | Healthy Margin>=10%
+[PARALLEL PULL] Launching 6 independent Sellfox endpoint workers concurrently...
+  [W7] live 7d adSpaceReport (2026-12-22~2026-12-28): 1769 rows -> 459 enabled campaigns
+  [W5] reviews7d=43 | del7d=0 | changeLogs=0
+  [W1] p7: 468 rows
+  [W1] p_prev7: 478 rows
+  [W6] coupons=47 | seckills=26 | vips=115 | ltsf=246 | stuckShips=6/85
+  [W1] p14: 480 rows
+  [W1] p30: 489 rows
+  [W3] online_products targeted 56-core rows=794
+  [W2] SP campaigns=549 | SP ad products=43988
+  [W1] c7: 2348 rows
+  [W4] FBA fee base=613 | recent7d=636
+  [W1] c2: 2545 rows
+
+=== RUNNING PARALLEL MULTI-CARD EVALUATORS (v3.2 BASE + v3.3 BATCH-1) ===
+
+=== DONE in 405.3s ===
+Total Cards=114 | Main Push=60 | Backlog=54
+Push by Owner: {'林倩芬': 20, '孙子琴': 20, '肖雨(21EU)': 20} | Backlog by Owner: {'孙子琴': 13, '林倩芬': 31, '肖雨(21EU)': 10}
+Push by Priority: {'🔴 P0': 38, '🟡 P1': 22}
+All Cards by Type: {"基础·最差版位精准控CPA": 23, "库存预警·冗余与长仓费": 20, "基础·整体亏损止血": 11, "价格策略·促销到期续期": 11, "基础·退货VOC排雷": 10, "配送费变动·申请重测": 10, "库存预警·补货下单提醒": 8, "库存预警·主推断货关停": 7, "基础·低净利(<10%)修复": 6, "库存预警·临断禁扩控流": 3, "基础·零库存在投停投": 2, "评论变动·新增差评预警": 1, "评论变动·星级/评数异动": 1, "基础·站外版位止血": 1}
+Push Cards by Type: {"基础·整体亏损止血": 11, "库存预警·补货下单提醒": 8, "基础·退货VOC排雷": 7, "配送费变动·申请重测": 7, "库存预警·主推断货关停": 7, "价格策略·促销到期续期": 7, "库存预警·冗余与长仓费": 6, "库存预警·临断禁扩控流": 2, "评论变动·新增差评预警": 1, "评论变动·星级/评数异动": 1, "基础·零库存在投停投": 1, "基础·站外版位止血": 1, "基础·低净利(<10%)修复": 1}
+Saved: G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_v33_batch1_cards_20261230.json
+
+[08:37:33] >>> STEP: Product Profile Sync (Auto Variants/Specs + Bi-Directional Feishu Ontology) | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\product_profile_sync.py --anchor-date 2026-12-30 --apply
+=== LINGXI v3.5 PRODUCT PROFILE SYNC (anchor=2026-12-30, apply=True) ===
+  Loaded 56 core parent ASINs | online variant groups=56
+  Found existing Feishu table '🧬 灵犀单品规格与核心词档案' (tbl4meLq0Qq8koaz) with 56 rows.
+  Saved local profiles: G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\lingxi_product_profiles_latest.json | stats={'version': 'v3.5-ProductProfiles', 'anchor_date': '2026-12-30', 'total_profiles': 56, 'with_auto_excluded': 44, 'with_manual_overrides': 2, 'with_hero_carat': 6, 'with_hero_mm': 20}
+  Feishu sync done: created=0, updated_auto_only=56
+LIVE_PROFILE_TABLE: tbl4meLq0Qq8koaz | VIEWS: 4
+
+[08:37:56] >>> STEP: Batch 2 (Sellfox 14d+30d Search Terms: Targeted Live Dedup + Phrase-Root + Opportunity) | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\run_lingxi_v33_batch2_search_terms.py
+=== LINGXI v3.5 BATCH-2 SEARCH-TERM ENGINE (TARGETED LIVE DEDUP + 30D PROTECTION + PROFILE FILTER) ===
+  Loaded 56 snapshots | 56 product profiles
+[1/4] Ensuring 14d (2026-12-15~2026-12-28) & 30d (2026-11-29~2026-12-28) SP Search Term reports...
+  Exporting fresh 14d SP Search Term Report (2026-12-15 ~ 2026-12-28) for Lingxi 8 shops...
+  Downloaded fresh 14d Search Term XLSX (7,604,007 bytes)
+  Exporting fresh 30d SP Search Term Report (2026-11-29 ~ 2026-12-28) for Lingxi 8 shops...
+  Downloaded fresh 30d Search Term XLSX (13,840,351 bytes)
+  Parsed 14d rows=53,618 | 30d rows=99,529
+  Pulled live sp_ads=53088
+  Pulled live enabled_camps=549
+[2/4] Building 30d converting-term protection lock & identifying candidate campaigns...
+[3/4] Fast parallel targeted Sellfox queries: opp_manual_camps=60 (fetch 60) | bleed_camps=27 (fetch ag=27, cp=27)...
+    [kw] 15/60 manual campaigns done
+    [kw] 30/60 manual campaigns done
+    [kw] 45/60 manual campaigns done
+    [ag_neg] 10/27 campaigns done
+    [ag_neg] 20/27 campaigns done
+    [kw] 60/60 manual campaigns done
+    [ag_neg] 27/27 campaigns done
+    [cp_neg] 10/27 campaigns done
+    [cp_neg] 20/27 campaigns done
+    [cp_neg] 27/27 campaigns done
+  Targeted Live Meta: LiveExactKWs=468 (US=457) | AgNeg=1234 | CampNeg=2219 | 30dProtectedParents=40
+[4/4] Evaluating Negation + Phrase-Root + Opportunity Harvest rules with v3.5 guards...
+  Guards filtered: {'already_exact_live': 166, 'protected_30d_converter': 23, 'already_negated': 2}
+
+=== BATCH-2 DONE in 490.0s: 38 cards (精准否词=18, 词根词组否定=8, 机会词=12) ===
+  [广告否词·词根词组否定|🔴 P0|林倩芬] 48-US｜莫桑石肚脐环 -> 近14天[SP广泛]搜索词根统计发现2个低转化/0单词根（已剔除已否词、本品标题词、30天出单词根及档案核心词防误杀）：词根「gauge」(跨15词/15点/0单/CVR 0.0%/$17.3, 例:「20gauge belly rings
+  [广告否词·词根词组否定|🔴 P0|林倩芬] 48-US｜5对耳圈套装 -> 近14天[SP广泛]搜索词根统计发现2个低转化/0单词根（已剔除已否词、本品标题词、30天出单词根及档案核心词防误杀）：词根「threader」(跨4词/35点/1单/CVR 2.9%/$13.0, 例:「threader earrings
+  [广告否词·词根词组否定|🔴 P0|肖雨(21EU)] 21-EU-DE｜Chunky项链DE -> 近14天[SP广泛]搜索词根统计发现1个低转化/0单词根（已剔除已否词、本品标题词、30天出单词根及档案核心词防误杀）：词根「damen」(跨30词/50点/0单/CVR 0.0%/€23.4, 例:「dicke kette damen」(
+  [广告否词·高耗0单否词|🔴 P0|林倩芬] 48-US｜925纯银半圈耳环 -> 近14天[SP广泛]存在1个0单高耗词共浪费$26.5(37点，已全量核对活动级+组级精准/词组已否名单并保护30天出单词)：「hoop earrings for women」(37点/$26.5/0单)
+  [广告否词·高耗0单否词|🔴 P0|林倩芬] 28-US｜9对半圈耳环(E0004) -> 近14天[SP广泛]存在1个0单高耗词共浪费$11.6(27点，已全量核对活动级+组级精准/词组已否名单并保护30天出单词)：「flat back earrings」(27点/$11.6/0单)
+  [广告否词·高耗0单否词|🔴 P0|林倩芬] 48-US｜平背穿刺耳钉套装 -> 近14天[SP高价自动]存在1个0单高耗词共浪费$13.5(26点，已全量核对活动级+组级精准/词组已否名单并保护30天出单词)：「flat earring backs」(26点/$13.5/0单)
+  [广告否词·高耗0单否词|🔴 P0|林倩芬] 48-US｜莫桑石蝴蝶扣耳钉 -> 近14天[SP高价自动]存在2个0单高耗词共浪费$23.0(49点，已全量核对活动级+组级精准/词组已否名单并保护30天出单词)：「b0ct5g4yrh」(36点/$14.0/0单)；「pavoi ring」(13点/$9.0/0单)
+  [广告否词·高耗0单否词|🔴 P0|林倩芬] 48-US｜抓球器/穿刺辅助器 -> 近14天[SP低价捡漏自动]存在1个0单高耗词共浪费$13.7(25点，已全量核对活动级+组级精准/词组已否名单并保护30天出单词)：「flat back removal tool」(25点/$13.7/0单)
+
+[08:46:06] >>> STEP: Batch 3 (SellerSprite ss_mcp Weekly-Cached Rank + Size-Parity Competitor Pricing) | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\run_lingxi_v33_batch3_ss_mcp.py
+=== LINGXI v3.3 BATCH-3 ENGINE (2026-12-30 | COMPETITOR PRICING + CORE KEYWORD RANK DROP) ===
+Active non-clearance target ASINs for SellerSprite ss_mcp: 49
+Reusing weekly ss_mcp cache from 2026-12-28 (age=2d < 7d, 0 SellerSprite units consumed!)
+Loaded 56 v3.5 product profiles for rank-drop & size-parity filtering.
+
+=== BATCH-3 DONE in 0.1s: 32 cards (自然位下降=18, 锚定降价/券=12, 锚定提价=2) ===
+  [核心词自然位·排名下降预警|🔴 P0|林倩芬] 48-US｜G23钛平扣耳钉 -> 主推 B0FC2FP4TN 共6个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「flat back earrings」(月搜137,980, 自然位 #46→#50(-4位))；「nose piercings」(月搜90,811, 自然位 #43→#52(-9位
+  [核心词自然位·排名下降预警|🔴 P0|林倩芬] 48-US｜莫桑石肚脐环 -> 主推 B0FC2C8GNS 共5个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「belly rings」(月搜39,288, 自然位 #16→#23(-7位))；「belly piercing」(月搜32,604, 自然位 #5→#21(-16位))；「bell
+  [核心词自然位·排名下降预警|🔴 P0|孙子琴] 28-US｜十字架项链主力(N001) -> 主推 B0DYYPB8RN 共3个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「necklace for men」(月搜64,367, 自然位 #34→#90(-56位))；「mens cross necklaces」(月搜41,657, 自然位 #15→#22
+  [核心词自然位·排名下降预警|🔴 P0|林倩芬] 48-US｜莫桑石经典耳钉 -> 主推 B0H11QWGLZ 共3个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「hailey bieber earrings」(月搜16,939, 自然位 #38→#51(-13位))；「earring」(月搜39,749, 自然位 #10→退出Top15流量词
+  [核心词自然位·排名下降预警|🔴 P0|林倩芬] 48-US｜平背穿刺耳钉套装 -> 主推 B0G4CY572G 共5个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「flat back stud earrings」(月搜26,837, 自然位 #47→#59(-12位))；「flat back earrings」(月搜137,980, 自然位 #
+  [核心词自然位·排名下降预警|🔴 P0|林倩芬] 48-US｜5对耳圈套装 -> 主推 B0GGQVSCC7 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「earring stack」(月搜37,470, 自然位 #35→#77(-42位))；「gold earring stack」(月搜33,586, 自然位 #28→#68(-40位
+  [核心词自然位·排名下降预警|🔴 P0|林倩芬] 48-US｜穿刺钳工具套装 -> 主推 B0FSXTXRSS 共2个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「piercing kit」(月搜183,111, 自然位 #44→#60(-16位))；「dermal jewelry」(月搜20,699, 自然位 #43→#81(-38位))（关
+  [核心词自然位·排名下降预警|🔴 P0|孙子琴] 29-US｜健身助力带(EF0002) -> 主推 B0GYNM5S8Q 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「gym straps weight lifting」(月搜7,995, 自然位 #45→#70(-25位))（关联诱因：评分跌至3.1★）
+  [核心词自然位·排名下降预警|🔴 P0|孙子琴] 29-US｜保定球健身球(H0001) -> 主推 B0H3ZQ3HGT 共1个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「hand therapy balls」(月搜3,041, 自然位 #36→#51(-15位))（关联诱因：自然单占比偏低(30%)）
+  [核心词自然位·排名下降预警|🔴 P0|肖雨(21EU)] 21-EU-UK｜平扣钛耳钉UK(E0015) -> 主推 B0G6YYZ9R7 共6个核心流量词自然位下滑（对比上月归档，已剔除无售属性与竞品词）：「titanium flat back earrings」(月搜3,291, 自然位 #33→#51(-18位))；「flat back earrings gold」(月搜2,774,
+
+[08:46:07] >>> STEP: Verify T+3/T+7 & Build 3-Day Silence Registry | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\verify_lingxi_v33_actions.py --anchor-date 2026-12-30 --apply
+=== LINGXI v3.3 VERIFIER & PLAYBOOK ENGINE | anchor=2026-12-30 | apply=True ===
+Loaded 480 live records from tblji86W0IFI9K6X (with automatic_fields=true).
+  Saved pre-migration backup snapshot: G:\dingfeng-ai-zhongtai\data\lingxi_exclusive\feishu_v33_snapshots\snapshot_verify_20261230_084617.json
+  Updated 354 records in tblji86W0IFI9K6X with 反馈日期 / 静默截止日 / 效果验真评级 / T+3·T+7 复盘数据 / 主管验收焦点.
+  Pruned 1 false seasonal/hold pitfall rows from Playbook table.
+  Playbook table tblqR4h8H4p2vu43: updated=115, pruned=1, newly_inserted=5, total=121.
+
+=== VERIFICATION SUMMARY ===
+{
+  "anchor_date": "2026-12-30",
+  "actioned_total": 354,
+  "silenced_3d_keys": 70,
+  "grade_counts": {
+    "🟢 T+7显著有效(已沉淀)": 94,
+    "🚫 已驳回/免验真": 76,
+    "🔴 无效/恶化(需复盘)": 26,
+    "🟡 初步改善(待T+7复核)": 51,
+    "⏳ 待T+3验真": 63,
+    "⏳ 长周期质量观察(T+14/T+30)": 8,
+    "⚪ 效果中性/持平": 20,
+    "⚪ 策略观望(非失效)": 6,
+    "🟢 T+3显著有效": 10
+  },
+  "manager_focus_counts": {
+    "✅ 无需介入": 384,
+    "🔴 T+7恶化需复盘": 26,
+    "⚠️ 敷衍待补动作": 41,
+    "🔴 未处理P0": 29
+  },
+  "playbook_count": 94,
+  "playbook_pure_count": 13,
+  "playbook_multi_action_count": 81,
+  "pitfall_count": 26,
+  "s_tier_count": 48,
+  "a_tier_count": 46,
+  "ss_cache_date": "2026-12-28"
+}
+
+Top 5 Pure-Attribution Positive Playbooks:
+  [🏆 S级-标杆爆改|孙子琴] [📦 库存预警] 十字架项链(N008)｜库存预警·冗余与长仓费 -> 可售 48d→25d｜7d销量 16→37(+131%)｜净利 -1.3%→11.1%(+12.4pp)｜7d利润 $-9→$146(+154)｜CPA $9.60→$5.70(-41%)
+  [🏆 S级-标杆爆改|孙子琴] [📦 库存预警] 3 Sets Baby Shower Gam｜库存预警·冗余与长仓费 -> 可售 184d→22d｜7d销量 3→28(+833%)｜净利 -68.7%→-45.2%(+23.5pp)｜7d利润 $-65→$-231(-166)
+  [🏆 S级-标杆爆改|肖雨(21EU)] [🔄 退货VOC] 平扣钛耳钉DE(E0015)｜基础·退货VOC排雷 -> 评分 3.8→3.8★｜退货率 11.8%→5.6%｜净利 13.2%→11.7%(-1.4pp)｜7d利润 €42→€22(-19)｜7d销量 24→12(-50%)
+  [🟢 A级-显著有效|肖雨(21EU)] [🏷️ 价格/促销] 泛欧5站优惠券Coupon同步到期｜价格策略·促销到期续期 -> 店铺促销已续期闭环✓（当前未重复触发到期预警）
+  [🟢 A级-显著有效|肖雨(21EU)] [📦 库存预警] 穿刺耳钉DE(E0003)｜库存预警·补货下单提醒 -> 可售 24d→26d｜在途 0→102｜7d销量 58→40(-31%)｜净利 30.1%→36.0%(+5.9pp)｜7d利润 €243→€219(-24)
+
+Top 5 Negative Pitfall Cases:
+  [肖雨(21EU)] [⛔避坑·📦 库存预警] 莫桑开口耳钉UK(E0019)｜库存预警·冗余与长仓费 -> 可售 151d→194d｜7d销量 11→4(-64%)｜净利 25.6%→10.3%(-15.3pp)｜7d利润 £34→£8(-26)｜CPA £4.00→£9.42(+136%)｜📉 卖家精灵趋势[moissani
+  [林倩芬] [⛔避坑·📉 自然位预警] 5对耳圈套装｜核心词自然位·排名下降预警 -> 「earring stacks」#74→#26(↑48位)✓｜自然单 64%→59%｜7d销量 412→293(-29%)｜CVR 11.2%→11.8%｜净利 14.6%→12.9%(-1.7pp)｜📉 卖家精灵趋势[
+  [肖雨(21EU)] [⛔避坑·🔄 退货VOC] Chunky项链DE｜基础·退货VOC排雷 -> 评分 3.6→3.6★｜退货率 13.1%→14.1%｜净利 26.9%→-15.1%(-42.0pp)｜7d利润 €221→€-60(-281)｜7d销量 92→40(-57%)｜📉 卖家精灵趋势[cross neck
+  [肖雨(21EU)] [⛔避坑·📏 配送费重测] 磁吸莫桑耳钉DE(M0002)｜配送费变动·申请重测 -> 净利 29.5%→-2.4%(-31.9pp)｜7d利润 €121→€-3(-125)｜CPA €4.10→€14.35(+250%)｜7d销量 15→5(-67%)｜CVR 7.4%→4.1%｜📉 卖家精灵趋势[moi
+  [肖雨(21EU)] [⛔避坑·⭐ 评论变动] 4对包边锆石UK(E0027)｜评论变动·星级/评数异动 -> 评分 3.9→3.9★｜退货率 2.0%→5.8%｜净利 29.5%→26.5%(-3.0pp)｜7d利润 £62→£108(+46)｜7d销量 17→29(+71%)｜📉 卖家精灵趋势[moissanite earri
+
+[08:47:20] >>> STEP: Merge All 3 Batches (Balanced Quota 3/ASIN, 20/Owner, 4/Family) | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\merge_lingxi_v33_all_cards.py
+PRE-MERGE 3-DAY SILENCE: excluded 48 silenced cards before Top-20 selection ({'林倩芬': 14, '孙子琴': 15, '肖雨(21EU)': 19}).
+=== MERGED v3.3 FULL CARD LIBRARY ===
+{
+  "version": "v3.3-Full (Batch1 + Batch2 + Batch3)",
+  "anchor_date": "2026-12-30",
+  "healthy_net_margin": 0.1,
+  "quota_rule": "Max 3/ASIN, Max 20/Owner, Max 4/Family/Owner (reserved: 2 否词 + 2 机会词 + 2 价格促销 + 1 扩量)",
+  "batch_counts": {
+    "Batch1": 114,
+    "Batch2": 38,
+    "Batch3": 32
+  },
+  "total_cards": 136,
+  "silenced_3d_count": 48,
+  "silenced_by_owner": {
+    "林倩芬": 14,
+    "孙子琴": 15,
+    "肖雨(21EU)": 19
+  },
+  "push_queue_count": 58,
+  "backlog_pool_count": 78,
+  "push_by_owner": {
+    "林倩芬": 20,
+    "孙子琴": 20,
+    "肖雨(21EU)": 18
+  },
+  "backlog_by_owner": {
+    "林倩芬": 64,
+    "孙子琴": 13,
+    "肖雨(21EU)": 1
+  },
+  "push_by_priority": {
+    "🔴 P0": 27,
+    "🟡 P1": 28,
+    "🟢 P2": 3
+  },
+  "all_by_family": {
+    "🎯 广告/利润控效": 37,
+    "📦 库存预警": 27,
+    "✂️ 广告否词": 22,
+    "🏷️ 价格/促销": 17,
+    "📉 自然位预警": 10,
+    "🔄 退货VOC": 9,
+    "🔎 机会词加投": 9,
+    "📏 配送费重测": 3,
+    "⭐ 评论变动": 2
+  },
+  "push_by_family": {
+    "🎯 广告/利润控效": 12,
+    "📦 库存预警": 11,
+    "📉 自然位预警": 8,
+    "🔄 退货VOC": 6,
+    "✂️ 广告否词": 6,
+    "🏷️ 价格/促销": 6,
+    "🔎 机会词加投": 4,
+    "📏 配送费重测": 3,
+    "⭐ 评论变动": 2
+  },
+  "all_by_type": {
+    "基础·最差版位精准控CPA": 23,
+    "库存预警·冗余与长仓费": 20,
+    "广告否词·高耗0单否词": 16,
+    "价格策略·竞品锚定降价/加券": 11,
+    "核心词自然位·排名下降预警": 10,
+    "基础·退货VOC排雷": 9,
+    "机会词加投·高转化词收割": 9,
+    "广告否词·词根词组否定": 6,
+    "基础·低净利(<10%)修复": 6,
+    "基础·整体亏损止血": 5,
+    "价格策略·促销到期续期": 4,
+    "库存预警·主推断货关停": 3,
+    "配送费变动·申请重测": 3,
+    "库存预警·补货下单提醒": 3,
+    "基础·零库存在投停投": 2,
+    "价格策略·竞品锚定提价空间": 2,
+    "评论变动·新增差评预警": 1,
+    "库存预警·临断禁扩控流": 1,
+    "评论变动·星级/评数异动": 1,
+    "基础·站外版位止血": 1
+  },
+  "push_by_type": {
+    "核心词自然位·排名下降预警": 8,
+    "基础·退货VOC排雷": 6,
+    "库存预警·冗余与长仓费": 6,
+    "基础·整体亏损止血": 5,
+    "广告否词·高耗0单否词": 4,
+    "价格策略·竞品锚定降价/加券": 4,
+    "机会词加投·高转化词收割": 4,
+    "库存预警·主推断货关停": 3,
+    "配送费变动·申请重测": 3,
+    "基础·零库存在投停投": 2,
+    "广告否词·词根词组否定": 2,
+    "基础·低净利(<10%)修复": 2,
+    "价格策略·促销到期续期": 2,
+    "基础·最差版位精准控CPA": 2,
+    "评论变动·新增差评预警": 1,
+    "库存预警·临断禁扩控流": 1,
+    "评论变动·星级/评数异动": 1,
+    "基础·站外版位止血": 1,
+    "库存预警·补货下单提醒": 1
+  },
+  "ss_mcp_quota_end": null,
+  "ss_mcp_charged": 0,
+  "verification_summary": {
+    "anchor_date": "2026-12-30",
+    "actioned_total": 354,
+    "silenced_3d_keys": 70,
+    "grade_counts": {
+      "🟢 T+7显著有效(已沉淀)": 94,
+      "🚫 已驳回/免验真": 76,
+      "🔴 无效/恶化(需复盘)": 26,
+      "🟡 初步改善(待T+7复核)": 51,
+      "⏳ 待T+3验真": 63,
+      "⏳ 长周期质量观察(T+14/T+30)": 8,
+      "⚪ 效果中性/持平": 20,
+      "⚪ 策略观望(非失效)": 6,
+      "🟢 T+3显著有效": 10
+    },
+    "manager_focus_counts": {
+      "✅ 无需介入": 384,
+      "🔴 T+7恶化需复盘": 26,
+      "⚠️ 敷衍待补动作": 41,
+      "🔴 未处理P0": 29
+    },
+    "playbook_count": 94,
+    "playbook_pure_count": 13,
+    "playbook_multi_action_count": 81,
+    "pitfall_count": 26,
+    "s_tier_count": 48,
+    "a_tier_count": 46,
+    "ss_cache_date": "2026-12-28"
+  }
+}
+
+[08:47:21] >>> STEP: Feishu Bitable Feedback-Preserving Sync | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\sync_feishu_v33_cards.py --apply --daily-mode
+READY (2026-12-30): total_rows=136 | queues={'🔥 今日主推': 58, '📦 待办池': 78} | all_by_owner={'林倩芬': 84, '孙子琴': 33, '肖雨(21EU)': 19} | top20_by_owner={'林倩芬': 20, '孙子琴': 20, '肖雨(21EU)': 18}
+Table tblji86W0IFI9K6X: preserved 354 actioned/feedback rows, cleared 126 stale pending rows, active_silence_keys=70.
+Inserted 136 fresh rows into tblji86W0IFI9K6X (skipped 0 in 3d silence).
+LIVE_V33_TABLE: tblji86W0IFI9K6X VIEWS_COUNT: 10
+
+[08:48:25] >>> STEP: Feishu Group Interactive Card Push | C:\Program Files\python\python.exe G:\dingfeng-ai-zhongtai\tools\push_feishu_v33_card.py
+WEBHOOK_PUSH_RESULT: {"StatusCode": 0, "StatusMessage": "success", "code": 0, "data": {}, "msg": "success"}
+SUCCESS: v3.3 daily interactive card delivered to Lingxi Feishu group!
+================ RUN COMPLETE in 1059.4s ================
