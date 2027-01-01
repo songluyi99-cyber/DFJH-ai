@@ -16,5 +16,6 @@
   "v33_playbook_table_id": "<V33_PLAYBOOK_TABLE_ID>",
   "v33_playbook_views": {},
   "v33_profile_table_id": "<V35_PROFILE_TABLE_ID>",
-  "v33_profile_views": {}
+  "v33_profile_views": {},
+  "workbench_base_url": "<YOUR_WORKBENCH_BASE_URL>"
 }

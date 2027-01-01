@@ -54,7 +54,7 @@ OUT_MD_LATEST = os.path.join(DATA_DIR, "主管每日决策简报_latest.md")
 INSP_HISTORY_PATH = os.path.join(DATA_DIR, "lingxi_manager_inspirations_history.json")
 BASE_URL = "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e"
 CST = timezone(timedelta(hours=8))
-OPS_OWNERS = ("林倩芬", "孙子琴", "肖雨(21EU)")
+OPS_OWNERS = ("林倩芬", "孙子琴", "黄柳怡", "肖雨(21EU)")
 
 
 def _load_json(path, default=None):
@@ -110,7 +110,8 @@ def generate_top3_inspirations(
     all_cards = (full.get("push_queue") or []) + (full.get("backlog_pool") or [])
     fam_cnt = (full.get("meta") or {}).get("all_by_family") or {}
 
-    # 1. ERP Supply-Chain Bridge (`yishu-zhongtai` domestic stock + PO ETA into Batch 1)
+    # 1. ERP Supply-Chain Bridge (`yishu-zhongtai` BOM parent-child stock + buyer PO)
+    yishu_p = os.path.join(DATA_DIR, "lingxi_yishu_inventory_latest.json")
     erp_rej = [r for r in recent_rejections if any(k in str(r.get("feedback") or "") for k in ("中台", "采购", "补货", "断货", "无货"))]
     zero_inb_stars = [
         s for s in snaps
@@ -118,7 +119,18 @@ def generate_top3_inspirations(
         and float(s.get("dos") or 999) < 15.0 and int(s.get("in_transit") or 0) == 0 and int(s.get("avail") or 0) > 0
     ]
     zero_inb_stars.sort(key=lambda x: -float(x.get("sales_7d") or 0) * fx_map.get(x["shop_label"], 1.08))
-    if erp_rej or zero_inb_stars:
+    if os.path.exists(yishu_p) and zero_inb_stars:
+        rev_risk = sum(float(s.get("sales_7d") or 0) * fx_map.get(s["shop_label"], 1.08) for s in zero_inb_stars[:3])
+        star_ex = f"`{zero_inb_stars[0]['shop_label']}` {zero_inb_stars[0]['parent_asin']}（周销${float(zero_inb_stars[0]['sales_7d'])*fx_map.get(zero_inb_stars[0]['shop_label'],1.08):.0f}/仅剩{zero_inb_stars[0]['dos']:.1f}d/在途0）"
+        candidates.append({
+            "id": "erp_bom_auto_dispatch",
+            "tag": "🏭 易数父子件联动已上线",
+            "title": "易数中台父子件与采购员已打通：下一步把「催货话术 / 组装单」一键导出给采购与仓库",
+            "evidence": f"当前 {len(zero_inb_stars)} 款主力临断且FBA在途为0（如 {star_ex}），工作台独立 Tab「🏭中台父子件&催货」已自动定位可组装套数与瓶颈子件采购员。",
+            "proposal": "建议后续把「卡脖子子件清单」按采购员分组生成飞书催货单，并把「子件齐套可组装」SKU 一键推给计划员提加工单，跨部门协同提速 5×。",
+            "score": 89.0 + min(35.0, rev_risk / 150.0),
+        })
+    elif erp_rej or zero_inb_stars:
         rev_risk = sum(float(s.get("sales_7d") or 0) * fx_map.get(s["shop_label"], 1.08) for s in zero_inb_stars[:3])
         star_ex = f"`{zero_inb_stars[0]['shop_label']}` {zero_inb_stars[0]['parent_asin']}（周销${float(zero_inb_stars[0]['sales_7d'])*fx_map.get(zero_inb_stars[0]['shop_label'],1.08):.0f}/仅剩{zero_inb_stars[0]['dos']:.1f}d/在途0）" if zero_inb_stars else ""
         rej_ex = f"运营驳回 {len(erp_rej)} 条提及“中台无货/在采/断货已停广”（如 `{erp_rej[0]['parent_asin']}`：{erp_rej[0]['feedback'][:28]}）" if erp_rej else ""
@@ -126,13 +138,13 @@ def generate_top3_inspirations(
         candidates.append({
             "id": "erp_supply_bridge",
             "tag": "🔗 供应链×中台直连",
-            "title": "把「易数中台国内现货 + 在采交期」直接接入 Batch 1，变被动补货提醒为智能控速护利",
+            "title": "把「易数中台国内父子件库存 + 采购员」直接接入工作台，变被动补货为智能组装与催货",
             "evidence": ev_bits,
-            "proposal": "AI 推补货卡前先实时查易数中台：国内有现货→直接生成发运清单；国内无货但已在采→自动隐藏无效补货卡，并按交期缺口触发「小步提价+5%–8%控速保利」动作，避免断货前低价卖空丢自然权重。",
+            "proposal": "按店隔离拉取易数中台父子件BOM库存：子件齐套→提示提交组装；子件缺口但已在采→直出采购员与PO号催货；无货无采→预警下采。",
             "score": 92.0 + min(40.0, rev_risk / 150.0) + len(erp_rej) * 6.0,
         })
 
-    # 2. High-Margin Near-Stockout Dynamic Price-Stretch Lever
+    # 2. High-Margin Near-Stockout Coupon-First & Competition-Gated Price-Stretch Lever (v4.1 refined)
     high_margin_oos = [
         s for s in snaps
         if not s.get("is_clearance") and float(s.get("profit_rate_7d") or 0) >= 0.20
@@ -142,16 +154,18 @@ def generate_top3_inspirations(
     high_margin_oos.sort(key=lambda x: -float(x.get("profit_7d") or 0) * fx_map.get(x["shop_label"], 1.08))
     if high_margin_oos:
         tot_pf = sum(float(s.get("profit_7d") or 0) * fx_map.get(s["shop_label"], 1.08) for s in high_margin_oos[:3])
+        with_coup = [s for s in high_margin_oos if s.get("active_coupons")]
         ex_str = "、".join(
-            f"`{s['shop_label']}` {s['parent_asin']}(周利${float(s['profit_7d'])*fx_map.get(s['shop_label'],1.08):.0f}/净利{s['profit_rate_7d']*100:.0f}%/仅{s['dos']:.1f}d)"
+            f"`{s['shop_label']}` {s['parent_asin']}(周利${float(s['profit_7d'])*fx_map.get(s['shop_label'],1.08):.0f}/净利{s['profit_rate_7d']*100:.0f}%/仅{s['dos']:.1f}d"
+            + (f"/在跑券{'/'.join(s['active_coupons'][:1])}" if s.get("active_coupons") else "") + ")"
             for s in high_margin_oos[:2]
         )
         candidates.append({
             "id": "stockout_price_stretch",
-            "tag": "💎 高利大单品利润杠杆",
-            "title": "为高净利临断爆款增加「涨价控速模型」，把断货危机变成额外纯利窗口",
-            "evidence": f"当前 {len(high_margin_oos)} 款高净利(≥20%)主力处于12天临断线内（合计周净利 ${tot_pf:.0f}）：{ex_str}",
-            "proposal": "对净利≥20%且在途≥7天才能上架的临断款，中台在压广告之外自动测算「+6%–10%阶梯提价」——既把可售天数拉长 25%–35% 扛到在途上架不断权，又能把断货前最后几百件的毛利额外多赚 15%–25%。",
+            "tag": "💎 临断先收券×竞争度门禁",
+            "title": "高净利临断款执行「先收紧高额Coupon → 低竞争才小步提价，强竞争保自然位禁止硬涨」",
+            "evidence": f"当前 {len(high_margin_oos)} 款高净利(≥20%)主力处于12天临断线内（其中 {len(with_coup)} 款仍挂在跑优惠券，合计周净利 ${tot_pf:.0f}）：{ex_str}",
+            "proposal": "v4.1 已固化两道门禁：① 挂有大额 Coupon（如20%）的临断款优先收紧/关闭优惠券而非硬涨原价；② 仅强竞品少且竞争力强时才小步提价+5%~8%，强竞争赛道坚决保自然位不乱动原价。",
             "score": 88.0 + min(45.0, tot_pf / 80.0),
         })
 
@@ -442,6 +456,7 @@ def build_manager_brief(anchor_date):
     prof_vmap = cfg.get("v33_profile_views") or {}
     pb_tid = cfg.get("v33_playbook_table_id", "")
 
+    wb_base = str(cfg.get("workbench_base_url") or "").rstrip("/")
     claim_vid = prof_vmap.get("❓ 待确认责任运营(请填写)", "")
     prof_url = f"{BASE_URL}?table={prof_tid}" if prof_tid else f"{BASE_URL}?table={tid}"
     claim_url = f"{BASE_URL}?table={prof_tid}&view={claim_vid}" if (prof_tid and claim_vid) else prof_url
@@ -586,7 +601,7 @@ def build_manager_brief(anchor_date):
         "recent_rejections_count": len(recent_rejections),
         "rejection_themes": dict(rej_themes),
         "top3_inspirations": top3_inspirations,
-        "urls": {"claim_url": claim_url, "prof_url": prof_url, "done_url": done_url, "pb_url": pb_url},
+        "urls": {"claim_url": claim_url, "prof_url": prof_url, "done_url": done_url, "pb_url": pb_url, "workbench_url": wb_base},
         "md_path": dated_md,
     }
     json.dump(brief_json, open(OUT_JSON_LATEST, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -636,6 +651,13 @@ def build_feishu_executive_card(brief):
             f"   • 方向：{ins['proposal'][:125]}"
         )
     urls = brief["urls"]
+    exec_actions = [
+        {"tag": "button", "text": {"tag": "plain_text", "content": "❓ 认领新品 / 清仓打标"}, "type": "primary", "url": urls["claim_url"]},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "✅ 查看今日已完成反馈"}, "type": "default", "url": urls["done_url"]},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "🏆 有效动作沉淀库"}, "type": "default", "url": urls["pb_url"]},
+    ]
+    if urls.get("workbench_url"):
+        exec_actions.insert(0, {"tag": "button", "text": {"tag": "plain_text", "content": "🖥️ 打开单品360°工作台"}, "type": "primary", "url": urls["workbench_url"]})
     return {
         "msg_type": "interactive",
         "card": {
@@ -657,11 +679,7 @@ def build_feishu_executive_card(brief):
                 {"tag": "div", "text": {"tag": "lark_md", "content": "**四、💡 今日 3 个高价值灵感（优化 AI 运营中台）**\n" + ("\n".join(insp_lines) if insp_lines else "• 暂无新增灵感")}},
                 {
                     "tag": "action",
-                    "actions": [
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "❓ 认领新品 / 清仓打标"}, "type": "primary", "url": urls["claim_url"]},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "✅ 查看今日已完成反馈"}, "type": "default", "url": urls["done_url"]},
-                        {"tag": "button", "text": {"tag": "plain_text", "content": "🏆 有效动作沉淀库"}, "type": "default", "url": urls["pb_url"]},
-                    ],
+                    "actions": exec_actions,
                 },
             ],
         },

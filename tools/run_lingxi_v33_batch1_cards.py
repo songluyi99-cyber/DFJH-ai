@@ -120,7 +120,10 @@ METRICS_PARENT_7D = [
     "returnSaleNumFba", "returnRateFba", "unsellableReturnNum", "rating", "ratingCount"
 ]
 METRICS_PARENT_HIST = [
-    "openDate", "saleNum", "returnSaleNumFba", "returnRateFba", "unsellableReturnNum", "rating", "ratingCount"
+    "openDate", "saleNum", "salePrice", "salePriceNet", "orderNum",
+    "profitPrice", "profitRate", "adTotalCost", "adOrderNum",
+    "naturalOrderNum", "naturalOrderNumRate", "orderConversionRate",
+    "returnSaleNumFba", "returnRateFba", "unsellableReturnNum", "rating", "ratingCount"
 ]
 METRICS_CHILD_7D = [
     "sku", "threeSaleNum", "sevenSaleNum", "fourteenSaleNum", "thirtySaleNum",
@@ -295,7 +298,10 @@ def extract_child_asin(row):
 
 OWNER_OVERRIDES = {
     "B0H8CW9QTC": "林倩芬",
-    "B0HN23HMQM": "林倩芬",
+    "B0HN23HMQM": "黄柳怡",
+    "B0HT3PPX63": "黄柳怡",
+    "B0H4T7ZR1T": "黄柳怡",
+    "B0H3C23JGL": "黄柳怡",
     "B0HQH9X9N3": "林倩芬",
     "B0HQH6FT1G": "林倩芬",
     "B0HTBGXML4": "林倩芬",
@@ -386,7 +392,7 @@ def make_short_name_from_title(title, parent_asin):
 
 def map_owner_group(raw_owner, shop_label, parent_asin="", live_dev_name="", confirmed_owner="", allow_uncertain=False):
     co = str(confirmed_owner or "").strip()
-    if co in ("林倩芬", "孙子琴", "肖雨(21EU)"):
+    if co in ("林倩芬", "孙子琴", "肖雨(21EU)", "黄柳怡"):
         return co, False
     pa = str(parent_asin or "").strip()
     if pa in OWNER_OVERRIDES:
@@ -394,6 +400,8 @@ def map_owner_group(raw_owner, shop_label, parent_asin="", live_dev_name="", con
     if "21-EU" in str(shop_label or ""):
         return "肖雨(21EU)", False
     ld = str(live_dev_name or "")
+    if "黄柳怡" in ld:
+        return "黄柳怡", False
     if "林倩芬" in ld:
         return "林倩芬", False
     if "孙子琴" in ld:
@@ -401,6 +409,8 @@ def map_owner_group(raw_owner, shop_label, parent_asin="", live_dev_name="", con
     if "肖雨" in ld:
         return "肖雨(21EU)", False
     s = str(raw_owner or "")
+    if "黄柳怡" in s:
+        return "黄柳怡", False
     if "林倩芬" in s:
         return "林倩芬", False
     if "孙子琴" in s:
@@ -1139,8 +1149,8 @@ def main():
     def w1_product_analyze():
         p7 = pull_product_analyze(shop_ids, 2, WIN_7D[0], WIN_7D[1], METRICS_PARENT_7D, page_size=50, max_pages=5, label="p7")
         pp7 = pull_product_analyze(shop_ids, 2, WIN_PREV_7D[0], WIN_PREV_7D[1], METRICS_PARENT_HIST, page_size=150, max_pages=2, label="p_prev7")
-        p14 = pull_product_analyze(shop_ids, 2, WIN_14D[0], WIN_14D[1], METRICS_PARENT_HIST, page_size=150, max_pages=2, label="p14")
-        p30 = pull_product_analyze(shop_ids, 2, WIN_30D[0], WIN_30D[1], METRICS_PARENT_HIST, page_size=150, max_pages=2, label="p30")
+        p14 = pull_product_analyze(shop_ids, 2, WIN_14D[0], WIN_14D[1], METRICS_PARENT_HIST, page_size=80, max_pages=4, label="p14")
+        p30 = pull_product_analyze(shop_ids, 2, WIN_30D[0], WIN_30D[1], METRICS_PARENT_HIST, page_size=80, max_pages=4, label="p30")
         c7 = pull_product_analyze(shop_ids, 1, WIN_7D[0], WIN_7D[1], METRICS_CHILD_7D, page_size=100, max_pages=6, label="c7")
         c2 = pull_product_analyze(shop_ids, 1, WIN_POST_OOS_2D[0], WIN_POST_OOS_2D[1], METRICS_CHILD_2D, page_size=200, max_pages=4, label="c2")
         return p7, pp7, p14, p30, c7, c2
@@ -1556,6 +1566,34 @@ def main():
         nat_share_7d = round(get_fm_pct(r7, "naturalOrderNumRate"), 4) if (r7 and get_fm(r7, "naturalOrderNumRate") > 0) else (round(nat_orders_7d / orders_7d, 4) if orders_7d > 0 else 0.0)
         order_cvr_7d = round(get_fm_pct(r7, "orderConversionRate"), 4) if r7 else 0.0
 
+        def _extract_win_kpis(r_win, fallback_units=0):
+            if not r_win:
+                return {
+                    "units": fallback_units, "orders": 0, "sales": 0.0, "profit": 0.0,
+                    "profit_rate": 0.0, "ad_cost": 0.0, "ad_orders": 0, "cpa": 0.0,
+                    "tacos": 0.0, "cvr": 0.0, "nat_share": 0.0,
+                }
+            w_u = int(get_fm(r_win, "saleNum"))
+            w_ord = int(get_fm(r_win, "orderNum"))
+            w_sal = round(get_fm(r_win, "salePriceNet") or get_fm(r_win, "salePrice"), 2)
+            w_pf = round(get_fm(r_win, "profitPrice"), 2)
+            w_pr = round(get_fm_pct(r_win, "profitRate"), 4)
+            w_ad = round(get_fm(r_win, "adTotalCost"), 2)
+            w_aord = int(get_fm(r_win, "adOrderNum"))
+            w_cpa = round(w_ad / w_aord, 2) if w_aord > 0 else (w_ad if w_ad > 0 else 0.0)
+            w_tacos = round(w_ad / w_sal, 4) if w_sal > 0 else 0.0
+            w_nord = int(get_fm(r_win, "naturalOrderNum")) or max(0, w_ord - w_aord)
+            w_nshr = round(get_fm_pct(r_win, "naturalOrderNumRate"), 4) if get_fm(r_win, "naturalOrderNumRate") > 0 else (round(w_nord / w_ord, 4) if w_ord > 0 else 0.0)
+            w_cvr = round(get_fm_pct(r_win, "orderConversionRate"), 4)
+            return {
+                "units": w_u, "orders": w_ord, "sales": w_sal, "profit": w_pf,
+                "profit_rate": w_pr, "ad_cost": w_ad, "ad_orders": w_aord,
+                "cpa": w_cpa, "tacos": w_tacos, "cvr": w_cvr, "nat_share": w_nshr,
+            }
+
+        metrics_14d = _extract_win_kpis(r14, fallback_units=u14)
+        metrics_30d = _extract_win_kpis(r30, fallback_units=u30)
+
         live_gp = round((profit_7d + ad_cost_7d) / u7, 2) if u7 > 0 else v2_pre_ad_gp
         pre_ad_gp = v2_pre_ad_gp if (v2_pre_ad_gp > 0 and currency != "GBP") else (live_gp if live_gp > 0 else v2_pre_ad_gp)
         if pre_ad_gp <= 0 and sales_7d > 0 and u7 > 0:
@@ -1695,6 +1733,7 @@ def main():
             "child_asins": {c["child_asin"] for c in ch_list} | {str(r.get("asin") or "") for r in online_by_parent.get((sid, pa), [])},
             "units_7d": u7, "units_14d": u14, "units_30d": u30, "eff_daily": round(eff_daily, 2),
             "sales_7d": sales_7d, "profit_7d": profit_7d, "profit_rate_7d": profit_rate_7d,
+            "metrics_14d": metrics_14d, "metrics_30d": metrics_30d,
             "ad_cost_7d": ad_cost_7d, "ad_cost_sbv": ad_cost_sbv, "acos_sbv": acos_sbv,
             "ad_orders_7d": ad_orders_7d, "cpa_7d": cpa_7d, "tacos_7d": tacos_7d,
             "pre_ad_gp": round(pre_ad_gp, 2), "direct_purity": direct_purity, "nat_share_7d": nat_share_7d, "order_cvr_7d": order_cvr_7d,
@@ -1886,14 +1925,48 @@ def main():
                     ))
                 else:
                     tr_note = f"，转运{ctx['fc_transfer']}件" if ctx["fc_transfer"] > 0 else ""
+                    # v4.1 Near-stockout coupon-first & competition-intensity gate (林倩芬 & 宋萧帆 confirmed)
+                    live_coups = ctx.get("active_coupons") or []
+                    ss_comp_cnt = 0
+                    try:
+                        if not hasattr(main, "_ss_comp_cache"):
+                            _sp = os.path.join(OUT_DIR, "lingxi_v33_ss_mcp_cache_latest.json")
+                            main._ss_comp_cache = json.load(open(_sp, encoding="utf-8")).get("asins", {}) if os.path.exists(_sp) else {}
+                        _sc = main._ss_comp_cache.get(f"{sh}|{pa}") or main._ss_comp_cache.get(pa) or {}
+                        _comps = _sc.get("competitors") or []
+                        ss_comp_cnt = sum(1 for c in _comps if float(c.get("monthly_sales") or c.get("units") or 0) >= 150)
+                        if ss_comp_cnt == 0 and len(_comps) >= 6:
+                            ss_comp_cnt = len(_comps)
+                    except Exception:
+                        ss_comp_cnt = 0
+                    high_comp = ss_comp_cnt >= 5
+                    if live_coups:
+                        coup_str = "/".join(live_coups[:2])
+                        oos_act = (
+                            f"一票否决扩量/提预算→【先收券】当前挂有在跑优惠券({coup_str})，优先调低或暂停高额Coupon控速保利，"
+                            f"再压低广泛与自动出价15%-20%（{'强竞争赛道保自然位禁止硬涨原价/降价' if high_comp else '收券后视增速再决定是否小步提价'}），"
+                            f"同步在中台「🏭中台父子件&催货」核对子件是否可组装或找采购催货"
+                        )
+                    elif ctx["profit_rate_7d"] >= 0.20 and not high_comp:
+                        oos_act = (
+                            f"一票否决扩量/提预算→压低广泛与自动出价15%-20%；因净利{ctx['profit_rate_7d']*100:.0f}%≥20%且同规格强竞品较少({ss_comp_cnt}款)，"
+                            f"可小步试探提价+5%~8%拉长可售天数保利；同步在中台「🏭中台父子件&催货」核对子件组装/催货"
+                        )
+                    else:
+                        comp_warn = f"（强竞争赛道/竞品{ss_comp_cnt}款，需保自然位，禁止硬涨原价或降价打乱权重）" if high_comp else "（竞争度待复核，保自然位优先）"
+                        oos_act = (
+                            f"一票否决扩量/提预算→压低广泛与自动出价15%-20%控速防断货{comp_warn}，"
+                            f"同步在中台「🏭中台父子件&催货」核对子件是否可提交组装或找对应采购催货"
+                        )
                     all_cards.append(make_card(
                         sh, pa, prod, owner, "🔴 P0", "库存预警·临断禁扩控流",
                         max(80.0, ctx["sales_7d"] * 0.4 * fx),
-                        f"父体FBA可售仅{ctx['avail']}件/DoS {ctx['dos']:.1f}天 < 红线{ctx['low_dos_red']:.0f}天（现货含转运{ctx['fba_onhand']}件{tr_note}，在途{ctx['in_transit']}）",
+                        f"父体FBA可售仅{ctx['avail']}件/DoS {ctx['dos']:.1f}天 < 红线{ctx['low_dos_red']:.0f}天（现货含转运{ctx['fba_onhand']}件{tr_note}，在途{ctx['in_transit']}"
+                        + (f"，在跑券{'/'.join(live_coups[:2])}" if live_coups else "") + "）",
                         f"父ASIN {pa}｜主推 {ctx['hero_asin']}",
-                        "一票否决扩量/提预算→压低广泛与自动出价15%-20%控速防断货，同步催查在途签收并加急补货",
-                        f"在途入库前不断货（保持可售>0），入库后恢复正常投放",
-                        gate_summary=gs, mission_stage=ms, source_batch="v3.2基础"
+                        oos_act,
+                        f"在途入库前不断货（保持可售>0），优先收紧大额券并保住核心词自然位",
+                        gate_summary=gs, mission_stage=ms, source_batch="v4.1基础"
                     ))
 
             # A3. Profit Loss / Low Margin (<10%!) 3-Branch / New Launch Controlled Loss / Post-Restock Grace
@@ -2299,7 +2372,7 @@ def main():
                 max(55.0, ctx["sales_7d"] * 0.15 * fx, ctx["ad_cost_7d"] * fx),
                 f"系统动态纳管到活跃产品（近7d销{ctx['units_7d']}件/30d销{ctx['units_30d']}件/广告{sym}{ctx['ad_cost_7d']:.1f}/可售{ctx['avail']}件），但赛狐开发归属(devList)为空，无法自动判定责任运营",
                 f"父ASIN {pa}｜主推 {ctx['hero_asin']}（{ctx['live_title'][:42]}）",
-                "请打开飞书《🧬 灵犀单品规格与核心词档案》→「❓ 待确认责任运营(请填写)」视图，在【人工确认·责任运营】列下拉选择 林倩芬 / 孙子琴 / 肖雨(21EU)（或 非灵犀/不纳管），保存后次日起自动归入对应运营待办",
+                "请打开飞书《🧬 灵犀单品规格与核心词档案》→「❓ 待确认责任运营(请填写)」视图，在【人工确认·责任运营】列下拉选择 林倩芬 / 孙子琴 / 黄柳怡 / 肖雨(21EU)（或 非灵犀/不纳管），保存后次日起自动归入对应运营待办",
                 "24h内在飞书单品档案表完成归属认领，次日生效不再推送待认领提醒",
                 gate_summary=gs, mission_stage=ms, source_batch="v3.6.1-AutoEnroll"
             ))
@@ -2411,6 +2484,7 @@ def main():
             "version": "v3.3-Batch1",
             "anchor_date": ANCHOR_DATE,
             "win_7d": WIN_7D,
+            "win_14d": WIN_14D,
             "win_30d": WIN_30D,
             "healthy_net_margin": HEALTHY_NET_MARGIN,
             "max_cards_per_asin": MAX_CARDS_PER_ASIN,
@@ -2450,6 +2524,8 @@ def main():
                 "ret_rate_30d": x["ret_rate_30d"], "gate_summary": x["gate_summary"],
                 "active_coupons": x.get("active_coupons") or [],
                 "is_clearance": bool(x.get("is_clearance")),
+                "metrics_14d": x.get("metrics_14d") or {},
+                "metrics_30d": x.get("metrics_30d") or {},
                 "units_prev7d": int(get_fm(pprev7_idx.get((x["shop_id"], x["parent_asin"])), "saleNum")) if pprev7_idx.get((x["shop_id"], x["parent_asin"])) else 0,
             }
             for x in asin_contexts

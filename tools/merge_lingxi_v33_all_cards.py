@@ -116,6 +116,9 @@ def main():
             c["owner"] = OWNER_OVERRIDES[c["parent_asin"]]
         elif "21-EU" in str(c.get("shop_label") or ""):
             c["owner"] = "肖雨(21EU)"
+        # Drop stale owner-claim card if owner is already assigned/overridden
+        if c.get("card_type") == "档案维护·新品归属待认领" and c.get("owner") != "待认领(归属待确认)":
+            continue
         # Exclude US <28d low-inventory-level fee false positives on actual-fee jump cards
         if (
             c.get("card_type") == "配送费变动·申请重测"
@@ -168,7 +171,7 @@ def main():
     # v3.7 Same-Day Idempotent Quota Cap: subtract cards ALREADY completed today by each operator so a mid-day
     # sync NEVER refills another 20 cards on top of work the operator already finished today!
     owner_remaining_cap = {}
-    for ow_c in ("林倩芬", "孙子琴", "肖雨(21EU)"):
+    for ow_c in ("林倩芬", "孙子琴", "肖雨(21EU)", "黄柳怡"):
         done_td = int(completed_today_by_owner.get(ow_c) or 0)
         owner_remaining_cap[ow_c] = max(0, MAX_PER_OWNER - done_td)
     if any(completed_today_by_owner.values()):

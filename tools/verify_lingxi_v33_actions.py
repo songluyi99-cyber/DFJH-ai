@@ -146,7 +146,10 @@ PLAYBOOK_TIER_OPTIONS = [
 
 OWNER_OVERRIDES = {
     "B0H8CW9QTC": "林倩芬",
-    "B0HN23HMQM": "林倩芬",
+    "B0HN23HMQM": "黄柳怡",
+    "B0HT3PPX63": "黄柳怡",
+    "B0H4T7ZR1T": "黄柳怡",
+    "B0H3C23JGL": "黄柳怡",
     "B0HQH9X9N3": "林倩芬",
     "B0HQH6FT1G": "林倩芬",
     "B0HTBGXML4": "林倩芬",
@@ -1125,7 +1128,7 @@ def ensure_and_sync_playbook_table(client, playbooks):
         ])},
         {"field_name": "细分场景", "type": 1},
         {"field_name": "店铺与产品", "type": 1},
-        {"field_name": "执行运营", "type": 3, "property": opts_def([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2)])},
+        {"field_name": "执行运营", "type": 3, "property": opts_def([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("黄柳怡", 4)])},
         {"field_name": "验证周期", "type": 3, "property": opts_def([("T+3快验有效", 1), ("T+7深度有效", 3), ("T+3&T+7双达标", 3), ("T+7复盘避坑", 6)])},
         {"field_name": "效果等级", "type": 3, "property": opts_def(PLAYBOOK_TIER_OPTIONS)},
         {"field_name": "触发前症状(T0基线)", "type": 1},
@@ -1154,6 +1157,7 @@ def ensure_and_sync_playbook_table(client, playbooks):
         for fname, desired in (
             ("效果等级", PLAYBOOK_TIER_OPTIONS),
             ("验证周期", [("T+3快验有效", 1), ("T+7深度有效", 3), ("T+3&T+7双达标", 3), ("T+7复盘避坑", 6)]),
+            ("执行运营", [("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("黄柳怡", 4)]),
         ):
             if fname in cur_by_name:
                 ef = cur_by_name[fname]

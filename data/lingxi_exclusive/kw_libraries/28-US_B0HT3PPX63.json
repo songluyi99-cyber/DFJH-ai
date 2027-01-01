@@ -1,0 +1,1293 @@
+{
+ "version": "v4.3-KwLib",
+ "shop_label": "28-US",
+ "marketplace": "US",
+ "parent_asin": "B0HT3PPX63",
+ "hero_asin": "B0HT3QHG5Q",
+ "short_name": "16Pcs Earring Backs Repl…",
+ "own_title": "MUSECLOUD 16Pcs Earring Backs Replacements, 18K Gold Plated",
+ "keywords": [],
+ "roots": [],
+ "bigrams": [],
+ "manual_root_overrides": {},
+ "copy_draft": {
+  "title": "MUSECLOUD 16Pcs Earring Backs Replacements, 18K Gold Plated",
+  "bullets": "",
+  "description": "",
+  "search_terms": ""
+ },
+ "ppc_plan": {},
+ "seed_asins": [
+  "B0HQCHSGKW"
+ ],
+ "core_keywords": [
+  "earring backs",
+  "earring backs for droopy ears",
+  "earing backs"
+ ],
+ "bsr_max": 100000,
+ "competitors": [
+  {
+   "asin": "B0HQCHSGKW",
+   "parent": "B0HQCKWR59",
+   "brand": "ZELORES",
+   "title": "Earring Backs Replacements With Support Patches For Droopy Ears And Studs",
+   "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/219aV2OMRxL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 53826,
+   "monthly_sales": 129,
+   "sales_growth": 0.0,
+   "rating": 5.0,
+   "reviews": 6,
+   "available_date": "2026-11-18",
+   "badges": [
+    "NEW_RELEASE"
+   ],
+   "source_seed": true,
+   "source_related": true,
+   "source_kw_top": false,
+   "source_new_growth": false,
+   "sources": [
+    "人工种子",
+    "关联竞品"
+   ],
+   "ai_score": 100,
+   "tier": "弱势同款",
+   "ai_reason": "人工种子竞品 · 命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B09TQPNTD2",
+   "parent": "B09VYZP7NB",
+   "brand": "Kerryjewl",
+   "title": "18K Gold Locking Secure Earring Backs for Studs, Silicone Earring Backs Replacements for Studs/Droopy Ears, No-Irritate Hypoallergenice Earrings Backing for Women Men, 12 PCS Gold",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61dGatgguRL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 1468,
+   "monthly_sales": 3127,
+   "sales_growth": 7.73,
+   "rating": 4.4,
+   "reviews": 2139,
+   "available_date": "2022-03-05",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 100,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0B1F1856G",
+   "parent": "B0DYDD8SGF",
+   "brand": "DSOMHZ",
+   "title": "Earring Backs Replacements,18K Gold Flat Earring Backs for Droopy Ears",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61Ackh+LLxL._AC_US200_.jpg",
+   "price": 11.69,
+   "bsr": 1476,
+   "monthly_sales": 2516,
+   "sales_growth": 15.06,
+   "rating": 4.3,
+   "reviews": 1760,
+   "available_date": "2022-05-26",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 100,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0CX99388K",
+   "parent": "B0HGFNHCFN",
+   "brand": "DSOMHZ",
+   "title": "Earring Backs Replacements,18K Gold Silicone Earring Backs for Droopy Ears",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61nbYiD6-NL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 2957,
+   "monthly_sales": 1511,
+   "sales_growth": -1.47,
+   "rating": 4.5,
+   "reviews": 988,
+   "available_date": "2024-03-18",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 100,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B09YNMZXKY",
+   "parent": "B0FVSP6TZC",
+   "brand": "Moconar",
+   "title": "Earring Backs 18K Gold Locking Silicone Earring Backs Replacements for Studs/Droopy Ears/Heavy Earrings, No-Irritate Hypoallergenice Backings for Women Men Transparency White Color",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61gmIvU6YLL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 8355,
+   "monthly_sales": 861,
+   "sales_growth": 6.37,
+   "rating": 4.4,
+   "reviews": 1319,
+   "available_date": "2022-05-18",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 100,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B09WMBY99G",
+   "parent": "B09Y91Z9HV",
+   "brand": "Moconar",
+   "title": "Earring Backs for Studs, 18K Gold Bullet Earring Backs Replacements for Studs/Droopy Ears, Secure Locking Backings for Sensitive Ears, Hypoallergenic&amp;Comfortable (Gold 4 PCS)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61nCzfvSkVL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 6415,
+   "monthly_sales": 712,
+   "sales_growth": 12.88,
+   "rating": 4.2,
+   "reviews": 1372,
+   "available_date": "2022-04-03",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 100,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0F7QC741T",
+   "parent": "B0F7QYSV6B",
+   "brand": "Melimarry",
+   "title": "Clear Ear Lobe Support Patches for Earrings - Comfortable and Hypoallergenic Earring Backs for Droopy Ears - Prevents Stretching and Tearing. (Pepal 8mm Disc)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/81cOjT4Z4JL._AC_US200_.jpg",
+   "price": 8.99,
+   "bsr": 4972,
+   "monthly_sales": 939,
+   "sales_growth": 28.64,
+   "rating": 4.2,
+   "reviews": 155,
+   "available_date": "2025-06-22",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 98,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0DFZ86PKT",
+   "parent": "B0DFVMLC8Q",
+   "brand": "JUNCHONG",
+   "title": "Silicone Earring Backs, 18K Gold Secure Locking Design for Studs, Hypoallergenic Replacement for Droopy Ears, No-Irritation Earring Backs for Men and Women(12 PCS)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61MoWG2kgmL._AC_US200_.jpg",
+   "price": 13.99,
+   "bsr": 876,
+   "monthly_sales": 4091,
+   "sales_growth": -6.76,
+   "rating": 4.5,
+   "reviews": 873,
+   "available_date": "2024-11-14",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0CH89FZCY",
+   "parent": "B0HBWYY6X3",
+   "brand": "Moconar",
+   "title": "6 PCS 14K Gold Locking Earring Backs for Studs Droopy Ears Heavy Earrings, 925 Sterling Silver Hypoallergenice Earring Backs Replacements for Women Men (Gold)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61F5yX57MzL._AC_US200_.jpg",
+   "price": 14.99,
+   "bsr": 3624,
+   "monthly_sales": 2119,
+   "sales_growth": 16.97,
+   "rating": 4.4,
+   "reviews": 291,
+   "available_date": "2023-09-27",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0G6KJZMX3",
+   "parent": "B0G6JZ1VGW",
+   "brand": "Zithyond",
+   "title": "16pcs Earring Backs, Big Silicone Earring Backs Replacements,Locking Secure Backs for Studs/Droopy Ears, No-Irritate Hypoallergenic Soft Clear for Women Men, White",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61PjY-HQocL._AC_US200_.jpg",
+   "price": 8.99,
+   "bsr": 7706,
+   "monthly_sales": 707,
+   "sales_growth": -3.24,
+   "rating": 4.5,
+   "reviews": 150,
+   "available_date": "2026-02-27",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0H49C4TDK",
+   "parent": "B0HG7BXSYL",
+   "brand": "JINWARMHO",
+   "title": "8PCS Earring Backs for Droopy Ears Hypoallergenic 14K Gold Plated Square-Shaped Hole Tight Locking Earrings Lifters Backs for Heavy Earrings Studs",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71tTt9KKscL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 11546,
+   "monthly_sales": 642,
+   "sales_growth": 3.35,
+   "rating": 4.3,
+   "reviews": 51,
+   "available_date": "2026-06-19",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+335%",
+   "selected": true
+  },
+  {
+   "asin": "B0D8P58QK3",
+   "parent": "B0D9231JP2",
+   "brand": "Formulen",
+   "title": "8Pieces Earring Backs for Droopy Ears, Large Earring Backs Replacements for Studs Secure Locking Earring Lifters for Heavy Earring (Silver+Gold,9mm)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71-urUKiTWL._AC_US200_.jpg",
+   "price": 13.99,
+   "bsr": 13267,
+   "monthly_sales": 484,
+   "sales_growth": 6.43,
+   "rating": 4.4,
+   "reviews": 297,
+   "available_date": "2024-07-12",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B088K8WK4Q",
+   "parent": "B0GWDYR16R",
+   "brand": "Catinee",
+   "title": "Locking Earring Backs for Studs,14k Plated White Gold Earrings Back for Studs Secure,Hypoallergenic Earring Back Apply to Earring Backs for Droopy Ears(4pcs/2pair)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/618-9HvwxTL._AC_US200_.jpg",
+   "price": 13.99,
+   "bsr": 11805,
+   "monthly_sales": 431,
+   "sales_growth": -11.57,
+   "rating": 4.4,
+   "reviews": 1383,
+   "available_date": "2020-05-20",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B09T2RHSXL",
+   "parent": "B0CGKT5PBL",
+   "brand": "jiamiaoi",
+   "title": "Earring Backs for Studs Back of Earrings Gold Earring Backs 14K Plated 925 Sterling Silver Earrings Lifters Back for Droopy Ears",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61LL1QkOaKL._AC_US200_.jpg",
+   "price": 36.47,
+   "bsr": 11640,
+   "monthly_sales": 354,
+   "sales_growth": 2.61,
+   "rating": 3.6,
+   "reviews": 25,
+   "available_date": "2022-05-11",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0HCW4CGKM",
+   "parent": "B0HG7FRN93",
+   "brand": "JINWARMHO",
+   "title": "8PCS 14K Gold Plated Earring Backs for Droopy Ears Hypoallergenic Heavy Earrings Lifters Backs for Earrings Studs",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71ZcIt6CbuL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 15090,
+   "monthly_sales": 348,
+   "sales_growth": -26.53,
+   "rating": 4.4,
+   "reviews": 76,
+   "available_date": "2026-08-08",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 96,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": true
+  },
+  {
+   "asin": "B0CZLC3W7K",
+   "parent": "B0D12GMCDH",
+   "brand": "Moconar",
+   "title": "Earring Backs, Silver Silicone Earring Backs Replacements for Studs/Droopy Ears, Hypoallergenice Secure No-Irritate Earring Backs for Adults (Silver)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61fsREsAbqL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 2876,
+   "monthly_sales": 1650,
+   "sales_growth": -13.02,
+   "rating": 4.4,
+   "reviews": 347,
+   "available_date": "2024-04-11",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B07N1PQR8D",
+   "parent": "B0B4KM2NHQ",
+   "brand": "Anchora",
+   "title": "Original Magic Earring Backs for Droopy Ears | Earrings Lifters for Heavy Earring | Earlobe Secure Clear Miracle | Fits Standard 20G / 0.032' / 0.8mm Posts ONLY (2 Silver 1 Gold)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/612xuAjfrBL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 6440,
+   "monthly_sales": 1208,
+   "sales_growth": -5.27,
+   "rating": 4.0,
+   "reviews": 2565,
+   "available_date": "2019-02-26",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0GYRNFL7P",
+   "parent": "B0GYRNFL7P",
+   "brand": "EBFDOH",
+   "title": "Earring Backs for Droopy Ears, EBFDOH Earring Backs for Heavy Earrings 4PCS Tight Locking Arch-Shape Lifter Backings for Studs Large Pierced Support Backers Replacements for Sagging Earlobe",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/51JnlT6SDML._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 11036,
+   "monthly_sales": 484,
+   "sales_growth": -56.31,
+   "rating": 4.0,
+   "reviews": 82,
+   "available_date": "2026-05-29",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0FMP1CT82",
+   "parent": "B0FQJ9NB4M",
+   "brand": "Hazifes",
+   "title": "6 PCS Earring Backs for Droopy Ears, Sturdy Heart Lifter Backs for Heavy Earrings Locking Earring Support Backings for Studs Secure Ear Backers 2 PCS Gold Silicone Backs,Gold",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61r5bNVGcKL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 17706,
+   "monthly_sales": 433,
+   "sales_growth": 21.15,
+   "rating": 4.2,
+   "reviews": 181,
+   "available_date": "2025-08-21",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0CZDRCXPQ",
+   "parent": "B0DSPJYYTQ",
+   "brand": "AKRUWELRY",
+   "title": "4PCS Gold Flower Locking Earring Backs for Droopy Ears,Heavy Earrings",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61-nGQTOPuL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 12677,
+   "monthly_sales": 379,
+   "sales_growth": 41.67,
+   "rating": 4.2,
+   "reviews": 136,
+   "available_date": "2024-04-16",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0D38PTLDC",
+   "parent": "B0HNMN3C76",
+   "brand": "LCCHOLV",
+   "title": "Earring Backs for Droopy Ears - 2 Pairs 925 Sterling Silver Jumbo Earrings Back Replacements for Heavy Earring,Secure Earring-Lifters for Heavy Earrings, Hypoallergenic Ear Back for Studs",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61cZLuEhlZL._AC_US200_.jpg",
+   "price": 16.99,
+   "bsr": 12819,
+   "monthly_sales": 328,
+   "sales_growth": 1.62,
+   "rating": 4.4,
+   "reviews": 109,
+   "available_date": "2024-05-08",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0F4JH4823",
+   "parent": "B0FB9BDK5X",
+   "brand": "Goffing",
+   "title": "Earring Backs for Droopy Ears Heavy Earrings - Replacements Locking Ear Supports | 6 Pairs Secure Stud Clutches for Sensitive Skin(Flat 1)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71H564QNaHL._AC_US200_.jpg",
+   "price": 11.99,
+   "bsr": 23253,
+   "monthly_sales": 316,
+   "sales_growth": -15.27,
+   "rating": 4.4,
+   "reviews": 165,
+   "available_date": "2025-05-28",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 93,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0HJ89YJYC",
+   "parent": "B0HJ89YJYC",
+   "brand": "Lanjiesh",
+   "title": "8Pcs Gold Silver Earring Lifter Backs for Droopy Ears, Padlock Design, Silicone Cushion, Secure Locking Support for Heavy Earrings",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71YWnA3Q-ZL._AC_US200_.jpg",
+   "price": 7.99,
+   "bsr": 14417,
+   "monthly_sales": 303,
+   "sales_growth": 303.77,
+   "rating": 4.4,
+   "reviews": 7,
+   "available_date": "2026-09-27",
+   "badges": [
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": true,
+   "sources": [
+    "大类Top畅销",
+    "高增长新品"
+   ],
+   "ai_score": 93,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+30377%",
+   "selected": false
+  },
+  {
+   "asin": "B08ZY6ZL1Z",
+   "parent": "B0BPC8LH2P",
+   "brand": "Kouley",
+   "title": "3 Pairs Earring Lifters,8MM Hypoallergenic Earring Backs for Droopy Ears,Adjustable Crown Earring Backs for Heavy Earring (8MM 2silver +1gold)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61Q4I2PAzpL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 1582,
+   "monthly_sales": 3322,
+   "sales_growth": 9000.0,
+   "rating": 4.0,
+   "reviews": 2128,
+   "available_date": "2021-03-26",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 90,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0GZSTZ97P",
+   "parent": "B0GZSTZ97P",
+   "brand": "CYUXING",
+   "title": "4pcs Ear Backs Lifters (4 Ear Studs &amp; 4 Backing Pieces), Lobe Lifter Earring Backs for Droopy Ears, Earring Lifters for Heavy Studs, for Women Men Party Daily",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71cMpKScN3L._AC_US200_.jpg",
+   "price": 7.99,
+   "bsr": 2871,
+   "monthly_sales": 1857,
+   "sales_growth": 69.66,
+   "rating": 4.2,
+   "reviews": 84,
+   "available_date": "2026-06-30",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": true,
+   "sources": [
+    "大类Top畅销",
+    "高增长新品"
+   ],
+   "ai_score": 90,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+6966%",
+   "selected": false
+  },
+  {
+   "asin": "B09L7XFV28",
+   "parent": "B0F294NVVR",
+   "brand": "Kouley",
+   "title": "3 Pairs Adjustable Silver Earring Backs for Droopy Ears, Hypoallergenic for Heavy Earrings",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/81m9N9aXbZL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 9530,
+   "monthly_sales": 557,
+   "sales_growth": 7.4,
+   "rating": 4.1,
+   "reviews": 1948,
+   "available_date": "2021-11-18",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 90,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0H6Q92DQW",
+   "parent": "B0HVPWRWDQ",
+   "brand": "JUNCHONG",
+   "title": "Earring Backs for Droopy Ears, New Plum Blossom 12PCS Mixed",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71bYwL0zZAL._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 13819,
+   "monthly_sales": 386,
+   "sales_growth": -34.74,
+   "rating": 4.8,
+   "reviews": 20,
+   "available_date": "2026-08-13",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 90,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0HKRW9V2B",
+   "parent": "B0HS3GQ5JL",
+   "brand": "Pumelo",
+   "title": "Earring Backs for Droopy Ears, 6 Pairs (12PCS) Heart-Shaped Earring Lifters and Heavy Earring Support Backs for Studs, Lightweight Replacement Backs in Gold Silver &amp; Clear",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71FGW0UiURL._AC_US200_.jpg",
+   "price": 14.99,
+   "bsr": 17007,
+   "monthly_sales": 172,
+   "sales_growth": 4500.0,
+   "rating": 4.8,
+   "reviews": 14,
+   "available_date": "2026-10-27",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": false,
+   "source_new_growth": true,
+   "sources": [
+    "高增长新品"
+   ],
+   "ai_score": 89,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+450000%",
+   "selected": false
+  },
+  {
+   "asin": "B09CTGB6YQ",
+   "parent": "B0BDL8QLD2",
+   "brand": "DSOMHZ",
+   "title": "Earring Backs Replacements,Earring Backs for Droopy Ears/Studs 100Pcs",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61uQfnt-CZL._AC_US200_.jpg",
+   "price": 5.59,
+   "bsr": 217,
+   "monthly_sales": 10635,
+   "sales_growth": 3.93,
+   "rating": 4.5,
+   "reviews": 6176,
+   "available_date": "2021-09-05",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 87,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B083428HLR",
+   "parent": "B099WWN4TY",
+   "brand": "DELECOE",
+   "title": "12PCS Real 925 Silver Earring Backs Replacements, 18K White Gold Plated Hypoallergenic , Secure Ear Locking for Stud Nut for Posts, 6mm",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71MdOBrxB6L._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 667,
+   "monthly_sales": 5936,
+   "sales_growth": 19.14,
+   "rating": 4.5,
+   "reviews": 9750,
+   "available_date": "2019-12-26",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 87,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs",
+   "selected": false
+  },
+  {
+   "asin": "B09XQJ8J1Q",
+   "parent": "B08YJZZ8KP",
+   "brand": "DELECOE",
+   "title": "2-Pairs Screw Earring Backs for Threaded Post .032&quot;/0.8mm,18K Gold Plated Sterling Silver Screw on Earring Backs Replacements for Diamond Earring Studs, Hypoallergenic Secure ScrewBacks",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71RZsph98ML._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 1050,
+   "monthly_sales": 3537,
+   "sales_growth": 5.02,
+   "rating": 3.9,
+   "reviews": 4187,
+   "available_date": "2022-04-25",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 87,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs",
+   "selected": false
+  },
+  {
+   "asin": "B0F29BHF61",
+   "parent": "B0F29CGYCD",
+   "brand": "DSOMHZ",
+   "title": "Earring Backs Replacements,6 Styles Silicone Earring Backs for Droopy Ears",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/618l7xp3pKL._AC_US200_.jpg",
+   "price": 5.99,
+   "bsr": 2119,
+   "monthly_sales": 2922,
+   "sales_growth": 47.73,
+   "rating": 4.7,
+   "reviews": 814,
+   "available_date": "2025-03-31",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 87,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0CZDRM2BS",
+   "parent": "B0CZDYCNRP",
+   "brand": "YixNahz",
+   "title": "Soft Heavy Earring Lifters Backs for Droopy Ears, 32 Replacements",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/51B1q5lYxGL._AC_US200_.jpg",
+   "price": 6.99,
+   "bsr": 3827,
+   "monthly_sales": 943,
+   "sales_growth": -3.49,
+   "rating": 4.2,
+   "reviews": 492,
+   "available_date": "2024-05-02",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 87,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B01HXREIC8",
+   "parent": "B07HP4DCS1",
+   "brand": "Outus",
+   "title": "Outus 200 Pcs Earring Backs for Droopy Ears, Silver and Gold",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71IzjPAC0aL._AC_US200_.jpg",
+   "price": 6.49,
+   "bsr": 8289,
+   "monthly_sales": 597,
+   "sales_growth": -23.34,
+   "rating": 4.6,
+   "reviews": 14499,
+   "available_date": "2016-07-21",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 87,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0H6QCR372",
+   "parent": "B0HVQ12CVQ",
+   "brand": "JUNCHONG",
+   "title": "Earring Backs for Droopy Ears, Heart Shaped 12PCS Mixed",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71al6AHiYmL._AC_US200_.jpg",
+   "price": 12.33,
+   "bsr": 23586,
+   "monthly_sales": 293,
+   "sales_growth": -41.48,
+   "rating": 4.3,
+   "reviews": 40,
+   "available_date": "2026-08-10",
+   "badges": [
+    "AMAZONS_CHOICE",
+    "NEW_RELEASE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 86,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0H76C28KM",
+   "parent": "B0H76C28KM",
+   "brand": "Fisokura",
+   "title": "Earring Backs for Droopy Ears Earring Support Backs for Heavy Earrings",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/81xvJIoBQyL._AC_US200_.jpg",
+   "price": 8.99,
+   "bsr": 20149,
+   "monthly_sales": 280,
+   "sales_growth": 82.5,
+   "rating": 5.0,
+   "reviews": 8,
+   "available_date": "2026-08-05",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": true,
+   "sources": [
+    "大类Top畅销",
+    "高增长新品"
+   ],
+   "ai_score": 86,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+8250%",
+   "selected": false
+  },
+  {
+   "asin": "B0H9F8K9ZR",
+   "parent": "B0H9F8K9ZR",
+   "brand": "TOPUSSESS",
+   "title": "8PCS Earring Backs for Droopy Ears 14K Gold Plated and White Gold Plated Oval Shape Tight Locking Earring Backs for Heavy Earrings Studs Large Pierced Lifter Backings",
+   "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41ba0nSMqYL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 45555,
+   "monthly_sales": 270,
+   "sales_growth": 13.82,
+   "rating": 4.0,
+   "reviews": 29,
+   "available_date": "2026-08-24",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": true,
+   "sources": [
+    "大类Top畅销",
+    "高增长新品"
+   ],
+   "ai_score": 86,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+1382%",
+   "selected": false
+  },
+  {
+   "asin": "B0CWL12JGC",
+   "parent": "B0CXLPJ99L",
+   "brand": "Catinee",
+   "title": "Earring Backs, Hypoallergenic 14k Gold Bullet Earring Backs Replacements for Studs/Droopy Ears, Secure Locking Backing for Sensitive Ears (Gold 3pairs)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71EhyF9QO6L._AC_US200_.jpg",
+   "price": 12.99,
+   "bsr": 33053,
+   "monthly_sales": 262,
+   "sales_growth": 46.89,
+   "rating": 4.2,
+   "reviews": 265,
+   "available_date": "2024-03-09",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 86,
+   "tier": "弱势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B08RD8FS27",
+   "parent": "B09JP2PR9R",
+   "brand": "DELECOE",
+   "title": "14K Gold Plated Earring Backs Replacements, 925 Sterling Silver Hypoallergenic Secure Gold Earring Backs Locking for Studs Earrings",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71ZaR9FfTuL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 522,
+   "monthly_sales": 5552,
+   "sales_growth": 2.5,
+   "rating": 4.3,
+   "reviews": 3733,
+   "available_date": "2021-01-02",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 84,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs",
+   "selected": false
+  },
+  {
+   "asin": "B0DLBLTVFS",
+   "parent": "B0DLBLTVFS",
+   "brand": "Mabor",
+   "title": "Earring Lifters Backs, Mabor 8 Pcs Earring Backs for Droopy Ears Locking",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71IyqROZrlL._AC_US200_.jpg",
+   "price": 6.99,
+   "bsr": 2121,
+   "monthly_sales": 1694,
+   "sales_growth": -0.32,
+   "rating": 4.3,
+   "reviews": 441,
+   "available_date": "2024-11-27",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 84,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs/droopy/ears",
+   "selected": false
+  },
+  {
+   "asin": "B0H8P3B93D",
+   "parent": "B0H8CLB5V7",
+   "brand": "SPTRUENY",
+   "title": "6PCS Gold Earring Backs for Droopy Ears Flower Lobe Lifters for Earrings",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/71k-fAWtNKL._AC_US200_.jpg",
+   "price": 12.88,
+   "bsr": 50842,
+   "monthly_sales": 167,
+   "sales_growth": 21.84,
+   "rating": 4.5,
+   "reviews": 12,
+   "available_date": "2026-08-31",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": false,
+   "source_new_growth": true,
+   "sources": [
+    "高增长新品"
+   ],
+   "ai_score": 83,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+2184%",
+   "selected": false
+  },
+  {
+   "asin": "B0HKSL2XMY",
+   "parent": "B0HKSL2XMY",
+   "brand": "EBFDOH",
+   "title": "4PCS Button Earring Backs Replacements for Droopy Ears, Heavy Earrings,Stud",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/6164yuvqreL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 88307,
+   "monthly_sales": 101,
+   "sales_growth": 237.5,
+   "rating": 4.3,
+   "reviews": 14,
+   "available_date": "2026-10-12",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": false,
+   "source_new_growth": true,
+   "sources": [
+    "高增长新品"
+   ],
+   "ai_score": 83,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+23750%",
+   "selected": false
+  },
+  {
+   "asin": "B0HLK8SJT1",
+   "parent": "B0HLK8SJT1",
+   "brand": "JIACHARMED",
+   "title": "4PCS Dics Earring Backs Replacements for Droopy Ears,Heavy Earrings,Studs",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/51ZB2oD1UyL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 60150,
+   "monthly_sales": 62,
+   "sales_growth": 6900.0,
+   "rating": 4.4,
+   "reviews": 8,
+   "available_date": "2026-10-21",
+   "badges": [],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": false,
+   "source_new_growth": true,
+   "sources": [
+    "高增长新品"
+   ],
+   "ai_score": 83,
+   "tier": "高潜新品",
+   "ai_reason": "命中:earring/backs/droopy/ears · 新品增速+690000%",
+   "selected": false
+  },
+  {
+   "asin": "B00CBW6VIU",
+   "parent": "B07H7L6D4K",
+   "brand": "Lox",
+   "title": "Women's Secure Earring Backs - for All Types of Earrings - Easy to Adjust, Hypoallergenic, Safe and Easy to Use Earring Backs Replacements - 2 Pairs - Gold (Silver)",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/51PvLCWcOAL._AC_US200_.jpg",
+   "price": 14.99,
+   "bsr": 9056,
+   "monthly_sales": 2272,
+   "sales_growth": 5.89,
+   "rating": 4.2,
+   "reviews": 3902,
+   "available_date": "2014-01-05",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 80,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs",
+   "selected": false
+  },
+  {
+   "asin": "B07CGCF772",
+   "parent": "B0GZNP1KTZ",
+   "brand": "Orgrimmar",
+   "title": "Orgrimmar 14K Gold Plated Earring Backs 3 Pairs Earring Backs for Studs",
+   "image_url": "https://images-na.ssl-images-amazon.com/images/I/61L8-liM4rL._AC_US200_.jpg",
+   "price": 9.99,
+   "bsr": 2912,
+   "monthly_sales": 1721,
+   "sales_growth": 41.69,
+   "rating": 4.5,
+   "reviews": 8817,
+   "available_date": "2018-05-14",
+   "badges": [
+    "AMAZONS_CHOICE"
+   ],
+   "source_seed": false,
+   "source_related": false,
+   "source_kw_top": true,
+   "source_new_growth": false,
+   "sources": [
+    "大类Top畅销"
+   ],
+   "ai_score": 80,
+   "tier": "强势同款",
+   "ai_reason": "命中:earring/backs",
+   "selected": false
+  }
+ ],
+ "last_charged_units": 5,
+ "quota_remaining": 339,
+ "updated_at": "2026-12-31 16:54:51"
+}

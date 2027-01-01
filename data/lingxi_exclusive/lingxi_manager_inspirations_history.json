@@ -4,7 +4,17 @@
    "erp_supply_bridge",
    "stockout_price_stretch",
    "bulksheet_automation"
+  ],
+  "2026-12-31": [
+   "erp_bom_auto_dispatch",
+   "bleed_killswitch",
+   "playbook_clone_radar"
+  ],
+  "2027-01-01": [
+   "eu_paneu_consolidation",
+   "voc_to_selection_loop",
+   "stockout_price_stretch"
   ]
  },
- "updated_at": "2026-12-30T18:23:51.984165+08:00"
+ "updated_at": "2027-01-01T08:51:51.450600+08:00"
 }

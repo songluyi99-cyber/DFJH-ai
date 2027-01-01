@@ -85,6 +85,12 @@ def main():
         logf.write(f"\n================ RUN START {datetime.now().isoformat()} (dry_run={args.dry_run}) ================\n")
         if not args.skip_pull:
             run_step("Batch 1 (Sellfox Live Metrics/Placements/FC-Transfer Inv/Promos/Reviews/Fees/Listing)", [py, os.path.join(TOOLS_DIR, "run_lingxi_v33_batch1_cards.py")], env, logf)
+            yishu_script = os.path.join(TOOLS_DIR, "pull_lingxi_yishu_inventory.py")
+            if os.path.exists(yishu_script):
+                try:
+                    run_step("Yishu-Zhongtai Supply-Chain BOM & Buyer-PO Pull (4 Lingxi Warehouses)", [py, yishu_script], env, logf)
+                except Exception as _ye:
+                    print(f"WARN: Yishu supply-chain pull failed (non-fatal, using cached snapshot): {_ye}", flush=True)
             prof_cmd = [py, os.path.join(TOOLS_DIR, "product_profile_sync.py"), "--anchor-date", today.isoformat()]
             if not args.dry_run:
                 prof_cmd += ["--apply"]
@@ -113,6 +119,18 @@ def main():
         if not args.dry_run:
             brief_cmd += ["--send"]
         run_step("Manager Daily Decision Brief (Executive Digest)", brief_cmd, env, logf)
+
+        wb_builder = os.path.join(REPO_ROOT, "workbench", "data_builder.py")
+        if os.path.exists(wb_builder):
+            run_step("Workbench v4.0 Listing-360 Snapshot Rebuild", [py, wb_builder], env, logf)
+            # Best-effort hot-reload of running local workbench server (never fails the pipeline if stopped)
+            try:
+                import urllib.request
+                req = urllib.request.Request("http://127.0.0.1:8765/api/rebuild", data=b"{}", method="POST")
+                with urllib.request.urlopen(req, timeout=8) as _r:
+                    print("<<< OK: Hot-reloaded running Workbench server on :8765", flush=True)
+            except Exception:
+                pass
 
         logf.write(f"================ RUN COMPLETE in {round(time.time()-t_all, 1)}s ================\n")
 

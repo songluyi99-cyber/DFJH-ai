@@ -1,5 +1,5 @@
 {
- "refreshed_date": "2026-12-30",
+ "refreshed_date": "2027-01-01",
  "comp_kws": {
   "UK|B0H5J3CQZB": [
    {
@@ -7824,6 +7824,2163 @@
       "trafficShare": 0.0
      }
     ],
+    "trafficShare": 0.0
+   }
+  ],
+  "US|B0GYQZJNF6": [
+   {
+    "bestAdRank": 11,
+    "bid": {
+     "max": 1.100000023841858,
+     "min": 0.8199999928474426,
+     "value": 0.9399999976158142
+    },
+    "keyword": "titanium earrings",
+    "matchedAsins": [
+     {
+      "adRank": 11,
+      "adRankTime": "2026-12-29 15:17:10",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 40145,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 2091797,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.07850000262260437,
+      "purchases": 6460,
+      "searchVolume": 82299,
+      "top3ClickingRate": 0.12939999997615814,
+      "top3ConversionRate": 0.0560000017285347,
+      "trafficShare": 0.18324899673461914
+     }
+    ],
+    "searchVolume": 82299,
+    "trafficShare": 0.18320000171661377
+   },
+   {
+    "bestRank": 33,
+    "bid": {
+     "max": 1.190000057220459,
+     "min": 0.6499999761581421,
+     "value": 0.9900000095367432
+    },
+    "keyword": "sterling silver nose stud",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 1065,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 68914,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08980000019073486,
+      "purchases": 218,
+      "rank": 33,
+      "searchVolume": 2437,
+      "top3ClickingRate": 0.179299995303154,
+      "top3ConversionRate": 0.11760000139474869,
+      "trafficShare": 0.16818000376224518
+     }
+    ],
+    "searchVolume": 2437,
+    "trafficShare": 0.16820000112056732
+   },
+   {
+    "bestAdRank": 47,
+    "bid": {
+     "max": 1.0800000429153442,
+     "min": 0.6499999761581421,
+     "value": 0.8600000143051147
+    },
+    "keyword": "gra",
+    "matchedAsins": [
+     {
+      "adRank": 47,
+      "adRankTime": "2026-12-29 11:35:53",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 40657,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 2530216,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.13940000534057617,
+      "purchases": 12153,
+      "searchVolume": 87184,
+      "top3ClickingRate": 0.5494999885559082,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.16714799404144287
+     }
+    ],
+    "searchVolume": 87184,
+    "trafficShare": 0.1670999974012375
+   },
+   {
+    "bestRank": 39,
+    "bid": {
+     "max": 1.4700000286102295,
+     "min": 0.550000011920929,
+     "value": 1.0299999713897705
+    },
+    "keyword": "moissanite nose ring",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 543,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 35851,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.00930000003427267,
+      "purchases": 13,
+      "rank": 39,
+      "searchVolume": 1423,
+      "top3ClickingRate": 0.2727000117301941,
+      "top3ConversionRate": 0.19050000607967377,
+      "trafficShare": 0.12872999906539917
+     }
+    ],
+    "searchVolume": 1423,
+    "trafficShare": 0.12870000302791595
+   },
+   {
+    "bestAdRank": 127,
+    "bid": {
+     "max": 0.8700000047683716,
+     "min": 0.5400000214576721,
+     "value": 0.7099999785423279
+    },
+    "keyword": "nose studs",
+    "matchedAsins": [
+     {
+      "adRank": 127,
+      "adRankTime": "2026-12-23 09:56:42",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 28124,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 1969076,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.03290000185370445,
+      "purchases": 2247,
+      "searchVolume": 68323,
+      "top3ClickingRate": 0.14399999380111694,
+      "top3ConversionRate": 0.10589999705553055,
+      "trafficShare": 0.12048500031232834
+     }
+    ],
+    "searchVolume": 68323,
+    "trafficShare": 0.12049999833106995
+   },
+   {
+    "bestAdRank": 17,
+    "bid": {
+     "max": 1.440000057220459,
+     "min": 0.8399999737739563,
+     "value": 1.0499999523162842
+    },
+    "keyword": "stud earrings for men",
+    "matchedAsins": [
+     {
+      "adRank": 17,
+      "adRankTime": "2026-12-29 14:06:33",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 7672,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 445087,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.03590000048279762,
+      "purchases": 606,
+      "searchVolume": 16894,
+      "top3ClickingRate": 0.1987999975681305,
+      "top3ConversionRate": 0.15839999914169312,
+      "trafficShare": 0.04380200058221817
+     }
+    ],
+    "searchVolume": 16894,
+    "trafficShare": 0.043800000101327896
+   },
+   {
+    "bestAdRank": 38,
+    "bid": {
+     "max": 0.8899999856948853,
+     "min": 0.550000011920929,
+     "value": 0.7300000190734863
+    },
+    "keyword": "nose stud",
+    "matchedAsins": [
+     {
+      "adRank": 38,
+      "adRankTime": "2026-12-29 10:34:55",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 11935,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 767386,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.023000000044703484,
+      "purchases": 673,
+      "searchVolume": 29280,
+      "top3ClickingRate": 0.12460000067949295,
+      "top3ConversionRate": 0.08810000121593475,
+      "trafficShare": 0.04179000109434128
+     }
+    ],
+    "searchVolume": 29280,
+    "trafficShare": 0.04179999977350235
+   },
+   {
+    "bestRank": 52,
+    "bid": {
+     "max": 0.6600000262260437,
+     "min": 0.4000000059604645,
+     "value": 0.5600000023841858
+    },
+    "keyword": "long l shaped nose rings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 1252,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 85750,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.09040000289678574,
+      "purchases": 271,
+      "rank": 52,
+      "searchVolume": 2999,
+      "top3ClickingRate": 0.6025000214576721,
+      "top3ConversionRate": 0.20000000298023224,
+      "trafficShare": 0.038114000111818314
+     }
+    ],
+    "searchVolume": 2999,
+    "trafficShare": 0.038100000470876694
+   },
+   {
+    "bestAdRank": 20,
+    "bid": {
+     "max": 1.0499999523162842,
+     "min": 0.6700000166893005,
+     "value": 0.8600000143051147
+    },
+    "keyword": "earrings sterling silver",
+    "matchedAsins": [
+     {
+      "adRank": 20,
+      "adRankTime": "2026-12-30 05:14:24",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 3919,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 245586,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.07370000332593918,
+      "purchases": 625,
+      "searchVolume": 8486,
+      "top3ClickingRate": 0.12460000067949295,
+      "top3ConversionRate": 0.07029999792575836,
+      "trafficShare": 0.018931999802589417
+     }
+    ],
+    "searchVolume": 8486,
+    "trafficShare": 0.01889999955892563
+   },
+   {
+    "bestAdRank": 56,
+    "bestRank": 153,
+    "bid": {
+     "max": 0.8500000238418579,
+     "min": 0.46000000834465027,
+     "value": 0.6800000071525574
+    },
+    "keyword": "l shaped nose studs",
+    "matchedAsins": [
+     {
+      "adRank": 56,
+      "adRankTime": "2026-12-10 07:28:40",
+      "adRatio": 0.222,
+      "asin": "B0GYQZJNF6",
+      "clicks": 1208,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 77591,
+      "naturalRatio": 0.778,
+      "purchaseRate": 0.12380000203847885,
+      "purchases": 349,
+      "rank": 153,
+      "searchVolume": 2821,
+      "top3ClickingRate": 0.3456000089645386,
+      "top3ConversionRate": 0.1589999943971634,
+      "trafficShare": 0.017604999244213104
+     }
+    ],
+    "searchVolume": 2821,
+    "trafficShare": 0.01759999990463257
+   },
+   {
+    "bestAdRank": 3,
+    "bid": {
+     "max": 1.0499999523162842,
+     "min": 0.6299999952316284,
+     "value": 0.8399999737739563
+    },
+    "keyword": "septum piercing",
+    "matchedAsins": [
+     {
+      "adRank": 3,
+      "adRankTime": "2026-12-31 00:23:16",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 4374,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 250388,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.02410000003874302,
+      "purchases": 234,
+      "searchVolume": 9745,
+      "top3ClickingRate": 0.21279999613761902,
+      "top3ConversionRate": 0.15150000154972076,
+      "trafficShare": 0.01584400050342083
+     }
+    ],
+    "searchVolume": 9745,
+    "trafficShare": 0.015799999237060547
+   },
+   {
+    "bestAdRank": 12,
+    "bid": {
+     "max": 0.8299999833106995,
+     "min": 0.5,
+     "value": 0.6499999761581421
+    },
+    "keyword": "titanium nose stud",
+    "matchedAsins": [
+     {
+      "adRank": 12,
+      "adRankTime": "2026-12-28 18:34:07",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 3178,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 209242,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.07540000230073929,
+      "purchases": 563,
+      "searchVolume": 7467,
+      "top3ClickingRate": 0.1468999981880188,
+      "top3ConversionRate": 0.08330000191926956,
+      "trafficShare": 0.00877000018954277
+     }
+    ],
+    "searchVolume": 7467,
+    "trafficShare": 0.008799999952316284
+   },
+   {
+    "bestAdRank": 82,
+    "bid": {
+     "max": 2.3499999046325684,
+     "min": 1.4700000286102295,
+     "value": 1.8799999952316284
+    },
+    "keyword": "diamond nose ring",
+    "matchedAsins": [
+     {
+      "adRank": 82,
+      "adRankTime": "2026-12-30 10:42:51",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 1594,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 112328,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.025200000032782555,
+      "purchases": 102,
+      "searchVolume": 4084,
+      "top3ClickingRate": 0.11620000004768372,
+      "top3ConversionRate": 0.08340000361204147,
+      "trafficShare": 0.008710999973118305
+     }
+    ],
+    "searchVolume": 4084,
+    "trafficShare": 0.008700000122189522
+   },
+   {
+    "bestAdRank": 12,
+    "bid": {
+     "max": 1.5099999904632568,
+     "min": 0.6700000166893005,
+     "value": 1.100000023841858
+    },
+    "keyword": "sensitive earrings for women",
+    "matchedAsins": [
+     {
+      "adRank": 12,
+      "adRankTime": "2026-12-30 11:03:56",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 2063,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 127025,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.047600001096725464,
+      "purchases": 210,
+      "searchVolume": 4418,
+      "top3ClickingRate": 0.15459999442100525,
+      "top3ConversionRate": 0.1168999969959259,
+      "trafficShare": 0.008514000102877617
+     }
+    ],
+    "searchVolume": 4418,
+    "trafficShare": 0.008500000461935997
+   },
+   {
+    "bestAdRank": 3,
+    "bid": {
+     "max": 0.9300000071525574,
+     "min": 0.5,
+     "value": 0.7099999785423279
+    },
+    "keyword": "20g nose stud",
+    "matchedAsins": [
+     {
+      "adRank": 3,
+      "adRankTime": "2026-12-31 02:26:45",
+      "adRatio": 1.0,
+      "asin": "B0GYQZJNF6",
+      "clicks": 2079,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41mPwbyI2tL._AC_US200_.jpg",
+      "impressions": 163201,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.2037000060081482,
+      "purchases": 1110,
+      "searchVolume": 5451,
+      "top3ClickingRate": 0.14489999413490295,
+      "top3ConversionRate": 0.09210000187158585,
+      "trafficShare": 0.007872999645769596
+     }
+    ],
+    "searchVolume": 5451,
+    "trafficShare": 0.007899999618530273
+   }
+  ],
+  "UK|B0FSRFN56T": [
+   {
+    "bestRank": 77,
+    "bid": {},
+    "keyword": "implant grade titanium earrings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "clicks": 805,
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "impressions": 44754,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.02250000089406967,
+      "purchases": 42,
+      "rank": 77,
+      "searchVolume": 1870,
+      "top3ClickingRate": 0.20600000023841858,
+      "top3ConversionRate": 0.15389999747276306,
+      "trafficShare": 0.5635660290718079
+     }
+    ],
+    "searchVolume": 1870,
+    "trafficShare": 0.5636000037193298
+   },
+   {
+    "bestRank": 117,
+    "bid": {
+     "max": 0.6600000262260437,
+     "min": 0.4000000059604645,
+     "value": 0.5299999713897705
+    },
+    "keyword": "titanium flat back earrings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "clicks": 1595,
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "impressions": 87765,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.009200000204145908,
+      "purchases": 30,
+      "rank": 117,
+      "searchVolume": 3291,
+      "top3ClickingRate": 0.15189999341964722,
+      "top3ConversionRate": 0.1469999998807907,
+      "trafficShare": 0.4364340007305145
+     }
+    ],
+    "searchVolume": 3291,
+    "trafficShare": 0.43639999628067017
+   },
+   {
+    "bestRank": 31,
+    "bid": {},
+    "keyword": "g23 earrings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 31,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 41,
+    "bid": {},
+    "keyword": "g23 titanium earrings gold",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 41,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 60,
+    "bid": {
+     "max": 0.6399999856948853,
+     "min": 0.47999998927116394,
+     "value": 0.5600000023841858
+    },
+    "keyword": "gold titanium earrings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 60,
+      "top3ClickingRate": 0.23520000278949738,
+      "top3ConversionRate": 0.1429000049829483,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 52,
+    "bid": {},
+    "keyword": "implant-grade titanium flat-back studs 6mm",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 52,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 29,
+    "bid": {},
+    "keyword": "medical earrings for women gold",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 29,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 25,
+    "bid": {},
+    "keyword": "mens screw back earrings 9ct gold",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 25,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 60,
+    "bid": {
+     "max": 0.5699999928474426,
+     "min": 0.4300000071525574,
+     "value": 0.49000000953674316
+    },
+    "keyword": "titanium gold earrings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "clicks": 0,
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "impressions": 29,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.004800000227987766,
+      "purchases": 1,
+      "rank": 60,
+      "searchVolume": 1,
+      "top3ClickingRate": 0.26460000872612,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 1,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 186,
+    "bid": {
+     "max": 0.5600000023841858,
+     "min": 0.3400000035762787,
+     "value": 0.44999998807907104
+    },
+    "keyword": "tragus earrings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0FSRFN56T",
+      "clicks": 1543,
+      "imageUrl": "https://m.media-amazon.com/images/I/51Y54E1bGrL._AC_US200_.jpg",
+      "impressions": 82237,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.031700000166893005,
+      "purchases": 107,
+      "rank": 186,
+      "searchVolume": 3377,
+      "top3ClickingRate": 0.27000001072883606,
+      "top3ConversionRate": 0.1703999936580658,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 3377,
+    "trafficShare": 0.0
+   }
+  ],
+  "UK|B0HSTVGXBS": [],
+  "US|B08XZ349H3": [
+   {
+    "bestRank": 70,
+    "bid": {
+     "max": 1.4199999570846558,
+     "min": 0.8600000143051147,
+     "value": 1.1399999856948853
+    },
+    "keyword": "back scrubber",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 39765,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 2552544,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.06260000169277191,
+      "purchases": 5567,
+      "rank": 70,
+      "searchVolume": 88936,
+      "top3ClickingRate": 0.2110999971628189,
+      "top3ConversionRate": 0.179299995303154,
+      "trafficShare": 0.3116280138492584
+     }
+    ],
+    "searchVolume": 88936,
+    "trafficShare": 0.311599999666214
+   },
+   {
+    "bestAdRank": 187,
+    "bestRank": 50,
+    "bid": {
+     "max": 1.25,
+     "min": 0.75,
+     "value": 1.0
+    },
+    "keyword": "loofah with handle",
+    "matchedAsins": [
+     {
+      "adRank": 187,
+      "adRankTime": "2026-12-31 05:51:41",
+      "adRatio": 0.82274,
+      "asin": "B08XZ349H3",
+      "clicks": 21423,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 1225182,
+      "naturalRatio": 0.17726,
+      "purchaseRate": 0.1454000025987625,
+      "purchases": 6678,
+      "rank": 50,
+      "searchVolume": 45933,
+      "top3ClickingRate": 0.42320001125335693,
+      "top3ConversionRate": 0.36010000109672546,
+      "trafficShare": 0.11556699872016907
+     }
+    ],
+    "searchVolume": 45933,
+    "trafficShare": 0.11559999734163284
+   },
+   {
+    "bestRank": 73,
+    "bid": {
+     "max": 1.3600000143051147,
+     "min": 0.8199999928474426,
+     "value": 1.090000033378601
+    },
+    "keyword": "shower brush",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 17914,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 1037963,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.050700001418590546,
+      "purchases": 1928,
+      "rank": 73,
+      "searchVolume": 38035,
+      "top3ClickingRate": 0.2904999852180481,
+      "top3ConversionRate": 0.27079999446868896,
+      "trafficShare": 0.09254200011491776
+     }
+    ],
+    "searchVolume": 38035,
+    "trafficShare": 0.0925000011920929
+   },
+   {
+    "bestRank": 129,
+    "bid": {
+     "max": 1.3700000047683716,
+     "min": 0.8799999952316284,
+     "value": 1.1399999856948853
+    },
+    "keyword": "back scrubber for shower",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 57972,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 3091025,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08380000293254852,
+      "purchases": 10375,
+      "rank": 129,
+      "searchVolume": 123810,
+      "top3ClickingRate": 0.22840000689029694,
+      "top3ConversionRate": 0.20679999887943268,
+      "trafficShare": 0.04021099954843521
+     }
+    ],
+    "searchVolume": 123810,
+    "trafficShare": 0.04019999876618385
+   },
+   {
+    "bestRank": 52,
+    "bid": {
+     "max": 1.149999976158142,
+     "min": 0.8399999737739563,
+     "value": 0.9900000095367432
+    },
+    "keyword": "back brush",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 7025,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 411058,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08070000261068344,
+      "purchases": 1301,
+      "rank": 52,
+      "searchVolume": 16130,
+      "top3ClickingRate": 0.3370000123977661,
+      "top3ConversionRate": 0.29409998655319214,
+      "trafficShare": 0.039420001208782196
+     }
+    ],
+    "searchVolume": 16130,
+    "trafficShare": 0.039400000125169754
+   },
+   {
+    "bestAdRank": 56,
+    "bid": {
+     "max": 3.140000104904175,
+     "min": 1.8200000524520874,
+     "value": 2.609999895095825
+    },
+    "keyword": "loofah",
+    "matchedAsins": [
+     {
+      "adRank": 56,
+      "adRankTime": "2026-12-30 16:59:03",
+      "adRatio": 1.0,
+      "asin": "B08XZ349H3",
+      "clicks": 145540,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 7879628,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.09610000252723694,
+      "purchases": 28430,
+      "searchVolume": 295839,
+      "top3ClickingRate": 0.2712000012397766,
+      "top3ConversionRate": 0.2425999939441681,
+      "trafficShare": 0.03027000091969967
+     }
+    ],
+    "searchVolume": 295839,
+    "trafficShare": 0.030300000682473183
+   },
+   {
+    "bestAdRank": 19,
+    "bestRank": 42,
+    "bid": {
+     "max": 1.1299999952316284,
+     "min": 0.6800000071525574,
+     "value": 0.8999999761581421
+    },
+    "keyword": "back loofah",
+    "matchedAsins": [
+     {
+      "adRank": 19,
+      "adRankTime": "2027-01-01 05:36:55",
+      "adRatio": 0.78126,
+      "asin": "B08XZ349H3",
+      "clicks": 3768,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 224834,
+      "naturalRatio": 0.21874,
+      "purchaseRate": 0.09080000221729279,
+      "purchases": 718,
+      "rank": 42,
+      "searchVolume": 7909,
+      "top3ClickingRate": 0.41449999809265137,
+      "top3ConversionRate": 0.42320001125335693,
+      "trafficShare": 0.02946699969470501
+     }
+    ],
+    "searchVolume": 7909,
+    "trafficShare": 0.029500000178813934
+   },
+   {
+    "bestRank": 43,
+    "bid": {},
+    "keyword": "back scrubber for shower for women",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 3342,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 209353,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.05310000106692314,
+      "purchases": 456,
+      "rank": 43,
+      "searchVolume": 8601,
+      "top3ClickingRate": 0.22120000422000885,
+      "top3ConversionRate": 0.17399999499320984,
+      "trafficShare": 0.027807999402284622
+     }
+    ],
+    "searchVolume": 8601,
+    "trafficShare": 0.027799999341368675
+   },
+   {
+    "bestRank": 57,
+    "bid": {
+     "max": 1.7599999904632568,
+     "min": 1.0399999618530273,
+     "value": 1.3899999856948853
+    },
+    "keyword": "back exfoliator for shower",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 3523,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 221635,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.06360000371932983,
+      "purchases": 481,
+      "rank": 57,
+      "searchVolume": 7566,
+      "top3ClickingRate": 0.2630000114440918,
+      "top3ConversionRate": 0.1282999962568283,
+      "trafficShare": 0.027566999197006226
+     }
+    ],
+    "searchVolume": 7566,
+    "trafficShare": 0.02759999968111515
+   },
+   {
+    "bestRank": 46,
+    "bid": {
+     "max": 2.200000047683716,
+     "min": 1.3200000524520874,
+     "value": 1.7599999904632568
+    },
+    "keyword": "natural loofah sponge",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 5698,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 301223,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.06360000371932983,
+      "purchases": 804,
+      "rank": 46,
+      "searchVolume": 12653,
+      "top3ClickingRate": 0.262800008058548,
+      "top3ConversionRate": 0.23309999704360962,
+      "trafficShare": 0.02705099992454052
+     }
+    ],
+    "searchVolume": 12653,
+    "trafficShare": 0.02710000053048134
+   },
+   {
+    "bestAdRank": 24,
+    "bestRank": 83,
+    "bid": {
+     "max": 1.7899999618530273,
+     "min": 1.159999966621399,
+     "value": 1.3600000143051147
+    },
+    "keyword": "natural loofah",
+    "matchedAsins": [
+     {
+      "adRank": 24,
+      "adRankTime": "2026-12-23 04:25:11",
+      "adRatio": 0.34788,
+      "asin": "B08XZ349H3",
+      "clicks": 12544,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 622628,
+      "naturalRatio": 0.65212,
+      "purchaseRate": 0.0649000033736229,
+      "purchases": 1644,
+      "rank": 83,
+      "searchVolume": 25338,
+      "top3ClickingRate": 0.29109999537467957,
+      "top3ConversionRate": 0.2214999943971634,
+      "trafficShare": 0.020256999880075455
+     }
+    ],
+    "searchVolume": 25338,
+    "trafficShare": 0.0203000009059906
+   },
+   {
+    "bestRank": 182,
+    "bid": {
+     "max": 2.680000066757202,
+     "min": 1.600000023841858,
+     "value": 2.0
+    },
+    "keyword": "loofah sponge",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 37801,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 2520256,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08640000224113464,
+      "purchases": 7802,
+      "rank": 182,
+      "searchVolume": 90301,
+      "top3ClickingRate": 0.2476000040769577,
+      "top3ConversionRate": 0.22100000083446503,
+      "trafficShare": 0.01993199996650219
+     }
+    ],
+    "searchVolume": 90301,
+    "trafficShare": 0.019899999722838402
+   },
+   {
+    "bestRank": 35,
+    "bid": {
+     "max": 1.2100000381469727,
+     "min": 0.800000011920929,
+     "value": 0.9700000286102295
+    },
+    "keyword": "back shower scrubber",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 2299,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 147402,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.23100000619888306,
+      "purchases": 1151,
+      "rank": 35,
+      "searchVolume": 4985,
+      "top3ClickingRate": 0.30399999022483826,
+      "top3ConversionRate": 0.2554999887943268,
+      "trafficShare": 0.01848899945616722
+     }
+    ],
+    "searchVolume": 4985,
+    "trafficShare": 0.01850000023841858
+   },
+   {
+    "bestAdRank": 34,
+    "bestRank": 55,
+    "bid": {
+     "max": 1.1299999952316284,
+     "min": 0.6800000071525574,
+     "value": 0.8999999761581421
+    },
+    "keyword": "loofah back scrubber",
+    "matchedAsins": [
+     {
+      "adRank": 34,
+      "adRankTime": "2026-12-31 11:20:10",
+      "adRatio": 0.64109,
+      "asin": "B08XZ349H3",
+      "clicks": 2207,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 130145,
+      "naturalRatio": 0.35891,
+      "purchaseRate": 0.08250000327825546,
+      "purchases": 452,
+      "rank": 55,
+      "searchVolume": 5488,
+      "top3ClickingRate": 0.3352000117301941,
+      "top3ConversionRate": 0.24160000681877136,
+      "trafficShare": 0.016781000420451164
+     }
+    ],
+    "searchVolume": 5488,
+    "trafficShare": 0.01679999940097332
+   },
+   {
+    "bestRank": 127,
+    "bid": {
+     "max": 1.690000057220459,
+     "min": 0.550000011920929,
+     "value": 0.9399999976158142
+    },
+    "keyword": "back scrubber for shower for men",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B08XZ349H3",
+      "clicks": 5615,
+      "imageUrl": "https://m.media-amazon.com/images/I/317XzkdMouL._AC_US200_.jpg",
+      "impressions": 391758,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.09780000150203705,
+      "purchases": 1398,
+      "rank": 127,
+      "searchVolume": 14297,
+      "top3ClickingRate": 0.30979999899864197,
+      "top3ConversionRate": 0.2378000020980835,
+      "trafficShare": 0.016759000718593597
+     }
+    ],
+    "searchVolume": 14297,
+    "trafficShare": 0.01679999940097332
+   }
+  ],
+  "US|B0BHNDRLXG": [
+   {
+    "bestRank": 120,
+    "bid": {
+     "max": 1.6699999570846558,
+     "min": 1.0,
+     "value": 1.1799999475479126
+    },
+    "keyword": "engagement rings for women",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "clicks": 55816,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 3211667,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.0006000000284984708,
+      "purchases": 73,
+      "rank": 120,
+      "searchVolume": 122024,
+      "top3ClickingRate": 0.07360000163316727,
+      "top3ConversionRate": 0.009499999694526196,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 122024,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 28,
+    "bid": {
+     "max": 1.5399999618530273,
+     "min": 0.949999988079071,
+     "value": 1.2799999713897705
+    },
+    "keyword": "moissanite ring",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "clicks": 21910,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 1243448,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.0003000000142492354,
+      "purchases": 14,
+      "rank": 28,
+      "searchVolume": 48505,
+      "top3ClickingRate": 0.047600001096725464,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 48505,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 183,
+    "bid": {
+     "max": 1.2599999904632568,
+     "min": 0.7900000214576721,
+     "value": 0.949999988079071
+    },
+    "keyword": "promise rings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "clicks": 9563,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 674059,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.003100000089034438,
+      "purchases": 71,
+      "rank": 183,
+      "searchVolume": 23012,
+      "top3ClickingRate": 0.16769999265670776,
+      "top3ConversionRate": 0.06859999895095825,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 23012,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 62,
+    "bid": {},
+    "keyword": "triple band moissanite anxiety ring",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 62,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 17,
+    "bid": {
+     "max": 1.8700000047683716,
+     "min": 0.8199999928474426,
+     "value": 1.399999976158142
+    },
+    "keyword": "wedding bands for women",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "clicks": 30813,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 1836449,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.0017000000225380063,
+      "purchases": 134,
+      "rank": 17,
+      "searchVolume": 79355,
+      "top3ClickingRate": 0.10909999907016754,
+      "top3ConversionRate": 0.016300000250339508,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 79355,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 62,
+    "bid": {
+     "max": 1.5399999618530273,
+     "min": 0.9399999976158142,
+     "value": 1.2300000190734863
+    },
+    "keyword": "wedding ring",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "clicks": 22033,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 1456582,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.0006000000284984708,
+      "purchases": 31,
+      "rank": 62,
+      "searchVolume": 52723,
+      "top3ClickingRate": 0.061000000685453415,
+      "top3ConversionRate": 0.005400000140070915,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 52723,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 114,
+    "bid": {
+     "max": 0.6899999976158142,
+     "min": 0.33000001311302185,
+     "value": 0.46000000834465027
+    },
+    "keyword": "women's eternity rings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0BHNDRLXG",
+      "clicks": 3537,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 199564,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.004600000102072954,
+      "purchases": 34,
+      "rank": 114,
+      "searchVolume": 7507,
+      "top3ClickingRate": 0.18369999527931213,
+      "top3ConversionRate": 0.0754999965429306,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 7507,
+    "trafficShare": 0.0
+   }
+  ],
+  "US|B0C2PBRTH9": [
+   {
+    "bestRank": 140,
+    "bid": {
+     "max": 1.6699999570846558,
+     "min": 1.2699999809265137,
+     "value": 1.4600000381469727
+    },
+    "keyword": "anniversary rings",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C2PBRTH9",
+      "clicks": 274,
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 18215,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.021900000050663948,
+      "purchases": 13,
+      "rank": 140,
+      "searchVolume": 618,
+      "top3ClickingRate": 0.1469999998807907,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 618,
+    "trafficShare": 0.0
+   },
+   {
+    "bestAdRank": 59,
+    "bid": {},
+    "keyword": "cubic zirconia gold band 18k gold plated rings for women",
+    "matchedAsins": [
+     {
+      "adRank": 59,
+      "adRankTime": "2026-12-28 12:51:34",
+      "adRatio": 1.0,
+      "asin": "B0C2PBRTH9",
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "naturalRatio": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 53,
+    "bid": {
+     "max": 1.5399999618530273,
+     "min": 0.949999988079071,
+     "value": 1.2799999713897705
+    },
+    "keyword": "moissanite ring",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C2PBRTH9",
+      "clicks": 21910,
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 1243448,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.0003000000142492354,
+      "purchases": 14,
+      "rank": 53,
+      "searchVolume": 48505,
+      "top3ClickingRate": 0.047600001096725464,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 48505,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 28,
+    "bid": {
+     "max": 0.7300000190734863,
+     "min": 0.4399999976158142,
+     "value": 0.6200000047683716
+    },
+    "keyword": "ring for women",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C2PBRTH9",
+      "clicks": 8499,
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 537882,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08160000294446945,
+      "purchases": 1537,
+      "rank": 28,
+      "searchVolume": 18837,
+      "top3ClickingRate": 0.09740000218153,
+      "top3ConversionRate": 0.03970000147819519,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 18837,
+    "trafficShare": 0.0
+   },
+   {
+    "bestAdRank": 41,
+    "bid": {
+     "max": 0.6100000143051147,
+     "min": 0.3700000047683716,
+     "value": 0.49000000953674316
+    },
+    "keyword": "silver pinky ring",
+    "matchedAsins": [
+     {
+      "adRank": 41,
+      "adRankTime": "2026-12-04 14:23:17",
+      "adRatio": 1.0,
+      "asin": "B0C2PBRTH9",
+      "clicks": 782,
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "impressions": 52444,
+      "naturalRatio": 0.0,
+      "purchaseRate": 0.008700000122189522,
+      "purchases": 16,
+      "searchVolume": 1856,
+      "top3ClickingRate": 0.1428000032901764,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 1856,
+    "trafficShare": 0.0
+   },
+   {
+    "bestAdRank": 33,
+    "bid": {},
+    "keyword": "silver ring with diamonds",
+    "matchedAsins": [
+     {
+      "adRank": 33,
+      "adRankTime": "2026-12-17 15:57:49",
+      "adRatio": 1.0,
+      "asin": "B0C2PBRTH9",
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "naturalRatio": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestAdRank": 14,
+    "bid": {},
+    "keyword": "stackable moissanite ring",
+    "matchedAsins": [
+     {
+      "adRank": 14,
+      "adRankTime": "2026-12-19 15:17:10",
+      "adRatio": 1.0,
+      "asin": "B0C2PBRTH9",
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "naturalRatio": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestAdRank": 12,
+    "bid": {},
+    "keyword": "women's eternity ring silver",
+    "matchedAsins": [
+     {
+      "adRank": 12,
+      "adRankTime": "2026-12-29 11:03:13",
+      "adRatio": 1.0,
+      "asin": "B0C2PBRTH9",
+      "imageUrl": "https://m.media-amazon.com/images/I/41B0JjZ29ZL._AC_US200_.jpg",
+      "naturalRatio": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   }
+  ],
+  "US|B0C9917F14": [
+   {
+    "bestRank": 19,
+    "bid": {
+     "max": 1.25,
+     "min": 0.75,
+     "value": 1.0
+    },
+    "keyword": "loofah with handle",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 21423,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 1225182,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.1454000025987625,
+      "purchases": 6678,
+      "rank": 19,
+      "searchVolume": 45933,
+      "top3ClickingRate": 0.42320001125335693,
+      "top3ConversionRate": 0.36010000109672546,
+      "trafficShare": 0.194924995303154
+     }
+    ],
+    "searchVolume": 45933,
+    "trafficShare": 0.1949000060558319
+   },
+   {
+    "bestRank": 166,
+    "bid": {
+     "max": 3.140000104904175,
+     "min": 1.8200000524520874,
+     "value": 2.609999895095825
+    },
+    "keyword": "loofah",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 145540,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 7879628,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.09610000252723694,
+      "purchases": 28430,
+      "rank": 166,
+      "searchVolume": 295839,
+      "top3ClickingRate": 0.2712000012397766,
+      "top3ConversionRate": 0.2425999939441681,
+      "trafficShare": 0.13736699521541595
+     }
+    ],
+    "searchVolume": 295839,
+    "trafficShare": 0.13740000128746033
+   },
+   {
+    "bestRank": 49,
+    "bid": {
+     "max": 1.309999942779541,
+     "min": 0.7900000214576721,
+     "value": 1.0499999523162842
+    },
+    "keyword": "back washer",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 5365,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 348425,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.066600002348423,
+      "purchases": 827,
+      "rank": 49,
+      "searchVolume": 12424,
+      "top3ClickingRate": 0.25870001316070557,
+      "top3ConversionRate": 0.19169999659061432,
+      "trafficShare": 0.06322100013494492
+     }
+    ],
+    "searchVolume": 12424,
+    "trafficShare": 0.06319999694824219
+   },
+   {
+    "bestRank": 133,
+    "bid": {
+     "max": 1.3700000047683716,
+     "min": 0.8799999952316284,
+     "value": 1.1399999856948853
+    },
+    "keyword": "back scrubber for shower",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 57972,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 3091025,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08380000293254852,
+      "purchases": 10375,
+      "rank": 133,
+      "searchVolume": 123810,
+      "top3ClickingRate": 0.22840000689029694,
+      "top3ConversionRate": 0.20679999887943268,
+      "trafficShare": 0.060086000710725784
+     }
+    ],
+    "searchVolume": 123810,
+    "trafficShare": 0.060100000351667404
+   },
+   {
+    "bestRank": 172,
+    "bid": {
+     "max": 1.4199999570846558,
+     "min": 0.8600000143051147,
+     "value": 1.1399999856948853
+    },
+    "keyword": "back scrubber",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 39765,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 2552544,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.06260000169277191,
+      "purchases": 5567,
+      "rank": 172,
+      "searchVolume": 88936,
+      "top3ClickingRate": 0.2110999971628189,
+      "top3ConversionRate": 0.179299995303154,
+      "trafficShare": 0.05306600034236908
+     }
+    ],
+    "searchVolume": 88936,
+    "trafficShare": 0.05310000106692314
+   },
+   {
+    "bestRank": 124,
+    "bid": {
+     "max": 1.3600000143051147,
+     "min": 0.8199999928474426,
+     "value": 1.090000033378601
+    },
+    "keyword": "shower brush",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 17914,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 1037963,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.050700001418590546,
+      "purchases": 1928,
+      "rank": 124,
+      "searchVolume": 38035,
+      "top3ClickingRate": 0.2904999852180481,
+      "top3ConversionRate": 0.27079999446868896,
+      "trafficShare": 0.052390001714229584
+     }
+    ],
+    "searchVolume": 38035,
+    "trafficShare": 0.052400000393390656
+   },
+   {
+    "bestAdRank": 134,
+    "bestRank": 51,
+    "bid": {
+     "max": 3.950000047683716,
+     "min": 2.2799999713897705,
+     "value": 3.5299999713897705
+    },
+    "keyword": "lufas for men",
+    "matchedAsins": [
+     {
+      "adRank": 134,
+      "adRankTime": "2026-12-08 07:49:44",
+      "adRatio": 0.03063,
+      "asin": "B0C9917F14",
+      "clicks": 4992,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 343967,
+      "naturalRatio": 0.96937,
+      "purchaseRate": 0.13339999318122864,
+      "purchases": 1701,
+      "rank": 51,
+      "searchVolume": 12763,
+      "top3ClickingRate": 0.39890000224113464,
+      "top3ConversionRate": 0.3711000084877014,
+      "trafficShare": 0.05147400125861168
+     }
+    ],
+    "searchVolume": 12763,
+    "trafficShare": 0.051500000059604645
+   },
+   {
+    "bestRank": 100,
+    "bid": {
+     "max": 3.4600000381469727,
+     "min": 1.7999999523162842,
+     "value": 2.630000114440918
+    },
+    "keyword": "mens loofah",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 9911,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 579132,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08470000326633453,
+      "purchases": 1685,
+      "rank": 100,
+      "searchVolume": 19902,
+      "top3ClickingRate": 0.28600001335144043,
+      "top3ConversionRate": 0.2361000031232834,
+      "trafficShare": 0.04729599878191948
+     }
+    ],
+    "searchVolume": 19902,
+    "trafficShare": 0.04729999974370003
+   },
+   {
+    "bestRank": 41,
+    "bid": {
+     "max": 1.1299999952316284,
+     "min": 0.6800000071525574,
+     "value": 0.8999999761581421
+    },
+    "keyword": "back loofah",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 3768,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 224834,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.09080000221729279,
+      "purchases": 718,
+      "rank": 41,
+      "searchVolume": 7909,
+      "top3ClickingRate": 0.41449999809265137,
+      "top3ConversionRate": 0.42320001125335693,
+      "trafficShare": 0.04602399840950966
+     }
+    ],
+    "searchVolume": 7909,
+    "trafficShare": 0.04600000008940697
+   },
+   {
+    "bestRank": 89,
+    "bid": {
+     "max": 3.490000009536743,
+     "min": 2.0899999141693115,
+     "value": 2.7899999618530273
+    },
+    "keyword": "luffa",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 14919,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 898901,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.13510000705718994,
+      "purchases": 4353,
+      "rank": 89,
+      "searchVolume": 32221,
+      "top3ClickingRate": 0.26660001277923584,
+      "top3ConversionRate": 0.2467000037431717,
+      "trafficShare": 0.04411900043487549
+     }
+    ],
+    "searchVolume": 32221,
+    "trafficShare": 0.04410000145435333
+   },
+   {
+    "bestRank": 99,
+    "bid": {
+     "max": 1.7899999618530273,
+     "min": 1.159999966621399,
+     "value": 1.3600000143051147
+    },
+    "keyword": "natural loofah",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 12544,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 622628,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.0649000033736229,
+      "purchases": 1644,
+      "rank": 99,
+      "searchVolume": 25338,
+      "top3ClickingRate": 0.29109999537467957,
+      "top3ConversionRate": 0.2214999943971634,
+      "trafficShare": 0.031831998378038406
+     }
+    ],
+    "searchVolume": 25338,
+    "trafficShare": 0.03180000185966492
+   },
+   {
+    "bestAdRank": 43,
+    "bestRank": 31,
+    "bid": {
+     "max": 1.0499999523162842,
+     "min": 0.6800000071525574,
+     "value": 0.8100000023841858
+    },
+    "keyword": "loofah on a stick",
+    "matchedAsins": [
+     {
+      "adRank": 43,
+      "adRankTime": "2026-12-28 09:01:38",
+      "adRatio": 0.04761,
+      "asin": "B0C9917F14",
+      "clicks": 1758,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 132808,
+      "naturalRatio": 0.95239,
+      "purchaseRate": 0.15940000116825104,
+      "purchases": 713,
+      "rank": 31,
+      "searchVolume": 4476,
+      "top3ClickingRate": 0.5354999899864197,
+      "top3ConversionRate": 0.4602000117301941,
+      "trafficShare": 0.028150999918580055
+     }
+    ],
+    "searchVolume": 4476,
+    "trafficShare": 0.028200000524520874
+   },
+   {
+    "bestRank": 33,
+    "bid": {
+     "max": 1.1299999952316284,
+     "min": 0.6800000071525574,
+     "value": 0.8999999761581421
+    },
+    "keyword": "loofah back scrubber",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 2207,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 130145,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08250000327825546,
+      "purchases": 452,
+      "rank": 33,
+      "searchVolume": 5488,
+      "top3ClickingRate": 0.3352000117301941,
+      "top3ConversionRate": 0.24160000681877136,
+      "trafficShare": 0.02703999914228916
+     }
+    ],
+    "searchVolume": 5488,
+    "trafficShare": 0.027000000700354576
+   },
+   {
+    "bestRank": 58,
+    "bid": {
+     "max": 1.149999976158142,
+     "min": 0.8399999737739563,
+     "value": 0.9900000095367432
+    },
+    "keyword": "back brush",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 7025,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 411058,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.08070000261068344,
+      "purchases": 1301,
+      "rank": 58,
+      "searchVolume": 16130,
+      "top3ClickingRate": 0.3370000123977661,
+      "top3ConversionRate": 0.29409998655319214,
+      "trafficShare": 0.024486999958753586
+     }
+    ],
+    "searchVolume": 16130,
+    "trafficShare": 0.02449999935925007
+   },
+   {
+    "bestRank": 45,
+    "bid": {
+     "max": 1.1399999856948853,
+     "min": 0.6800000071525574,
+     "value": 0.9100000262260437
+    },
+    "keyword": "back loofah for shower",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0C9917F14",
+      "clicks": 1587,
+      "imageUrl": "https://m.media-amazon.com/images/I/31JjWCI1ZXL._AC_US200_.jpg",
+      "impressions": 98087,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.13860000669956207,
+      "purchases": 467,
+      "rank": 45,
+      "searchVolume": 3374,
+      "top3ClickingRate": 0.3043999969959259,
+      "top3ConversionRate": 0.25850000977516174,
+      "trafficShare": 0.020250000059604645
+     }
+    ],
+    "searchVolume": 3374,
+    "trafficShare": 0.02019999921321869
+   }
+  ],
+  "US|B0G2LKCY4M": [
+   {
+    "bestRank": 109,
+    "bid": {
+     "max": 0.6100000143051147,
+     "min": 0.36000001430511475,
+     "value": 0.49000000953674316
+    },
+    "keyword": "helix piercing jewelry",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 36810,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 1979395,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.012400000356137753,
+      "purchases": 973,
+      "rank": 109,
+      "searchVolume": 78523,
+      "top3ClickingRate": 0.15719999372959137,
+      "top3ConversionRate": 0.13359999656677246,
+      "trafficShare": 0.9315800070762634
+     }
+    ],
+    "searchVolume": 78523,
+    "trafficShare": 0.9315999746322632
+   },
+   {
+    "bestRank": 100,
+    "bid": {
+     "max": 0.4000000059604645,
+     "min": 0.23999999463558197,
+     "value": 0.3199999928474426
+    },
+    "keyword": "conch piercing jewelry",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 38277,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 2155915,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.010900000110268593,
+      "purchases": 906,
+      "rank": 100,
+      "searchVolume": 83195,
+      "top3ClickingRate": 0.11569999903440475,
+      "top3ConversionRate": 0.04270000010728836,
+      "trafficShare": 0.06443600356578827
+     }
+    ],
+    "searchVolume": 83195,
+    "trafficShare": 0.06440000236034393
+   },
+   {
+    "bestRank": 150,
+    "bid": {
+     "max": 0.5400000214576721,
+     "min": 0.30000001192092896,
+     "value": 0.4300000071525574
+    },
+    "keyword": "hidden helix piercing jewelry",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 774,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 49171,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.003100000089034438,
+      "purchases": 5,
+      "rank": 150,
+      "searchVolume": 1643,
+      "top3ClickingRate": 0.24469999969005585,
+      "top3ConversionRate": 0.10000000149011612,
+      "trafficShare": 0.003984000068157911
+     }
+    ],
+    "searchVolume": 1643,
+    "trafficShare": 0.004000000189989805
+   },
+   {
+    "bestRank": 141,
+    "bid": {},
+    "keyword": "9pcs",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 141,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 16,
+    "bid": {},
+    "keyword": "afsitnig",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 16,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 74,
+    "bid": {},
+    "keyword": "conch helix piercing",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 74,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 123,
+    "bid": {
+     "max": 0.44999998807907104,
+     "min": 0.27000001072883606,
+     "value": 0.36000001430511475
+    },
+    "keyword": "conch jewelry",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 3743,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 266263,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.007300000172108412,
+      "purchases": 70,
+      "rank": 123,
+      "searchVolume": 9710,
+      "top3ClickingRate": 0.15629999339580536,
+      "top3ConversionRate": 0.17299999296665192,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 9710,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 49,
+    "bid": {
+     "max": 0.46000000834465027,
+     "min": 0.2800000011920929,
+     "value": 0.3700000047683716
+    },
+    "keyword": "conch jewelry gold",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 194,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 12626,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.006300000008195639,
+      "purchases": 3,
+      "rank": 49,
+      "searchVolume": 493,
+      "top3ClickingRate": 0.21529999375343323,
+      "top3ConversionRate": 0.16670000553131104,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 493,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 20,
+    "bid": {},
+    "keyword": "conch piercing jewelry hypoallergenic",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 20,
+      "top3ClickingRate": 0.47999998927116394,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 22,
+    "bid": {},
+    "keyword": "floral conch jewelry",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "naturalRatio": 1.0,
+      "rank": 22,
+      "trafficShare": 0.0
+     }
+    ],
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 49,
+    "bid": {
+     "max": 0.4000000059604645,
+     "min": 0.23999999463558197,
+     "value": 0.3199999928474426
+    },
+    "keyword": "gold conch jewelry",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 628,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 34508,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.005400000140070915,
+      "purchases": 7,
+      "rank": 49,
+      "searchVolume": 1351,
+      "top3ClickingRate": 0.2222999930381775,
+      "top3ConversionRate": 0.0,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 1351,
+    "trafficShare": 0.0
+   },
+   {
+    "bestRank": 103,
+    "bid": {
+     "max": 0.5099999904632568,
+     "min": 0.3100000023841858,
+     "value": 0.44999998807907104
+    },
+    "keyword": "piercing",
+    "matchedAsins": [
+     {
+      "adRatio": 0.0,
+      "asin": "B0G2LKCY4M",
+      "clicks": 8044,
+      "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41jN6ldkfML._AC_US200_.jpg",
+      "impressions": 521363,
+      "naturalRatio": 1.0,
+      "purchaseRate": 0.00930000003427267,
+      "purchases": 187,
+      "rank": 103,
+      "searchVolume": 20206,
+      "top3ClickingRate": 0.17139999568462372,
+      "top3ConversionRate": 0.10869999974966049,
+      "trafficShare": 0.0
+     }
+    ],
+    "searchVolume": 20206,
     "trafficShare": 0.0
    }
   ]

@@ -22,6 +22,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import datetime, date, timedelta, timezone
@@ -51,6 +52,7 @@ USERS = {
     "林倩芬": "ou_ccc8139103abc1c735c1c915418dabcf",
     "孙子琴": "ou_6b1a65d991a9f6f0edea95717405fc57",
     "肖雨(21EU)": "ou_c565e7298ef072bd0aeaca7bc4e9180a",
+    "黄柳怡": "ou_cf84910c53a3d71a9dd39b59e3cfd8e6",
 }
 CST = timezone(timedelta(hours=8))
 
@@ -63,8 +65,24 @@ def opts(names_colors):
     return {"options": [{"name": n, "color": c} for n, c in names_colors]}
 
 
-def build_feishu_rows(data):
+def _is_real_asin(pa):
+    s = str(pa or "").strip().upper()
+    return len(s) == 10 and s.isalnum() and (s.startswith("B0") or s.startswith("B1"))
+
+
+def _load_workbench_base_url():
+    if not os.path.exists(CONFIG_PATH):
+        return ""
+    try:
+        cfg = json.loads(io.open(CONFIG_PATH, encoding="utf-8-sig").read())
+        return str(cfg.get("workbench_base_url") or "").strip().rstrip("/")
+    except Exception:
+        return ""
+
+
+def build_feishu_rows(data, workbench_base_url=""):
     today_ms = ms_date(data["meta"]["anchor_date"])
+    wb_base = str(workbench_base_url or "").strip().rstrip("/")
     rows = []
     for c in (data["push_queue"] + data["backlog_pool"]):
         owner = c["owner"]
@@ -90,6 +108,13 @@ def build_feishu_rows(data):
             "效果验真评级": "⏳ 待T+3验真",
             "主管验收焦点": "🔴 未处理P0" if prio_map.get(c["priority"]) == "🔴 P0-立即止血" else "✅ 无需介入",
         }
+        if wb_base and _is_real_asin(c.get("parent_asin")):
+            pa = str(c["parent_asin"]).strip()
+            sh = str(c["shop_label"]).strip()
+            row_obj["🔍 单品360°看板"] = {
+                "link": f"{wb_base}/?shop={urllib.parse.quote(sh)}&asin={urllib.parse.quote(pa)}",
+                "text": f"🔍 {pa} 360°看板",
+            }
         if uid:
             row_obj["提醒人"] = [{"id": uid}]
         rows.append(row_obj)
@@ -216,7 +241,7 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
     fields_def = [
         {"field_name": "产品与店铺", "type": 1},
         {"field_name": "推送队列", "type": 3, "property": opts([("🔥 今日主推", 6), ("📦 待办池", 7)])},
-        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("待认领(归属待确认)", 6)])},
+        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("黄柳怡", 4), ("待认领(归属待确认)", 6)])},
         {"field_name": "优先级", "type": 3, "property": opts([("🔴 P0-立即止血", 6), ("🟡 P1-本周修复", 1), ("🟢 P2-机会扩量", 3)])},
         {"field_name": "卡片类型", "type": 3, "property": opts([
             ("✂️ 广告否词", 6), ("🔎 机会词加投", 3), ("📉 自然位预警", 5),
@@ -239,6 +264,7 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
             ("🟡 初步改善(待T+7复核)", 1), ("⚪ 效果中性/持平", 7), ("🔴 无效/恶化(需复盘)", 6), ("🚫 已驳回/免验真", 7),
         ])},
         {"field_name": "T+3/T+7 复盘数据(前→后)", "type": 1},
+        {"field_name": "🔍 单品360°看板", "type": 15},
         {"field_name": "提醒人", "type": 11, "property": {"multiple": False}},
     ]
 
@@ -300,7 +326,7 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
     flds = client.api(f"/tables/{tid}/fields?page_size=100")["data"]["items"]
     flds_by_name = {f["field_name"]: f for f in flds}
     schema_changed = False
-    for fname, req_opt, req_color in (("责任运营", "待认领(归属待确认)", 6), ("卡片类型", "❓ 归属待认领", 1), ("卡片类型", "🔁 T+7恶化复盘", 6)):
+    for fname, req_opt, req_color in (("责任运营", "待认领(归属待确认)", 6), ("责任运营", "黄柳怡", 4), ("卡片类型", "❓ 归属待认领", 1), ("卡片类型", "🔁 T+7恶化复盘", 6)):
         fobj = flds_by_name.get(fname)
         if fobj:
             cur_opts = list((fobj.get("property") or {}).get("options") or [])
@@ -312,11 +338,20 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
                 assert ures.get("code") == 0, f"Add option '{req_opt}' to '{fname}' failed: {ures}"
                 print(f"Migrated field `{fname}`: added option `{req_opt}`.", flush=True)
                 schema_changed = True
+    wb_base = str(client.cfg.get("workbench_base_url") or "").strip().rstrip("/")
+    if wb_base and "🔍 单品360°看板" not in flds_by_name:
+        cres = client.api(f"/tables/{tid}/fields", "POST", {"field_name": "🔍 单品360°看板", "type": 15})
+        if cres.get("code") == 0:
+            print("Migrated table: added URL field `🔍 单品360°看板`.", flush=True)
+            schema_changed = True
+        else:
+            print(f"WARN: failed adding URL field `🔍 单品360°看板`: {cres.get('code')} {cres.get('msg')}", flush=True)
     if schema_changed:
         flds = client.api(f"/tables/{tid}/fields?page_size=100")["data"]["items"]
     fmap = field_option_map(flds)
     has_new_vf = "效果验真评级" in fmap
     has_mf = "主管验收焦点" in fmap
+    has_wb = "🔍 单品360°看板" in fmap
 
     filtered_rows = []
     skipped_silenced = 0
@@ -332,6 +367,8 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
             rr["次日验真与预警"] = "待验真"
         if not has_mf:
             rr.pop("主管验收焦点", None)
+        if not has_wb:
+            rr.pop("🔍 单品360°看板", None)
         filtered_rows.append(rr)
 
     created = client.batch_create(tid, filtered_rows) if filtered_rows else []
@@ -405,6 +442,7 @@ def apply_to_feishu(rows, anchor_date, daily_mode=True):
     for vname, owner_val in (
         ("📌 林倩芬今日待办(Top20)", "林倩芬"),
         ("📌 孙子琴今日待办(Top20)", "孙子琴"),
+        ("📌 黄柳怡今日待办(Top20)", "黄柳怡"),
         ("📌 肖雨今日待办(21EU·Top20)", "肖雨(21EU)"),
     ):
         conds = [
@@ -517,11 +555,13 @@ def main():
     args = ap.parse_args()
     cards_path = CARDS_JSON_LATEST if os.path.exists(CARDS_JSON_LATEST) else CARDS_JSON_FALLBACK
     data = json.load(open(cards_path, encoding="utf-8"))
-    rows = build_feishu_rows(data)
+    wb_base = _load_workbench_base_url()
+    rows = build_feishu_rows(data, workbench_base_url=wb_base)
     q_cnt = Counter(r["推送队列"] for r in rows)
     op_all = Counter(r["责任运营"] for r in rows)
     op_push = Counter(r["责任运营"] for r in rows if r["推送队列"] == "🔥 今日主推")
-    print(f"READY ({data['meta']['anchor_date']}): total_rows={len(rows)} | queues={dict(q_cnt)} | all_by_owner={dict(op_all)} | top20_by_owner={dict(op_push)}")
+    wb_linked = sum(1 for r in rows if "🔍 单品360°看板" in r)
+    print(f"READY ({data['meta']['anchor_date']}): total_rows={len(rows)} | wb_linked={wb_linked} | queues={dict(q_cnt)} | all_by_owner={dict(op_all)} | top20_by_owner={dict(op_push)}")
     if args.apply:
         apply_to_feishu(rows, data["meta"]["anchor_date"], daily_mode=(not args.full_views))
     else:

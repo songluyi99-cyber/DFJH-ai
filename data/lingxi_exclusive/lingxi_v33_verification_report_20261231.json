@@ -1,0 +1,36 @@
+{
+  "anchor_date": "2026-12-31",
+  "actioned_total": 416,
+  "completed_today_by_owner": {},
+  "completed_yesterday_by_owner": {
+    "肖雨(21EU)": 21,
+    "林倩芬": 21,
+    "孙子琴": 21
+  },
+  "review_bounce_count": 11,
+  "silenced_3d_keys": 136,
+  "grade_counts": {
+    "🟢 T+7显著有效(已沉淀)": 96,
+    "🚫 已驳回/免验真": 85,
+    "🔴 无效/恶化(需复盘)": 16,
+    "🟡 初步改善(待T+7复核)": 66,
+    "⏳ 待T+3验真": 84,
+    "⚪ 效果中性/持平": 30,
+    "⚪ 策略观望(非失效)": 29,
+    "⏳ 长周期质量观察(T+14/T+30)": 3,
+    "🟢 T+3显著有效": 7
+  },
+  "manager_focus_counts": {
+    "✅ 无需介入": 629,
+    "🔴 T+7恶化需复盘": 16,
+    "⚠️ 敷衍待补动作": 44,
+    "🔴 未处理P0": 72
+  },
+  "playbook_count": 96,
+  "playbook_pure_count": 10,
+  "playbook_multi_action_count": 86,
+  "pitfall_count": 16,
+  "s_tier_count": 44,
+  "a_tier_count": 52,
+  "ss_cache_date": "2026-12-28"
+}

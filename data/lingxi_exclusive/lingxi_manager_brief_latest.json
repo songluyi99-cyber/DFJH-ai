@@ -1,42 +1,54 @@
 {
-  "anchor_date": "2026-12-30",
-  "last_prev_date": "2026-12-29",
-  "generated_at": "2026-12-30T18:23:51.986956+08:00",
-  "total_active_asins": 158,
+  "anchor_date": "2027-01-01",
+  "last_prev_date": "2026-12-31",
+  "generated_at": "2027-01-01T08:51:51.453592+08:00",
+  "total_active_asins": 155,
   "exec_pulse": {
     "林倩芬": {
-      "today_pushed": 21,
-      "today_done": 21,
-      "today_pending": 0,
-      "prev_pushed": 0,
-      "prev_done": 0,
-      "prev_exec": 0,
-      "prev_tune": 0,
-      "prev_rej": 0,
-      "recent_perf": 5,
+      "today_pushed": 20,
+      "today_done": 0,
+      "today_pending": 20,
+      "prev_pushed": 72,
+      "prev_done": 72,
+      "prev_exec": 66,
+      "prev_tune": 1,
+      "prev_rej": 2,
+      "recent_perf": 48,
       "unhandled_p0_prev": 0
     },
     "孙子琴": {
-      "today_pushed": 21,
-      "today_done": 21,
-      "today_pending": 0,
-      "prev_pushed": 0,
-      "prev_done": 0,
-      "prev_exec": 0,
+      "today_pushed": 20,
+      "today_done": 0,
+      "today_pending": 20,
+      "prev_pushed": 22,
+      "prev_done": 22,
+      "prev_exec": 21,
+      "prev_tune": 0,
+      "prev_rej": 1,
+      "recent_perf": 2,
+      "unhandled_p0_prev": 0
+    },
+    "黄柳怡": {
+      "today_pushed": 8,
+      "today_done": 0,
+      "today_pending": 8,
+      "prev_pushed": 3,
+      "prev_done": 3,
+      "prev_exec": 2,
       "prev_tune": 0,
       "prev_rej": 0,
-      "recent_perf": 0,
+      "recent_perf": 2,
       "unhandled_p0_prev": 0
     },
     "肖雨(21EU)": {
       "today_pushed": 20,
-      "today_done": 20,
-      "today_pending": 0,
-      "prev_pushed": 18,
-      "prev_done": 18,
-      "prev_exec": 9,
-      "prev_tune": 1,
-      "prev_rej": 8,
+      "today_done": 0,
+      "today_pending": 20,
+      "prev_pushed": 0,
+      "prev_done": 0,
+      "prev_exec": 0,
+      "prev_tune": 0,
+      "prev_rej": 0,
       "recent_perf": 0,
       "unhandled_p0_prev": 0
     }
@@ -44,28 +56,22 @@
   "uncertain_owners": [
     {
       "shop_label": "28-US",
-      "parent_asin": "B0HT3PPX63",
-      "short_name": "16Pcs Earring Backs Repl…",
+      "parent_asin": "B0HV353CPP",
+      "short_name": "Dangle Moissanite Earrin…",
+      "units_7d": 10,
+      "ad_cost_7d": 0.0,
+      "avail": 240
+    },
+    {
+      "shop_label": "28-US",
+      "parent_asin": "B0HVJTMCDR",
+      "short_name": "Moissanite & G23 Titaniu…",
       "units_7d": 3,
-      "ad_cost_7d": 39.26,
-      "avail": 36
+      "ad_cost_7d": 17.17,
+      "avail": 157
     }
   ],
   "clearance_candidates": [
-    {
-      "shop_label": "29-US",
-      "parent_asin": "B0H2VDRQPW",
-      "product_name": "运动心形项链(J0007)",
-      "owner": "孙子琴",
-      "reason": "运营反馈提到清库存/弃置（「降价清仓」），档案表尚未打标"
-    },
-    {
-      "shop_label": "29-US",
-      "parent_asin": "B0G64YRGZX",
-      "product_name": "小腿拉伸板(EF0001)",
-      "owner": "林倩芬",
-      "reason": "运营反馈提到清库存/弃置（「清库存产品，这周清不掉，下周直接移除库存」），档案表尚未打标"
-    },
     {
       "shop_label": "28-US",
       "parent_asin": "B0GCD763DM",
@@ -74,88 +80,68 @@
       "reason": "运营反馈提到清库存/弃置（「降价清仓」），档案表尚未打标"
     },
     {
-      "shop_label": "29-US",
-      "parent_asin": "B0HC5MQCS9",
-      "product_name": "8件透明收纳盒(BC0001)",
-      "owner": "林倩芬",
-      "reason": "运营反馈提到清库存/弃置（「关闭表现不好的投放词，调整价格，清库存」），档案表尚未打标"
-    },
-    {
       "shop_label": "21-EU-UK",
       "parent_asin": "B0G1Y2JJHC",
       "product_name": "St Christopher项链UK",
       "owner": "肖雨(21EU)",
-      "reason": "成熟品7d净利率 -87.4%（周亏约$124），请确认是否改标「清库存/停推」"
+      "reason": "成熟品7d净利率 -82.1%（周亏约$88），请确认是否改标「清库存/停推」"
     },
     {
       "shop_label": "21-EU-ES",
       "parent_asin": "B0GKLL26QK",
       "product_name": "G23钛耳钉ES(E0017)",
       "owner": "肖雨(21EU)",
-      "reason": "成熟品7d净利率 -35.2%（周亏约$50），请确认是否改标「清库存/停推」"
+      "reason": "成熟品7d净利率 -36.5%（周亏约$52），请确认是否改标「清库存/停推」"
     },
     {
       "shop_label": "48-US",
-      "parent_asin": "B0F3D4JFH6",
-      "product_name": "Rose gold plated Huggie …",
+      "parent_asin": "B0FSDVJZCP",
+      "product_name": "14K Gold Plated Imitatio…",
       "owner": "林倩芬",
-      "reason": "成熟品7d净利率 -25.3%（周亏约$157），请确认是否改标「清库存/停推」"
-    },
-    {
-      "shop_label": "48-US",
-      "parent_asin": "B0G8WJNXZG",
-      "product_name": "8 Pcs Necklace Layering …",
-      "owner": "孙子琴",
-      "reason": "成熟品7d净利率 -26.5%（周亏约$38），请确认是否改标「清库存/停推」"
+      "reason": "成熟品7d净利率 -41.8%（周亏约$107），请确认是否改标「清库存/停推」"
     }
   ],
   "overdue_review_48h": [],
   "top_cash_risks": [
     {
       "kind": "大单品临断",
-      "score": 2071.3140000000003,
+      "score": 1932.4979999999998,
       "owner": "林倩芬",
       "shop_label": "28-US",
       "parent_asin": "B0HQH6FT1G",
       "short_name": "GEMQUEEN Moissanite AS",
-      "detail": "周销 $4603（净利率 39.7%），可售仅 157 件(6.6天)/在途 284"
+      "detail": "周销 $4294（净利率 39.9%），可售仅 156 件(7.2天)/在途 284"
     },
     {
       "kind": "大单品临断",
-      "score": 1828.386,
+      "score": 1725.9795000000001,
       "owner": "林倩芬",
       "shop_label": "48-US",
       "parent_asin": "B0H4YXS48D",
       "short_name": "3mm Moissanite Tennis Br…",
-      "detail": "周销 $4063（净利率 3.9%），可售仅 103 件(7.6天)/在途 0"
+      "detail": "周销 $3836（净利率 -1.6%），可售仅 99 件(7.7天)/在途 2"
     },
     {
       "kind": "大单品临断",
-      "score": 533.2878000000001,
+      "score": 1040.14692,
       "owner": "肖雨(21EU)",
       "shop_label": "21-EU-DE",
-      "parent_asin": "B0GKLCSFWZ",
-      "short_name": "G23钛耳钉DE(E0017)",
-      "detail": "周销 $1185（净利率 10.2%），可售仅 49 件(3.8天)/在途 958"
+      "parent_asin": "B0HBC6JHZT",
+      "short_name": "抓球器DE(P0001)",
+      "detail": "周销 $2311（净利率 14.3%），可售仅 385 件(9.0天)/在途 1974"
     },
     {
-      "kind": "大单品临断",
-      "score": 397.91736000000003,
-      "owner": "肖雨(21EU)",
-      "shop_label": "21-EU-FR",
-      "parent_asin": "B0GV56JK2B",
-      "short_name": "G23钛耳钉UK(E0017)",
-      "detail": "周销 $884（净利率 17.8%），可售仅 49 件(6.2天)/在途 958"
+      "kind": "大额周亏",
+      "score": 563.22,
+      "owner": "孙子琴",
+      "shop_label": "28-US",
+      "parent_asin": "B0F1YC356J",
+      "short_name": "十字架项链主力(N001)",
+      "detail": "7d净亏 $563（净利率 -6.6%，广告 $1368）"
     }
   ],
-  "review_bounce_cards_count": 7,
+  "review_bounce_cards_count": 9,
   "review_bounce_preview": [
-    {
-      "owner": "孙子琴",
-      "shop_label": "29-US",
-      "parent_asin": "B0GYNNZ86T",
-      "product_name": "健身助力带(EF0002)"
-    },
     {
       "owner": "林倩芬",
       "shop_label": "28-US",
@@ -163,10 +149,22 @@
       "product_name": "9对半圈耳环(E0004)"
     },
     {
-      "owner": "孙子琴",
-      "shop_label": "28-US",
-      "parent_asin": "B0F1YC356J",
-      "product_name": "十字架项链主力(N001)"
+      "owner": "肖雨(21EU)",
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FW4MVR2T",
+      "product_name": "十字架项链DE(N0001)"
+    },
+    {
+      "owner": "林倩芬",
+      "shop_label": "48-US",
+      "parent_asin": "B0H11RGSLX",
+      "product_name": "莫桑石经典耳钉"
+    },
+    {
+      "owner": "肖雨(21EU)",
+      "shop_label": "21-EU-DE",
+      "parent_asin": "B0FPQKLLN6",
+      "product_name": "Chunky项链DE"
     },
     {
       "owner": "林倩芬",
@@ -176,59 +174,51 @@
     },
     {
       "owner": "肖雨(21EU)",
-      "shop_label": "21-EU-DE",
-      "parent_asin": "B0FW4MVR2T",
-      "product_name": "十字架项链DE(N0001)"
-    },
-    {
-      "owner": "肖雨(21EU)",
-      "shop_label": "21-EU-DE",
-      "parent_asin": "B0FPQKLLN6",
-      "product_name": "Chunky项链DE"
+      "shop_label": "21-EU-UK",
+      "parent_asin": "B0H3Z3JZVP",
+      "product_name": "莫桑开口耳钉UK(E0019)"
     }
   ],
-  "recent_rejections_count": 21,
+  "recent_rejections_count": 3,
   "rejection_themes": {
-    "其他业务判断/人工驳回": 9,
-    "广告/活动已关闭或已更换": 6,
-    "促销/Coupon已调整或冲突": 2,
-    "库存/EFN跨区口径": 3,
-    "关键词/竞品/自然位校准": 1
+    "关键词/竞品/自然位校准": 1,
+    "清库存/停推品待打标": 2
   },
   "top3_inspirations": [
     {
-      "id": "erp_supply_bridge",
-      "tag": "🔗 供应链×中台直连",
-      "title": "把「易数中台国内现货 + 在采交期」直接接入 Batch 1，变被动补货提醒为智能控速护利",
-      "evidence": "`48-US` B0H4YXS48D（周销$4063/仅剩7.6d/在途0）；运营驳回 8 条提及“中台无货/在采/断货已停广”（如 `B0G1Y2JJHC`：快断货了，已经关闭广告流）",
-      "proposal": "AI 推补货卡前先实时查易数中台：国内有现货→直接生成发运清单；国内无货但已在采→自动隐藏无效补货卡，并按交期缺口触发「小步提价+5%–8%控速保利」动作，避免断货前低价卖空丢自然权重。",
-      "score": 167.0872,
-      "final_score": 167.1
+      "id": "eu_paneu_consolidation",
+      "tag": "🇪🇺 欧洲 5 站降噪提效",
+      "title": "把欧洲 5 站同父体动作升级为「泛欧一张卡 + 英欧物理仓独立水位表」",
+      "evidence": "肖雨 1 人承接欧洲 5 站共 94 张池内卡，且今日查出 12 个欧盟父体存在英国仓 EFN 假镜像库存共 183 件（易导致丢购物车+€4.96高运费）",
+      "proposal": "在现有泛欧促销合并基础上，把同父体在 DE/FR/ES/IT 的同类动作（如调价/VOC改图/欧盟直发补货）自动折叠为 1 张「泛欧联动卡」，并在档案表分列显示「UK物理可售 / 欧盟物理可售」，帮欧洲运营减负 50%。",
+      "score": 104.0,
+      "final_score": 104.0
+    },
+    {
+      "id": "voc_to_selection_loop",
+      "tag": "🛡️ 品控 VOC 反哺选品",
+      "title": "打通「运营高频 VOC 退因 → 选品 2.1 红线与工厂首检单」，从源头砍退货",
+      "evidence": "今日仍有 27 张 VOC/评分预警（高退货代表：`21-EU-DE` B0GZ25XN63(退44.4%)、`48-US` B0HTTCCP2R(退35.5%)），且 T+7 回流复盘中近半数系实物/材质/尺寸认知差拖累",
+      "proposal": "每月由 AI 自动聚类全盘 1–3★ 差评与 VOC 词根，反向追加到选品 2.1 Skill 的材质/包装检查项（如银针默认加棉塞、平背耳钉必配佩戴图+抓球工具、健身锁扣查兼容杆径），让开发团队不再踩运营踩过的坑。",
+      "score": 99.6,
+      "final_score": 99.6
     },
     {
       "id": "stockout_price_stretch",
-      "tag": "💎 高利大单品利润杠杆",
-      "title": "为高净利临断爆款增加「涨价控速模型」，把断货危机变成额外纯利窗口",
-      "evidence": "当前 2 款高净利(≥20%)主力处于12天临断线内（合计周净利 $2296）：`28-US` B0HQH6FT1G(周利$2119/净利40%/仅6.6d)、`29-US` B0HQHVDGRX(周利$177/净利32%/仅7.1d)",
-      "proposal": "对净利≥20%且在途≥7天才能上架的临断款，中台在压广告之外自动测算「+6%–10%阶梯提价」——既把可售天数拉长 25%–35% 扛到在途上架不断权，又能把断货前最后几百件的毛利额外多赚 15%–25%。",
-      "score": 116.6965,
-      "final_score": 116.7
-    },
-    {
-      "id": "bulksheet_automation",
-      "tag": "⚡ AI 运营人效跃迁",
-      "title": "从“推文字卡让运营手工敲词”升级为「一键输出亚马逊 SP Bulksheet 上传表」",
-      "evidence": "今日中台共挖出 68 张关键词精准动作（否词 36 张 + 四轨机会词 32 张，如 `48-US` B0GFDCW7H9(自身自然词补投)、`28-US` B0HTBGXML4(自身自然词补投)），运营逐条进后台手填耗时且易拼错词（历史曾现 boading balls 笔误）",
-      "proposal": "在中台增加「每日待审 Bulksheet 导出」：运营在飞书点 ✅ 已执行后，系统按站点自动打包符合亚马逊 Bulk 格式的 Excel（含精准加词/建议Bid/活动级否词），运营 3 分钟复核一键导入，广告执行效率提升 5×。",
-      "score": 116.0,
-      "final_score": 116.0
+      "tag": "💎 临断先收券×竞争度门禁",
+      "title": "高净利临断款执行「先收紧高额Coupon → 低竞争才小步提价，强竞争保自然位禁止硬涨」",
+      "evidence": "当前 2 款高净利(≥20%)主力处于12天临断线内（其中 0 款仍挂在跑优惠券，合计周净利 $2100）：`28-US` B0HQH6FT1G(周利$1964/净利40%/仅7.2d)、`21-EU-UK` B0GZTXCB7J(周利$135/净利25%/仅11.8d)",
+      "proposal": "v4.1 已固化两道门禁：① 挂有大额 Coupon（如20%）的临断款优先收紧/关闭优惠券而非硬涨原价；② 仅强竞品少且竞争力强时才小步提价+5%~8%，强竞争赛道坚决保自然位不乱动原价。",
+      "score": 114.2444575,
+      "final_score": 96.2
     }
   ],
   "urls": {
     "claim_url": "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e?table=tbl4meLq0Qq8koaz&view=vew7XLkZpx",
     "prof_url": "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e?table=tbl4meLq0Qq8koaz",
     "done_url": "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e?table=tblji86W0IFI9K6X&view=vewZdGazvZ",
-    "pb_url": "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e?table=tblqR4h8H4p2vu43"
+    "pb_url": "https://zvg57n9f64h.feishu.cn/base/CYgDbspOKaEfw1sha97cXWrOn7e?table=tblqR4h8H4p2vu43",
+    "workbench_url": "http://192.168.10.216:8765"
   },
-  "md_path": "G:\\dingfeng-ai-zhongtai\\data\\lingxi_exclusive\\主管每日决策简报_20261230.md"
+  "md_path": "G:\\dingfeng-ai-zhongtai\\data\\lingxi_exclusive\\主管每日决策简报_20270101.md"
 }

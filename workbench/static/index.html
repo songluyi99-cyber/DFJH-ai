@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵犀 AI 运营工作台 · Listing 360° 看板 v4.0</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <div class="brand" id="btnBrandHome">
+        <span class="brand-badge">⚡</span>
+        <span>灵犀 AI 运营工作台</span>
+        <span class="brand-sub" id="topMetaPill">加载中...</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" id="navOverview">🏠 全盘总览</button>
+        <button class="nav-btn" id="navPending">🔥 待办行动卡</button>
+        <button class="nav-btn" id="navCatalog">📋 154款表</button>
+        <button class="nav-btn" id="navKwLib">📚 词库搭建</button>
+        <button class="nav-btn" id="navListing" style="display:none;">🔍 单品 360°</button>
+      </nav>
+    </div>
+    <div class="top-actions">
+      <button class="top-link" id="btnRebuild" title="重新聚合本地最新赛狐/卖家精灵/飞书数据">🔄 刷新</button>
+      <a class="top-link" id="lnkFeishuCards" href="#" target="_blank">📋 飞书卡</a>
+      <a class="top-link" id="lnkFeishuProfile" href="#" target="_blank">🧬 档案</a>
+      <a class="top-link" id="lnkFeishuPlaybook" href="#" target="_blank">🏆 沉淀库</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="rail-head">
+        <input class="search-input" id="searchInput" type="text" placeholder="🔍 搜 ASIN / 产品简称 / 标题 / 编码..." />
+        <div class="rail-filters">
+          <select class="rail-select" id="ownerFilter">
+            <option value="">全部运营</option>
+            <option value="林倩芬">林倩芬</option>
+            <option value="孙子琴">孙子琴</option>
+            <option value="黄柳怡">黄柳怡</option>
+            <option value="肖雨(21EU)">肖雨(21EU)</option>
+            <option value="待认领(归属待确认)">待认领</option>
+          </select>
+          <select class="rail-select" id="shopFilter">
+            <option value="">全部站点</option>
+            <option value="48-US">48-US</option>
+            <option value="28-US">28-US</option>
+            <option value="29-US">29-US</option>
+            <option value="21-EU-DE">21-EU-DE</option>
+            <option value="21-EU-UK">21-EU-UK</option>
+            <option value="21-EU-FR">21-EU-FR</option>
+            <option value="21-EU-ES">21-EU-ES</option>
+            <option value="21-EU-IT">21-EU-IT</option>
+          </select>
+          <select class="rail-select" id="sortSelect">
+            <option value="sales">按销售额</option>
+            <option value="loss">按亏损优先</option>
+            <option value="profit">按净利最高</option>
+            <option value="dos">按临断优先</option>
+            <option value="cards">按行动卡数</option>
+          </select>
+        </div>
+        <div class="quick-pills" id="quickPills"></div>
+        <div class="rail-count">
+          <span id="railCountTxt">0 款</span>
+          <button class="rail-pend-link" id="btnRailPending" title="查看当前筛选命中产品的未处理行动卡">🔥 未处理卡 →</button>
+        </div>
+      </div>
+      <div class="rail-list" id="railList"></div>
+    </aside>
+
+    <main class="main" id="mainPane">
+      <div class="container" id="viewRoot">
+        <div class="empty-state">正在加载灵犀 8 店全量数据...</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/kwlib.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

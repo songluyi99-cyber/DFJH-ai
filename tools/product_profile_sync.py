@@ -481,7 +481,7 @@ def main():
         protected_no_neg_kws = list(dict.fromkeys([x.lower() for x in split_user_list(manual_prot_raw)] + pinned_core_kws))
         merged_excl_attrs = list(dict.fromkeys(auto["auto_excluded_attrs"] + manual_excl_attrs))
 
-        eff_owner = manual_owner_raw if manual_owner_raw in ("林倩芬", "孙子琴", "肖雨(21EU)", "非灵犀/不纳管") else (s.get("owner") or "")
+        eff_owner = manual_owner_raw if manual_owner_raw in ("林倩芬", "孙子琴", "肖雨(21EU)", "黄柳怡", "非灵犀/不纳管") else (s.get("owner") or "")
         profiles[key_str] = {
             "shop_label": sh,
             "parent_asin": pa,
@@ -506,7 +506,7 @@ def main():
 
         auto_fields = {
             "产品与店铺": f"{sh}｜{s['short_name']}｜{pa}",
-            "责任运营": eff_owner if eff_owner in ("林倩芬", "孙子琴", "肖雨(21EU)", "待认领(归属待确认)") else s["owner"],
+            "责任运营": eff_owner if eff_owner in ("林倩芬", "孙子琴", "肖雨(21EU)", "黄柳怡", "待认领(归属待确认)") else s["owner"],
             "主推子ASIN": s.get("hero_asin") or "",
             "自动提取·在售颜色/材质": auto["color_mat_display"],
             "自动提取·主推规格(尺寸/克拉/件数)": auto["spec_display"],
@@ -557,8 +557,8 @@ def main():
 
     fields_def = [
         {"field_name": "产品与店铺", "type": 1},
-        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("待认领(归属待确认)", 6)])},
-        {"field_name": "人工确认·责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("非灵犀/不纳管", 7)])},
+        {"field_name": "责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("黄柳怡", 4), ("待认领(归属待确认)", 6)])},
+        {"field_name": "人工确认·责任运营", "type": 3, "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("黄柳怡", 4), ("非灵犀/不纳管", 7)])},
         {"field_name": "人工标注·产品阶段(清库存打标)", "type": 3, "property": opts([("正常运营", 3), ("新品冷启动", 0), ("清库存/停推", 6), ("季节脉冲款", 4)])},
         {"field_name": "主推子ASIN", "type": 1},
         {"field_name": "自动提取·在售颜色/材质", "type": 1},
@@ -583,20 +583,28 @@ def main():
         # v3.6.1 Schema migration on existing table: ensure `待认领(归属待确认)` option & `人工确认·责任运营` column exist!
         cur_flds = client.api(f"/tables/{profile_tid}/fields?page_size=50")["data"]["items"]
         cur_by_name = {f["field_name"]: f for f in cur_flds}
-        op_f = cur_by_name.get("责任运营")
-        if op_f:
-            ex_opts = list((op_f.get("property") or {}).get("options") or [])
-            if not any(o.get("name") == "待认领(归属待确认)" for o in ex_opts):
-                ex_opts.append({"name": "待认领(归属待确认)", "color": 6})
-                ures = client.api(f"/tables/{profile_tid}/fields/{op_f['field_id']}", "PUT", {
-                    "field_name": "责任运营", "type": 3, "property": {"options": ex_opts}
-                })
-                assert ures.get("code") == 0, f"Add 待认领 option to profile 责任运营 failed: {ures}"
-                print("  Migrated profile field `责任运营`: added option `待认领(归属待确认)`.", flush=True)
+        for fname, req_opts in (
+            ("责任运营", [("待认领(归属待确认)", 6), ("黄柳怡", 4)]),
+            ("人工确认·责任运营", [("黄柳怡", 4)]),
+        ):
+            op_f = cur_by_name.get(fname)
+            if op_f:
+                ex_opts = list((op_f.get("property") or {}).get("options") or [])
+                added = []
+                for opt_name, opt_color in req_opts:
+                    if not any(o.get("name") == opt_name for o in ex_opts):
+                        ex_opts.append({"name": opt_name, "color": opt_color})
+                        added.append(opt_name)
+                if added:
+                    ures = client.api(f"/tables/{profile_tid}/fields/{op_f['field_id']}", "PUT", {
+                        "field_name": fname, "type": 3, "property": {"options": ex_opts}
+                    })
+                    assert ures.get("code") == 0, f"Add {added} option to profile {fname} failed: {ures}"
+                    print(f"  Migrated profile field `{fname}`: added options {added}.", flush=True)
         if "人工确认·责任运营" not in cur_by_name:
             cres = client.api(f"/tables/{profile_tid}/fields", "POST", {
                 "field_name": "人工确认·责任运营", "type": 3,
-                "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("非灵犀/不纳管", 7)])
+                "property": opts([("林倩芬", 0), ("孙子琴", 1), ("肖雨(21EU)", 2), ("黄柳怡", 4), ("非灵犀/不纳管", 7)])
             })
             assert cres.get("code") == 0, f"Create field 人工确认·责任运营 failed: {cres}"
             print("  Created operator-editable field `人工确认·责任运营` in profile table.", flush=True)
@@ -644,6 +652,7 @@ def main():
     for vname, owner_val in (
         ("📌 林倩芬单品档案", "林倩芬"),
         ("📌 孙子琴单品档案", "孙子琴"),
+        ("📌 黄柳怡单品档案", "黄柳怡"),
         ("📌 肖雨单品档案(21EU)", "肖雨(21EU)"),
     ):
         view_ids[vname] = upsert_view(client, profile_tid, vlist, vname, {

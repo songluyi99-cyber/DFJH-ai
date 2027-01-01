@@ -62,7 +62,7 @@ def main():
     vurl = lambda cands: f"{BASE_URL}?table={tid}&view={pick_view(vmap, cands)}"
 
     op_stats = {}
-    for op in ("林倩芬", "孙子琴", "肖雨(21EU)"):
+    for op in ("林倩芬", "孙子琴", "黄柳怡", "肖雨(21EU)"):
         p_sub = [c for c in push_cards if c["owner"] == op]
         a_sub = [c for c in all_cards if c["owner"] == op]
         op_stats[op] = {
@@ -132,18 +132,20 @@ def main():
         + (f" · ⚠️ 敷衍待补 **{perf_cnt}**" if perf_cnt else "")
         + uncertain_block
     )
+    wb_base = str(cfg.get("workbench_base_url") or "").rstrip("/")
     card_actions = [
-        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 林倩芬今日待办"}, "type": "primary", "url": vurl(["📌 林倩芬今日待办(Top20)", "📌 林倩芬全部待办"])},
-        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 孙子琴今日待办"}, "type": "primary", "url": vurl(["📌 孙子琴今日待办(Top20)", "📌 孙子琴全部待办"])},
-        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 肖雨今日待办(21EU)"}, "type": "primary", "url": vurl(["📌 肖雨今日待办(21EU·Top20)", "📌 肖雨全部待办(21EU)"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 林倩芬飞书备份表"}, "type": "default", "url": vurl(["📌 林倩芬今日待办(Top20)", "📌 林倩芬全部待办"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 孙子琴飞书备份表"}, "type": "default", "url": vurl(["📌 孙子琴今日待办(Top20)", "📌 孙子琴全部待办"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 黄柳怡飞书备份表"}, "type": "default", "url": vurl(["📌 黄柳怡今日待办(Top20)"])},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "📌 肖雨飞书备份表(21EU)"}, "type": "default", "url": vurl(["📌 肖雨今日待办(21EU·Top20)", "📌 肖雨全部待办(21EU)"])},
         {"tag": "button", "text": {"tag": "plain_text", "content": "✅ 今日已完成反馈"}, "type": "default", "url": vurl(["✅ 今日已完成反馈", "✅ 已处理与反馈留存"])},
-        {"tag": "button", "text": {"tag": "plain_text", "content": "✂️ 否词与词根专项"}, "type": "default", "url": vurl(["✂️ 广告否词与词根否词专项"])},
-        {"tag": "button", "text": {"tag": "plain_text", "content": "🧬 单品规格档案(含清仓打标)"}, "type": "default", "url": prof_url},
+        {"tag": "button", "text": {"tag": "plain_text", "content": "🧬 单品规格档案(飞书备份)"}, "type": "default", "url": prof_url},
         {"tag": "button", "text": {"tag": "plain_text", "content": "🏆 有效动作沉淀库"}, "type": "default", "url": pb_url},
-        {"tag": "button", "text": {"tag": "plain_text", "content": "📦 全部待办池"}, "type": "default", "url": vurl(["📦 待办池(备选)", "📋 全部行动卡(按紧急度)"])},
     ]
+    if wb_base:
+        card_actions.insert(0, {"tag": "button", "text": {"tag": "plain_text", "content": "🖥️ 进入AI中台工作台处理待办(自动同步飞书)"}, "type": "primary", "url": wb_base})
     if uncertain_list:
-        card_actions.insert(3, {
+        card_actions.insert(1 if wb_base else 0, {
             "tag": "button",
             "text": {"tag": "plain_text", "content": f"❓ 认领待分配新品({len(uncertain_list)})"},
             "type": "danger",
@@ -157,7 +159,7 @@ def main():
                 "template": "indigo",
                 "title": {
                     "tag": "plain_text",
-                    "content": f"📊 灵犀运营中台 v3.7 每日行动早报（{anchor} · 主推 {len(push_cards)} 张 / 池内共 {len(all_cards)} 张）",
+                    "content": f"📊 灵犀AI中台 v4.1 每日行动提醒（{anchor} · 主推 {len(push_cards)} 张 / 池内 {len(all_cards)} 张）",
                 },
             },
             "elements": [
@@ -189,6 +191,7 @@ def main():
                             "**三、今日分人精选主推（每人 20 张均衡配额 · 单 ASIN ≤3 · 单类 ≤4）**\n"
                             f"• **林倩芬（48-US 等）**：今日主推 **{op_stats['林倩芬']['push']}** 张（🔴P0 {op_stats['林倩芬']['p0']} / 🟡P1 {op_stats['林倩芬']['p1']} / 🟢P2 {op_stats['林倩芬']['p2']}｜池内共 {op_stats['林倩芬']['all']} 张，含否词 {op_stats['林倩芬']['neg']} · 机会词 {op_stats['林倩芬']['opp']}）\n"
                             f"• **孙子琴（28/29-US）**：今日主推 **{op_stats['孙子琴']['push']}** 张（🔴P0 {op_stats['孙子琴']['p0']} / 🟡P1 {op_stats['孙子琴']['p1']} / 🟢P2 {op_stats['孙子琴']['p2']}｜池内共 {op_stats['孙子琴']['all']} 张，含否词 {op_stats['孙子琴']['neg']} · 机会词 {op_stats['孙子琴']['opp']}）\n"
+                            f"• **黄柳怡（28-US 等）**：今日主推 **{op_stats['黄柳怡']['push']}** 张（🔴P0 {op_stats['黄柳怡']['p0']} / 🟡P1 {op_stats['黄柳怡']['p1']} / 🟢P2 {op_stats['黄柳怡']['p2']}｜池内共 {op_stats['黄柳怡']['all']} 张，含否词 {op_stats['黄柳怡']['neg']} · 机会词 {op_stats['黄柳怡']['opp']}）\n"
                             f"• **肖雨（21-EU 五站）**：今日主推 **{op_stats['肖雨(21EU)']['push']}** 张（🔴P0 {op_stats['肖雨(21EU)']['p0']} / 🟡P1 {op_stats['肖雨(21EU)']['p1']} / 🟢P2 {op_stats['肖雨(21EU)']['p2']}｜池内共 {op_stats['肖雨(21EU)']['all']} 张，含否词 {op_stats['肖雨(21EU)']['neg']} · 机会词 {op_stats['肖雨(21EU)']['opp']}）"
                         ),
                     },
@@ -202,7 +205,7 @@ def main():
                     "elements": [
                         {
                             "tag": "plain_text",
-                            "content": f"数据隔离验真：仅灵犀 8 店｜卖家精灵 ss_mcp 周一自动刷新（本轮耗 {meta.get('ss_mcp_charged', 0)} 单位）｜3天内已执行/驳回卡片自动静默免打扰",
+                            "content": f"操作路径：推荐直接点击「🖥️ 进入AI中台工作台」按单品看全盘+填执行动作/完善单品档案（提交后实时回写飞书台账与T+3/T+7回测库）｜飞书推送保留提醒与监督作用",
                         }
                     ],
                 },

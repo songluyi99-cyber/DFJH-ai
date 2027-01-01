@@ -1,0 +1,36 @@
+{
+  "anchor_date": "2027-01-01",
+  "actioned_total": 513,
+  "completed_today_by_owner": {},
+  "completed_yesterday_by_owner": {
+    "林倩芬": 74,
+    "孙子琴": 22,
+    "黄柳怡": 3
+  },
+  "review_bounce_count": 9,
+  "silenced_3d_keys": 206,
+  "grade_counts": {
+    "🟢 T+7显著有效(已沉淀)": 104,
+    "🚫 已驳回/免验真": 88,
+    "🔴 无效/恶化(需复盘)": 18,
+    "🟡 初步改善(待T+7复核)": 69,
+    "⏳ 待T+3验真": 148,
+    "⚪ 效果中性/持平": 28,
+    "⚪ 策略观望(非失效)": 32,
+    "⏳ 长周期质量观察(T+14/T+30)": 3,
+    "🟢 T+3显著有效": 23
+  },
+  "manager_focus_counts": {
+    "✅ 无需介入": 621,
+    "🔴 T+7恶化需复盘": 18,
+    "⚠️ 敷衍待补动作": 97,
+    "🔴 未处理P0": 58
+  },
+  "playbook_count": 104,
+  "playbook_pure_count": 9,
+  "playbook_multi_action_count": 95,
+  "pitfall_count": 18,
+  "s_tier_count": 47,
+  "a_tier_count": 57,
+  "ss_cache_date": "2026-12-28"
+}

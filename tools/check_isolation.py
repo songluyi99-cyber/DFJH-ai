@@ -38,6 +38,13 @@ PORTABLE_SCRIPTS = [
     "tools/generate_manager_daily_brief.py",
     "tools/audit_21eu_vs_us_parity.py",
     "tools/build_21eu_parity_workbook.py",
+    "tools/pull_lingxi_multiwindow_metrics.py",
+    "tools/pull_lingxi_yishu_inventory.py",
+    "workbench/server.py",
+    "workbench/data_builder.py",
+    "workbench/kw_library.py",
+    "workbench/wb_actions.py",
+    "workbench/start_workbench.bat",
 ]
 # 明确归属单一公司的业务运行脚本前缀/特征（排除通用框架 build_skills / deep_parse / finalize）
 EXEMPT_SHARED_TOOLS = {"build_skills.py", "deep_parse_workbooks.py", "finalize_integration.py", "organize_and_integrate_drive.py", "check_isolation.py"}
